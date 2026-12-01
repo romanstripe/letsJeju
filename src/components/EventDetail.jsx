@@ -18,11 +18,9 @@ export default function EventDetail({ event, lang, t, onClose }) {
       </div>
       <div className="event-detail-body">
         <h2 lang="ko">{event.title}</h2>
-        {/* 공공누리 사진은 자르거나 바꾸지 않고 출처를 적는다 */}
         {event.photo && (
           <figure>
             <img src={event.photo} alt={event.title} />
-            <figcaption>{e.photoCredit}</figcaption>
           </figure>
         )}
         <p className="event-note" lang="ko">

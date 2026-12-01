@@ -30,7 +30,7 @@ const PATHS = {
   ),
   log: <path d="M6 21V4h12l-3 4.500 3 4.500H6" />,
   play: <path d="M8 5l11 7-11 7z" fill="currentColor" />,
-  pause: <path d="M8 5h3v14H8zM13 5h3v14h-3z" fill="currentColor" />,
+  pause: <path d="M6 5h3v14H6zM15 5h3v14h-3z" fill="currentColor" />,
   mic: (
     <>
       <rect x="9" y="3" width="6" height="11" rx="3" />

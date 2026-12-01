@@ -1,11 +1,14 @@
-import { useCallback, useContext, useMemo, useState } from 'react';
+import { useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import BrowseMap from '../components/BrowseMap.jsx';
 import Icon from '../components/Icon.jsx';
 import NarrationCard from '../components/NarrationCard.jsx';
 import Thumb from '../components/Thumb.jsx';
 import { NARRATION_RADIUS_M, NEARBY_MAP_LEVEL } from '../config.js';
+import { loadPlaces } from '../data/loadPlaces.js';
 import { narrations } from '../data/narrations.js';
+import { placeKind } from '../data/placeKind.js';
 import { useCurrentLocation } from '../location.js';
+import { Narration } from '../narrationPlayer.jsx';
 import { MyCourse } from '../myCourse.js';
 import { useDragSort } from '../useDragSort.js';
 
@@ -20,9 +23,13 @@ const nearby = (point) =>
     .filter((place) => meters(point, place) <= NARRATION_RADIUS_M)
     .sort((a, b) => meters(point, a) - meters(point, b))[0];
 
-// 담은 곳에 해당하는 설명: 이름이 같거나 300m 안. 없으면 undefined
+// 담은 곳에 해당하는 설명: 이름이 같거나 300m 안. 없으면 undefined.
+// 식당과 카페는 설명 장소 옆에 있어도 그 설명이 아니므로 이름이 같을 때만.
+const isFood = (name) => ['restaurant', 'cafe'].includes(placeKind(name));
 const narrationFor = (stop) =>
-  narrations.find((place) => place.name === stop.name || (stop.lat && meters(stop, place) <= 300));
+  narrations.find(
+    (place) => place.name === stop.name || (!isFood(stop.name) && stop.lat && meters(stop, place) <= 300),
+  );
 
 // 실제 GPS 는 아직 없다. 지도를 누르면 그곳을 현재 위치로 보고, 근처에 설명 장소가 있으면 자동으로 튼다.
 // 지도 핀이나 목록에서 장소를 누르면 바로 그곳에 도착한 것으로 본다.
@@ -31,9 +38,18 @@ export default function HereScreen({ t, theme }) {
   const m = t.myCourse;
   const here = useCurrentLocation();
   const { stops, name: courseName, remove, move } = useContext(MyCourse);
-  const [arrivedId, setArrivedId] = useState(null);
+  const { id: arrivedId, play } = useContext(Narration);
   const [spot, setSpot] = useState(null); // 눌러서 만든 가상 위치
   const [editing, setEditing] = useState(false);
+  const [places, setPlaces] = useState([]); // 장소 종류를 알기 위한 저장 데이터
+  useEffect(() => {
+    loadPlaces()
+      .then(setPlaces)
+      .catch((err) => console.error(err.message));
+  }, []);
+  // "식당", "일몰 / 설명 준비됨"처럼. 설명이 없는 곳은 종류만
+  const about = (item) =>
+    [t.kinds[placeKind(item.name, places)], narrationFor(item) && h.status.ready].filter(Boolean).join(' / ');
 
   const hasCourse = stops.length > 0;
   // 편집 중에는 장소를 꾹 눌러 끌어서 순서를 바꾼다
@@ -64,15 +80,15 @@ export default function HereScreen({ t, theme }) {
   }, [stops, place.id]);
 
   const arrive = useCallback((id) => {
-    setArrivedId(id);
+    play(id);
     setSpot(narrations.find((item) => item.id === id));
-  }, []);
+  }, [play]);
   // 근처에 장소가 없으면 위치만 옮기고, 듣던 설명은 그대로 둔다
   const moveTo = useCallback((point) => {
     setSpot(point);
     const found = nearby(point);
-    if (found) setArrivedId(found.id);
-  }, []);
+    if (found) play(found.id);
+  }, [play]);
   // 설명이 있으면 도착한 것으로 보고 틀고, 없으면 위치만 옮긴다
   const visit = useCallback(
     (stop) => {
@@ -108,7 +124,7 @@ export default function HereScreen({ t, theme }) {
       </section>
 
       <div className="here-side">
-        <NarrationCard key={arrivedId ?? 'first'} place={place} t={t} autoPlay={arrivedId !== null} />
+        <NarrationCard place={place} t={t} />
         <section className="card next-card">
           {hasCourse ? (
             <header className="my-course-head">
@@ -148,7 +164,7 @@ export default function HereScreen({ t, theme }) {
                     </span>
                     <span className="next-status">
                       {hasCourse && courseName && !item.fromCourse && <span className="next-own">{m.own}</span>}
-                      {narrationFor(item) ? h.status.ready : h.status.none}
+                      {about(item)}
                     </span>
                   </span>
                   {!editing && (

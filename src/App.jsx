@@ -12,8 +12,9 @@ import CourseScreen from './screens/CourseScreen.jsx';
 import BrowseScreen from './screens/BrowseScreen.jsx';
 import LogScreen from './screens/LogScreen.jsx';
 import TranslateScreen from './screens/TranslateScreen.jsx';
-import ScreenHeader from './components/ScreenHeader.jsx';
-import BottomNav from './components/BottomNav.jsx';
+import SideNav from './components/SideNav.jsx';
+import MiniPlayer from './components/MiniPlayer.jsx';
+import { NarrationProvider } from './narrationPlayer.jsx';
 
 // 번역에서 승객이 고를 수 있는 언어 (기사님은 한국어)
 const PASSENGER_LANGS = ['en', 'ja', 'zh-CN', 'zh-TW'];
@@ -60,28 +61,20 @@ export default function App() {
     );
   }
 
-  const headerProps = {
-    t,
-    // 직접 누른 경우에만 저장한다. 안 눌렀으면 기본값(라이트)
-    onToggleTheme: () => {
-      const next = theme === 'dark' ? 'light' : 'dark';
-      setTheme(next);
-      save('themeChoice', next);
-    },
-    mapOn,
-    onToggleMap: () => {
-      setMapOn(!mapOn);
-      save('mapChoice', mapOn ? 'off' : 'on');
-    },
-    translating: tab === 'translate',
-    onTranslate: () => setTab('translate'),
-    onChangeLanguage: () => setChoosing(true),
+  // 직접 누른 경우에만 저장한다. 안 눌렀으면 기본값(라이트)
+  const toggleTheme = () => {
+    const next = theme === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+    save('themeChoice', next);
+  };
+  const toggleMap = () => {
+    setMapOn(!mapOn);
+    save('mapChoice', mapOn ? 'off' : 'on');
   };
 
-  const title = tab === 'translate' ? t.translate.title : t.nav[tab];
   // 화면 언어가 한국어면 승객은 영어부터
   const passenger = passengerChoice ?? (PASSENGER_LANGS.includes(lang) ? lang : 'en');
-  const passengerButton = tab === 'translate' && (
+  const passengerButton = (
     <button
       type="button"
       className="pill-button"
@@ -98,9 +91,25 @@ export default function App() {
     <div className="stage">
       <MapSwitch value={{ on: mapOn, offText: t.header.mapDisabled }}>
         <MyCourse value={myCourse.actions}>
+          <NarrationProvider>
           <div className="shell">
-            <ScreenHeader title={title} extra={passengerButton} {...headerProps} />
+            <SideNav
+              t={t}
+              tab={tab}
+              onSelect={setTab}
+              mapOn={mapOn}
+              onToggleMap={toggleMap}
+              onToggleTheme={toggleTheme}
+              onChangeLanguage={() => setChoosing(true)}
+            />
             <main className="content">
+              {/* 번역 화면만 제목과 승객 언어 버튼이 위에 있다 */}
+              {tab === 'translate' && (
+                <header className="translate-bar">
+                  <h1>{t.translate.title}</h1>
+                  {passengerButton}
+                </header>
+              )}
               {tab === 'here' ? (
                 <HereScreen t={t} theme={theme} />
               ) : tab === 'course' ? (
@@ -112,10 +121,12 @@ export default function App() {
               ) : (
                 <TranslateScreen key={passenger} passenger={passenger} />
               )}
+              {/* 지금 여기에는 큰 재생기가 있으므로 다른 화면에서만 */}
+              {tab !== 'here' && <MiniPlayer t={t} onOpen={() => setTab('here')} />}
             </main>
             <CourseNotice course={myCourse} t={t} onGo={tab === 'here' ? undefined : () => setTab('here')} />
-            <BottomNav t={t} tab={tab} onSelect={setTab} />
           </div>
+          </NarrationProvider>
         </MyCourse>
       </MapSwitch>
     </div>

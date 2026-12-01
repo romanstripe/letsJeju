@@ -30,9 +30,10 @@ export function formatPeriod(event, lang) {
 }
 
 // 지금 진행 중이거나 예정인 행사만, 시작일 순
-export function useCurrentEvents() {
+export function useCurrentEvents(enabled = true) {
   const [state, setState] = useState({ events: null, failed: false });
   useEffect(() => {
+    if (!enabled) return undefined;
     let cancelled = false;
     loadEvents()
       .then((list) => {
@@ -50,6 +51,6 @@ export function useCurrentEvents() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [enabled]);
   return state;
 }

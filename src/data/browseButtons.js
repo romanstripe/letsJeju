@@ -1,21 +1,20 @@
-// "둘러보기" 위쪽 탭. 바꿀 때는 이 파일만 고친다. 묶음 사이에 세로줄이 그어진다.
-// 쓸 수 있는 값:
-//   'now'  요즘 제주 (이번 달 행사 + 제철 + SNS 핫플 [ ] 자리)
-//   'olle' 올레길: 장소가 아니라 지금 위치에서 가까운 올레 구간 (src/data/olleNearby.js)
+// "둘러보기" 위쪽 탭과 탭마다의 카드 줄. 바꿀 때는 이 파일만 고친다.
+// rows 에 쓸 수 있는 값:
+//   'now'  요즘 뜨는 곳 (이번 달 행사 + 제철 + SNS 핫플)
+//   'activity' 액티비티 (실외 놀거리), 'experience' 체험하기 (실내 관광지)
+//   'olle' 올레길 (지금은 어느 줄에도 없음): 지금 위치에서 가까운 올레 구간 (src/data/olleNearby.js)
 //   'foodRestaurant' 식당, 'foodCafe' 카페 (직접 받은 목록과 API 중 사진 있는 곳)
 //   'market' 시장 (themeGroups 의 market 태그가 있는 쇼핑 분류)
-//   그 밖에는 src/data/tagGroups.js 의 themeGroups id (예: 'withKids' 아이와)
-export const browseButtons = [
-  ['now'],
-  ['oreum', 'sea', 'sunriseSunset'],
-  ['activity', 'olle'],
-  ['market', 'foodRestaurant', 'foodCafe'],
+//   그 밖에는 src/data/tagGroups.js 의 themeGroups id
+export const browseTabs = [
+  { id: 'now', rows: ['now', 'market'] },
+  { id: 'see', rows: ['oreum', 'sea'] },
+  { id: 'play', rows: ['activity', 'experience'] },
+  { id: 'eat', rows: ['foodRestaurant', 'foodCafe'] },
 ];
 
-export const DEFAULT_BUTTON = 'now';
-
 // "실내만"을 쓸 수 있는 탭. 켜면 themeGroups 의 rainyDay(실내) 태그가 있는 곳만 남는다.
-export const INDOOR_BUTTONS = ['activity'];
+export const INDOOR_BUTTONS = []; // 실내는 "체험하기" 줄로 나눠서 지금은 안 씀
 
 // "액티비티"에서 빼는 곳. 비짓제주 체험·어트랙션 태그가 붙어 있지만 놀거리가 아니다.
 export const NOT_ACTIVITY = new Set([
