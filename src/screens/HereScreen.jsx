@@ -26,9 +26,10 @@ const nearby = (point) =>
 // 담은 곳에 해당하는 설명: 이름이 같거나 300m 안. 없으면 undefined.
 // 식당과 카페는 설명 장소 옆에 있어도 그 설명이 아니므로 이름이 같을 때만.
 const isFood = (name) => ['restaurant', 'cafe'].includes(placeKind(name));
+const koOf = (stop) => stop.koName ?? stop.name; // 번역된 이름이면 한국어 이름으로 본다
 const narrationFor = (stop) =>
   narrations.find(
-    (place) => place.name === stop.name || (!isFood(stop.name) && stop.lat && meters(stop, place) <= 300),
+    (place) => place.name === koOf(stop) || (!isFood(koOf(stop)) && stop.lat && meters(stop, place) <= 300),
   );
 
 // 실제 GPS 는 아직 없다. 지도를 누르면 그곳을 현재 위치로 보고, 근처에 설명 장소가 있으면 자동으로 튼다.
@@ -43,13 +44,13 @@ export default function HereScreen({ t, theme }) {
   const [editing, setEditing] = useState(false);
   const [places, setPlaces] = useState([]); // 장소 종류를 알기 위한 저장 데이터
   useEffect(() => {
-    loadPlaces()
+    loadPlaces('ko') // 종류는 한국어 이름으로 찾는다
       .then(setPlaces)
       .catch((err) => console.error(err.message));
   }, []);
   // "식당", "일몰 / 설명 준비됨"처럼. 설명이 없는 곳은 종류만
   const about = (item) =>
-    [t.kinds[placeKind(item.name, places)], narrationFor(item) && h.status.ready].filter(Boolean).join(' / ');
+    [t.kinds[placeKind(koOf(item), places)], narrationFor(item) && h.status.ready].filter(Boolean).join(' / ');
 
   const hasCourse = stops.length > 0;
   // 편집 중에는 장소를 꾹 눌러 끌어서 순서를 바꾼다
@@ -159,7 +160,7 @@ export default function HereScreen({ t, theme }) {
                     {hasCourse && <b className="next-number">{i + 1}</b>}
                   </Thumb>
                   <span className="next-text">
-                    <span className="next-name" lang="ko">
+                    <span className="next-name" lang={item.nameLang ?? 'ko'}>
                       {item.name}
                     </span>
                     <span className="next-status">

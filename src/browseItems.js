@@ -46,12 +46,12 @@ const sunMarks = (tags) => {
   return (rise ? '☀️' : '') + (set ? '🌙' : '');
 };
 
-function useLoaded(loader, enabled) {
+function useLoaded(loader, enabled, lang) {
   const [state, setState] = useState({ list: null, failed: false });
   useEffect(() => {
     if (!enabled) return undefined;
     let cancelled = false;
-    loader()
+    loader(lang)
       .then((list) => !cancelled && setState({ list, failed: false }))
       .catch((err) => {
         console.error(err.message);
@@ -60,7 +60,7 @@ function useLoaded(loader, enabled) {
     return () => {
       cancelled = true;
     };
-  }, [loader, enabled]);
+  }, [loader, enabled, lang]);
   return state;
 }
 
@@ -93,10 +93,10 @@ export function useBrowseItems(button, { lang, t, here, indoor = false }) {
   const b = t.browse;
   const isFood = button in FOOD;
   const group = themeGroups.find((g) => g.id === button);
-  const places = useLoaded(loadPlaces, Boolean(group) || button === 'experience');
+  const places = useLoaded(loadPlaces, Boolean(group) || button === 'experience', lang);
   const trendList = useLoaded(loadTrends, button === 'now');
-  const food = useLoaded(loadGourmet, isFood);
-  const { events, failed: eventsFailed } = useCurrentEvents(button === 'now');
+  const food = useLoaded(loadGourmet, isFood, lang);
+  const { events, failed: eventsFailed } = useCurrentEvents(button === 'now', lang);
 
   const today = todayInKorea();
   const month = Number(today.slice(4, 6));
@@ -110,7 +110,7 @@ export function useBrowseItems(button, { lang, t, here, indoor = false }) {
         : {
             id: place.id,
             name: place.title,
-            nameLang: 'ko',
+            nameLang: place.textLang ?? 'ko',
             lat: place.lat,
             lng: place.lng,
             photo: place.photo,
@@ -153,7 +153,7 @@ export function useBrowseItems(button, { lang, t, here, indoor = false }) {
               badge: trend.rising ? t.home.trends.rising.badge : b.talked,
               name: trend.name,
               nameLang: 'ko',
-              meta: trend.region,
+              meta: trend.reason || trend.region, // 시트의 '이유'가 있으면 그 한 줄
               lat: trend.lat,
               lng: trend.lng,
               photo: trend.photo ?? place?.photo,
@@ -161,7 +161,7 @@ export function useBrowseItems(button, { lang, t, here, indoor = false }) {
                 type: 'place',
                 data: {
                   ...(place ?? fromTrend(trend)),
-                  ...(trend.photo && { photo: trend.photo, fromTourApi: false }),
+                  ...(trend.photo && { photo: trend.photo }),
                 },
               },
             };
@@ -221,7 +221,7 @@ export function useBrowseItems(button, { lang, t, here, indoor = false }) {
     )
       .filter((p) => p.photo) // 사진 있는 곳만
       .filter((p) => button !== 'market' || p.category === 'c2') // 시장 안의 식당은 뺀다
-      .filter((p) => !['activity', 'experience'].includes(button) || (!NOT_ACTIVITY.has(p.id) && !/휴관|폐업/.test(p.title)))
+      .filter((p) => !['activity', 'experience'].includes(button) || (!NOT_ACTIVITY.has(p.id) && !/휴관|폐업/.test(p.koTitle ?? p.title)))
       .filter((p) => button !== 'activity' || !isIndoor(p))
       .filter((p) => !indoor || INDOOR_TAGS.some((tag) => p.tags.includes(tag)));
     const sorted = [...matched].sort((x, y) => x.title.localeCompare(y.title, 'ko'));

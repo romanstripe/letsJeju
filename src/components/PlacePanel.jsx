@@ -36,9 +36,11 @@ export default function PlacePanel({ place, t, onClose }) {
   const sun = sunLine(place, t);
   const m = t.map;
   const course = useContext(MyCourse);
-  const added = course.has(place.title);
+  const koName = place.koTitle ?? place.title; // 같은 곳인지는 한국어 이름으로 본다
+  const textLang = place.textLang ?? 'ko';
+  const added = course.has(koName);
   const addPlace = () =>
-    course.add({ id: place.id, name: place.title, lat: place.lat, lng: place.lng, photo: place.photo });
+    course.add({ id: place.id, name: place.title, koName, nameLang: textLang, lat: place.lat, lng: place.lng, photo: place.photo });
 
   return (
     <aside className="card panel">
@@ -51,16 +53,16 @@ export default function PlacePanel({ place, t, onClose }) {
         )}
         <p className="panel-meta">
           {m.categories[place.category]}
-          {place.region.length > 0 && <span lang="ko">, {place.region.join(' ')}</span>}
+          {place.region.length > 0 && <span lang={textLang}>, {place.region.join(' ')}</span>}
         </p>
-        <h2 className="panel-title" lang="ko">
+        <h2 className="panel-title" lang={textLang}>
           {place.title}
         </h2>
         {marketDays[place.id] && (
           <p className="panel-meta">{t.browse.marketDays.replace('{days}', marketDaysText(place.id))}</p>
         )}
         {sun && <p className="panel-sun">{sun}</p>}
-        <p className="panel-intro" lang="ko">
+        <p className="panel-intro" lang={textLang}>
           {place.introduction}
         </p>
         <ul className="panel-tags">

@@ -1,14 +1,6 @@
-// 개발/미리보기 서버의 /api/places. 저장해 둔 비짓제주 데이터에서 지도에 필요한 것만 보낸다.
-// 배포용 서버 함수(api/)는 아직 없다.
-import { readFile } from 'node:fs/promises';
-import { cafeNames, gourmetList } from '../src/data/gourmet.js';
-
-const DATA = new URL('../data/visitjeju_kr.json', import.meta.url);
-const TOUR_DATA = new URL('../data/tourapi_jeju_ko.json', import.meta.url);
-// 숙박(c3)은 이 앱에서 안 씀. 정보/기타/미등록(c7~c9)은 지도에서 뺀다.
-const CATEGORIES = new Set(['c1', 'c2', 'c4', 'c5', 'c6']);
+// 원본 데이터를 앱에서 쓰는 모양으로 바꾸는 함수. scripts/build-api-data.mjs 가 쓴다.
 // 좌표가 제주(추자도 포함) 밖이면 뺀다. 좌표가 없는 항목은 lat, lng 를 null 로 보낸다.
-const inJeju = (lat, lng) => lat > 33 && lat < 34.1 && lng > 126 && lng < 127.1;
+export const inJeju = (lat, lng) => lat > 33 && lat < 34.1 && lng > 126 && lng < 127.1;
 
 export function toPlace(item) {
   return {
@@ -41,8 +33,6 @@ export function fromTour(item) {
   };
 }
 
-const readJson = async (url) => JSON.parse(await readFile(url, 'utf8'));
-
 // 직접 받은 목록 밖의 API 식당·카페 판단. TourAPI 는 분류 코드(FD05 = 카페·찻집),
 // 비짓제주는 분류가 없어서 이름과 태그의 낱말로 추정한다.
 const CAFE_NAME = /카페|커피|베이커리|디저트|찻집|티룸|빵집|제과|다방|로스터|cafe|coffee/i;
@@ -58,7 +48,7 @@ const isSame = (a, b) => {
 };
 
 // 사진 있는 API 식당·카페. 이미 목록에 있는 곳은 뺀다. 비짓제주를 먼저, 그다음 TourAPI.
-function apiFood(visit, tour, listed) {
+export function apiFood(visit, tour, listed) {
   const tourGroup = new Map(
     tour.filter((item) => item.contenttypeid === '39').map((item) => [`tour:${item.contentid}`, item.lclsSystm2 === 'FD05' ? 'cafe' : 'restaurant']),
   );
@@ -84,55 +74,14 @@ function apiFood(visit, tour, listed) {
   return added;
 }
 
-// 식당·카페 목록. 저장 데이터에 없는 곳('kakao:' ID 포함)은 이름만 보내고 unknown 으로 표시한다.
-// 외부 API 는 부르지 않는다.
-let gourmetCache;
-
-async function handleGourmet(req, res) {
-  try {
-    if (!gourmetCache) {
-      const [visit, tour] = await Promise.all([readJson(DATA), readJson(TOUR_DATA)]);
-      const byId = new Map([
-        ...visit.map((item) => [item.contentsid, toPlace(item)]),
-        ...tour.map((item) => [`tour:${item.contentid}`, fromTour(item)]),
-      ]);
-      const listed = gourmetList.map(([name, id]) => ({
-        ...(byId.get(id) ?? { id: `name:${name}`, title: name, unknown: true }),
-        group: cafeNames.has(name) ? 'cafe' : 'restaurant',
-      }));
-      gourmetCache = JSON.stringify([...listed, ...apiFood(visit, tour, listed)]);
-    }
-    res.setHeader('Content-Type', 'application/json; charset=utf-8');
-    res.end(gourmetCache);
-  } catch (err) {
-    res.statusCode = 500;
-    res.setHeader('Content-Type', 'text/plain; charset=utf-8');
-    res.end(`저장 데이터를 읽지 못했습니다: ${err.code ?? err.message}`);
-  }
-}
-
-let cache;
-
-async function handle(req, res) {
-  try {
-    cache ??= JSON.stringify(
-      JSON.parse(await readFile(DATA, 'utf8'))
-        .map(toPlace)
-        .filter((p) => CATEGORIES.has(p.category) && (p.lat === null || p.lng === null || inJeju(p.lat, p.lng))),
-    );
-    res.setHeader('Content-Type', 'application/json; charset=utf-8');
-    res.end(cache);
-  } catch (err) {
-    res.statusCode = 500;
-    res.setHeader('Content-Type', 'text/plain; charset=utf-8');
-    res.end(`data/visitjeju_kr.json 을 읽지 못했습니다 (node scripts/check-visitjeju.mjs 로 받기): ${err.code ?? err.message}`);
-  }
-}
-
-export default function placesApi() {
-  const use = (server) => {
-    server.middlewares.use('/api/places', handle);
-    server.middlewares.use('/api/gourmet', handleGourmet);
-  };
-  return { name: 'places-api', configureServer: use, configurePreviewServer: use };
-}
+export const toEvent = (item) => ({
+  id: item.contentid,
+  title: item.title,
+  start: item.eventstartdate,
+  end: item.eventenddate,
+  address: [item.addr1, item.addr2].filter(Boolean).join(' '),
+  tel: item.tel ?? '',
+  photo: item.firstimage || null,
+  lat: Number(item.mapy) || null,
+  lng: Number(item.mapx) || null,
+});

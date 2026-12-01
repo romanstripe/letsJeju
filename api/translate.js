@@ -1,5 +1,5 @@
-// 개발/미리보기 서버의 /api/translate. Google Cloud Translation(v2)을 대신 부른다.
-// 키는 여기(서버)에서만 쓴다. 배포용 서버 함수(api/)는 아직 없다.
+// /api/translate : Google Cloud Translation(v2)을 대신 부른다. (Vercel 함수, 개발 서버도 이 파일을 쓴다)
+// 키는 여기(서버)에서만 쓴다. 환경 변수 GOOGLE_TRANSLATE_KEY, 없으면 GOOGLE_TTS_KEY.
 const LANGS = new Set(['ko', 'en', 'ja', 'zh-CN', 'zh-TW']);
 const MAX_TEXT = 500;
 const MAX_BODY = 4000;
@@ -20,14 +20,16 @@ async function readBody(req) {
   return JSON.parse(body);
 }
 
-async function handle(key, req, res) {
+export default async function handler(req, res) {
+  const key = process.env.GOOGLE_TRANSLATE_KEY || process.env.GOOGLE_TTS_KEY;
   // JSON 만 받는다 (다른 사이트의 단순 폼 요청을 막는다)
   if (req.method !== 'POST' || !String(req.headers['content-type']).startsWith('application/json')) {
     return send(res, 405, { error: 'POST application/json only' });
   }
   let input;
   try {
-    input = await readBody(req);
+    // Vercel 은 본문을 읽어 req.body 에 넣어 준다. 개발 서버에서는 직접 읽는다
+    input = req.body !== undefined ? req.body : await readBody(req);
   } catch {
     return send(res, 400, { error: 'bad request' });
   }
@@ -36,7 +38,7 @@ async function handle(key, req, res) {
     return send(res, 400, { error: 'bad request' });
   }
   if (!key) {
-    console.error('.env.local 에 GOOGLE_TRANSLATE_KEY 또는 GOOGLE_TTS_KEY 가 없습니다.');
+    console.error('환경 변수 GOOGLE_TRANSLATE_KEY 또는 GOOGLE_TTS_KEY 가 없습니다.');
     return send(res, 503, { error: 'no key' });
   }
   try {
@@ -57,11 +59,4 @@ async function handle(key, req, res) {
     console.error(`번역 API 호출 실패: ${err.message}`);
     return send(res, 502, { error: 'translate failed' });
   }
-}
-
-export default function translateApi({ key } = {}) {
-  const use = (server) => {
-    server.middlewares.use('/api/translate', (req, res) => handle(key, req, res));
-  };
-  return { name: 'translate-api', configureServer: use, configurePreviewServer: use };
 }

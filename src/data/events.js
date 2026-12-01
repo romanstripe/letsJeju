@@ -1,12 +1,6 @@
 // 행사 불러오기와 날짜 계산 (홈, 행사 화면 공통). 날짜는 YYYYMMDD 문자열, 기준은 한국 시간.
 import { useEffect, useState } from 'react';
-
-function loadEvents() {
-  return fetch('/api/events').then((res) => {
-    if (!res.ok) throw new Error(`/api/events ${res.status}`);
-    return res.json();
-  });
-}
+import { loadEventList } from './loadPlaces.js';
 
 export function todayInKorea() {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(new Date()).replaceAll('-', '');
@@ -30,12 +24,12 @@ export function formatPeriod(event, lang) {
 }
 
 // 지금 진행 중이거나 예정인 행사만, 시작일 순
-export function useCurrentEvents(enabled = true) {
+export function useCurrentEvents(enabled = true, lang = 'ko') {
   const [state, setState] = useState({ events: null, failed: false });
   useEffect(() => {
     if (!enabled) return undefined;
     let cancelled = false;
-    loadEvents()
+    loadEventList(lang)
       .then((list) => {
         if (cancelled) return;
         const today = todayInKorea();
@@ -51,6 +45,6 @@ export function useCurrentEvents(enabled = true) {
     return () => {
       cancelled = true;
     };
-  }, [enabled]);
+  }, [enabled, lang]);
   return state;
 }
