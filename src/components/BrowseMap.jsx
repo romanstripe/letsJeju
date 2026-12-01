@@ -50,8 +50,9 @@ function pinElement(pin) {
 // path 를 주면 핀 순서대로 잇는다. 'solid' 는 기록용(청록, kind 'missed' 는 잇지 않음).
 // lines([[[lat, lng], ...], ...])를 주면 그 선을 그리고 거기에 맞춰 보여준다.
 // others([{ lat, lng }])는 누를 수 없는 작은 점으로 보여준다.
-// sections([{ id, number, points, active }])는 짧은 선과 번호를 그리고, active 인 선에 지도를 맞춘다.
+// sections([{ id, number, points, active, dashed }])는 짧은 선과 번호를 그리고, active 인 선에 지도를 맞춘다. dashed 는 대략의 선(점선).
 // me 를 주면 현재 위치를 표시하고 그곳을 중심으로 연다. 사용자가 지도를 직접 움직이면 moved 가 true.
+// fit([{ lat, lng }])을 주면 그곳들이 모두 보이게 지도를 맞춘다.
 // locateLabel 을 주면 오른쪽 위에 현재 위치 버튼을 둔다. 누르면 처음 확대 정도로 돌아가고 moved 가 풀린다.
 // onMapClick 을 주면 핀이 아닌 지도를 누른 좌표({ lat, lng })를 알린다.
 // 지도를 꺼 두면 안쪽 컴포넌트를 만들지 않아서 카카오를 부르지 않는다
@@ -60,7 +61,7 @@ export default function BrowseMap(props) {
   return on ? <KakaoMap {...props} /> : <p className="map-message map-off">{offText}</p>;
 }
 
-function KakaoMap({ pins, path = false, lines, others, sections, me, level = LEVEL, onMapClick, onPick, onView, theme, errorText, locateLabel }) {
+function KakaoMap({ pins, fit, path = false, lines, others, sections, me, level = LEVEL, onMapClick, onPick, onView, theme, errorText, locateLabel }) {
   const container = useRef(null);
   const [kakaoMap, setKakaoMap] = useState(null);
   const [failed, setFailed] = useState(false);
@@ -210,6 +211,7 @@ function KakaoMap({ pins, path = false, lines, others, sections, me, level = LEV
         strokeWeight: section.active ? 7 : 4,
         strokeColor: css.getPropertyValue(section.active ? '--accent' : '--teal').trim(),
         strokeOpacity: 0.95,
+        strokeStyle: section.dashed ? 'shortdash' : 'solid',
       });
       const badge = element('button', section.active ? 'section-number is-active' : 'section-number', section.number);
       badge.type = 'button';
@@ -236,6 +238,13 @@ function KakaoMap({ pins, path = false, lines, others, sections, me, level = LEV
   useEffect(() => {
     if (!kakaoMap || !focusId) return;
     const { maps, map } = kakaoMap;
+    // 점 하나뿐인 구간(시작점만)은 너무 확대되지 않게 정해진 정도로 보여준다
+    if (focusPoints.current.length === 1) {
+      const [[lat, lng]] = focusPoints.current;
+      map.setLevel(6);
+      map.setCenter(new maps.LatLng(lat, lng));
+      return;
+    }
     const bounds = new maps.LatLngBounds();
     focusPoints.current.forEach(([lat, lng]) => bounds.extend(new maps.LatLng(lat, lng)));
     map.setBounds(bounds, 60, 60, 60, 60);
@@ -277,6 +286,22 @@ function KakaoMap({ pins, path = false, lines, others, sections, me, level = LEV
     map.setBounds(bounds, 90, 50, path === 'solid' ? 190 : 40, 50);
     if (map.getLevel() < 6) map.setLevel(6);
   }, [kakaoMap, route, lines, path, resized]);
+
+  const fitKey = (fit ?? []).filter((p) => p.lat && p.lng).map((p) => `${p.lat},${p.lng}`).join(' ');
+  useEffect(() => {
+    if (!kakaoMap || !fitKey) return;
+    const { maps, map } = kakaoMap;
+    const points = fitKey.split(' ').map((point) => point.split(',').map(Number));
+    // 한 곳뿐이면 너무 확대되지 않게
+    if (points.length === 1) {
+      map.setLevel(6);
+      map.setCenter(new maps.LatLng(...points[0]));
+      return;
+    }
+    const bounds = new maps.LatLngBounds();
+    points.forEach(([lat, lng]) => bounds.extend(new maps.LatLng(lat, lng)));
+    map.setBounds(bounds, 90, 50, 40, 50);
+  }, [kakaoMap, fitKey, resized]);
 
   const locate = () => {
     const { maps, map } = kakaoMap;

@@ -1,8 +1,10 @@
 // "둘러보기"의 올레길: 코스마다 지금 위치에서 가장 가까운 경로 지점에서 시작하는 1시간 구간 하나.
 // 코스 번호와 상관없이 가까운 순. 거리는 직선거리다.
+// 경로 선이 없는 코스는 주요 장소를 이은 대략의 선(olleApproxLines)을 보여준다.
 import { courses } from './courses.js';
 import { olleCourses } from './olleCourses.js';
 import { olleRoutes } from './olleRoutes.js';
+import { olleApproxLines } from './olleWaypoints.js';
 
 const HOURS = 1;
 const meters = (a, b) => Math.hypot((a[0] - b[0]) * 111000, (a[1] - b[1]) * 93000);
@@ -91,6 +93,7 @@ const savedRoute = (number) => {
 let nets;
 function networks() {
   nets ??= olleCourses.map((course) => {
+    if (course.start) return { course, official: true, net: null };
     const route = course.segments ? { segments: course.segments, source: 'trail' } : savedRoute(course.number);
     return { course, official: route.source === 'trail', net: graph(route.segments) };
   });
@@ -112,7 +115,9 @@ function section({ course, official, net }, here) {
   const from = [here.lat, here.lng];
   // 1시간에 걷는 거리 = 공식 거리 / 공식 소요 시간의 가운데 값
   const limit = (course.km * 1000 * HOURS) / ((course.hours[0] + course.hours[1]) / 2);
-  const { line, distance } = fromNearest(net, from, limit);
+  const { line, distance } = net
+    ? fromNearest(net, from, limit)
+    : { line: olleApproxLines[course.number] ?? [course.start], distance: meters(course.start, from) };
   return {
     id: `olle-section:${course.number}`,
     number: course.number,
@@ -120,6 +125,7 @@ function section({ course, official, net }, here) {
     km: course.km,
     hours: course.hours.join('~'),
     official,
+    startOnly: !net,
     photo: course.photo,
     lat: line[0][0],
     lng: line[0][1],

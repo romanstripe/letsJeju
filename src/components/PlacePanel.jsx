@@ -1,5 +1,6 @@
 import { useContext, useState } from 'react';
 import { MyCourse } from '../myCourse.js';
+import { marketDays, marketDaysText } from '../data/marketDays.js';
 import { themeGroups, amenityGroups, detailOnlyTags } from '../data/tagGroups.js';
 
 // alltag 는 tagGroups 를 거쳐서만 보여준다
@@ -41,6 +42,9 @@ export default function PlacePanel({ place, t, onClose }) {
         <h2 className="panel-title" lang="ko">
           {place.title}
         </h2>
+        {marketDays[place.id] && (
+          <p className="panel-meta">{t.browse.marketDays.replace('{days}', marketDaysText(place.id))}</p>
+        )}
         {place.fromTourApi && place.photo && <p className="panel-meta">{t.events.photoCredit}</p>}
         <p className="panel-intro" lang="ko">
           {place.introduction}

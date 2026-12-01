@@ -8,7 +8,9 @@ import { NEARBY_MAP_LEVEL } from '../config.js';
 import { browseButtons, DEFAULT_BUTTON, INDOOR_BUTTONS, NOT_ACTIVITY } from '../data/browseButtons.js';
 import { formatPeriod, rangeEnd, todayInKorea, useCurrentEvents } from '../data/events.js';
 import { loadGourmet, loadPlaces, loadTrends } from '../data/loadPlaces.js';
+import { isMarketDay, marketDays, marketDaysText } from '../data/marketDays.js';
 import { olleSections } from '../data/olleNearby.js';
+import { olleWaypoints } from '../data/olleWaypoints.js';
 import { seasonal } from '../data/seasonal.js';
 import { themeGroups } from '../data/tagGroups.js';
 import { useCurrentLocation } from '../location.js';
@@ -117,6 +119,7 @@ export default function BrowseScreen({ lang, t, theme }) {
   const [page, setPage] = useState(0);
   const [selected, setSelected] = useState(null);
   const [indoorOnly, setIndoorOnly] = useState(false);
+  const [todayOnly, setTodayOnly] = useState(false);
   const [olleId, setOlleId] = useState(null);
 
   const isFood = button in FOOD;
@@ -124,6 +127,7 @@ export default function BrowseScreen({ lang, t, theme }) {
   const isNow = button === 'now';
   const canIndoor = INDOOR_BUTTONS.includes(button);
   const indoor = indoorOnly && canIndoor;
+  const marketOnly = todayOnly && button === 'market';
   const group = themeGroups.find((g) => g.id === button);
   const places = useLoaded(loadPlaces, Boolean(group));
   const trendList = useLoaded(loadTrends, isNow);
@@ -132,6 +136,7 @@ export default function BrowseScreen({ lang, t, theme }) {
 
   const today = todayInKorea();
   const month = Number(today.slice(4, 6));
+  const day = Number(today.slice(6, 8));
   const label = (id) => (id === 'now' ? b.now : (b.labels[id] ?? t.tags[id]));
 
   // 어떤 버튼이든 카드 모양 하나로 바꾼다
@@ -222,17 +227,19 @@ export default function BrowseScreen({ lang, t, theme }) {
         items: olleSections(here).map((section) => ({
           id: section.id,
           name: b.olleName.replace('{n}', section.number).replace('{title}', section.title),
-          meta: b.olleMeta
+          meta: (section.startOnly ? b.olleMetaStart : b.olleMeta)
             .replace('{d}', (section.distance / 1000).toFixed(1))
             .replace('{km}', section.km)
             .replace('{hours}', section.hours),
           wrap: true,
-          badge: section.official ? null : b.olleWalk,
+          badge: section.startOnly ? b.olleStart : section.official ? null : b.olleWalk,
           photo: section.photo,
-          credit: t.events.visitCredit,
+          credit: section.photo ? t.events.visitCredit : null,
           lat: section.lat,
           lng: section.lng,
           line: section.line,
+          via: olleWaypoints[section.number],
+          approx: section.startOnly,
           open: { type: 'olle' },
         })),
         notice: null,
@@ -253,17 +260,41 @@ export default function BrowseScreen({ lang, t, theme }) {
       .filter((p) => button !== 'activity' || !NOT_ACTIVITY.has(p.id))
       .filter((p) => !indoor || INDOOR_TAGS.some((tag) => p.tags.includes(tag)));
     const sorted = [...matched].sort((x, y) => x.title.localeCompare(y.title, 'ko'));
-    return { items: sorted.map(placeItem), notice: sorted.length === 0 ? t.themes.empty : null };
-  }, [button, indoor, here, places, food, trendList, events, eventsFailed, today, month, lang, t, b]);
+    // 시장 탭: 5일장은 장날을 적고, 오늘 서는 곳에 표시를 붙인다
+    const marketItem = (place) => {
+      const item = placeItem(place);
+      if (!marketDays[place.id]) return item;
+      return {
+        ...item,
+        meta: `${item.meta}, ${b.marketDays.replace('{days}', marketDaysText(place.id))}`,
+        tags: [], // 장날이 잘리지 않게
+        badge: isMarketDay(place.id, day) ? b.marketToday : null,
+        wrap: true,
+      };
+    };
+    return {
+      items: sorted.map(button === 'market' ? marketItem : placeItem),
+      notice: sorted.length === 0 ? t.themes.empty : null,
+    };
+  }, [button, indoor, here, places, food, trendList, events, eventsFailed, today, month, day, lang, t, b]);
+
+  // 오늘 장 서는 곳은 지도 범위나 쪽과 상관없이 위에 알려준다
+  const marketsToday =
+    button === 'market' ? items.filter((i) => isMarketDay(i.id, day)).map((i) => i.name) : [];
 
   // 올레(이미 가까운 순)는 지도 범위와 상관없이 모두 보여준다.
   // 요즘 제주는 지도를 움직이기 전에는 정한 순서대로, 움직이면 다른 탭처럼 보이는 범위의 곳을 보여준다.
   const { list, visible } = useMemo(() => {
     if (isOlle) return { list: items, visible: items.length };
+    // 오늘 장 서는 곳만: 지도 범위 밖이어도 모두 보여준다
+    if (marketOnly) {
+      const open = items.filter((i) => isMarketDay(i.id, day));
+      return { list: open, visible: open.length };
+    }
     if (!isNow) return arrange(items, view, here);
     const result = view?.moved ? arrange(items, view, here) : { list: items, visible: items.length };
     return { list: result.list.slice(0, NOW_COUNT), visible: Math.min(result.visible, NOW_COUNT) };
-  }, [isOlle, isNow, items, view, here]);
+  }, [isOlle, isNow, marketOnly, day, items, view, here]);
   const pageCount = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
   const current = Math.min(page, pageCount - 1);
   const first = current * PAGE_SIZE;
@@ -274,7 +305,7 @@ export default function BrowseScreen({ lang, t, theme }) {
   const sections = useMemo(
     () =>
       isOlle
-        ? shown.map((i, index) => ({ id: i.id, number: index + 1, points: i.line, active: i.id === activeOlle?.id }))
+        ? shown.map((i, index) => ({ id: i.id, number: index + 1, points: i.line, dashed: i.approx, active: i.id === activeOlle?.id }))
         : undefined,
     [isOlle, shown, activeOlle],
   );
@@ -331,7 +362,7 @@ export default function BrowseScreen({ lang, t, theme }) {
       .replace('{from}', first + 1)
       .replace('{to}', Math.min(first + PAGE_SIZE, visible))
       .replace('{total}', visible);
-  } else if (isNow && !view?.moved) {
+  } else if (marketOnly || (isNow && !view?.moved)) {
     order = null; // 가까운 순이 아니다
   } else if (view && first < visible) {
     order = (view.moved ? b.order : b.orderHere)
@@ -362,7 +393,8 @@ export default function BrowseScreen({ lang, t, theme }) {
       <section className="card map-area">
         {/* 올레는 지도를 구간에 맞추므로 따로 만든다 (직접 움직인 상태가 다른 탭에 남지 않게) */}
         <BrowseMap
-          key={isOlle ? 'olle' : isNow ? 'now' : 'places'}
+          key={isOlle ? 'olle' : isNow ? 'now' : marketOnly ? 'today-markets' : 'places'}
+          fit={marketOnly ? list : undefined}
           pins={pins}
           others={others}
           sections={sections}
@@ -395,6 +427,32 @@ export default function BrowseScreen({ lang, t, theme }) {
             >
               {indoor ? b.indoorOn : b.indoorOnly}
             </button>
+          )}
+          {/* 오늘 장 서는 곳: 누르면 그곳만 */}
+          {marketsToday.length > 0 && (
+            <button
+              type="button"
+              className="indoor-toggle"
+              aria-pressed={marketOnly}
+              onClick={() => {
+                setTodayOnly(!todayOnly);
+                setPage(0);
+              }}
+            >
+              {marketOnly ? b.marketTodayOn : b.marketTodayList.replace('{names}', marketsToday.join(', '))}
+            </button>
+          )}
+          {/* 고른 코스의 주요 동선 */}
+          {activeOlle?.via && (
+            <div className="browse-notice olle-via" role="status">
+              <b>
+                {activeOlle.name}
+                , {b.olleVia}
+              </b>
+              <p lang="ko">{activeOlle.via.stops.join(' → ')}</p>
+              {activeOlle.approx && <p>{b.olleApproxNote}</p>}
+              {activeOlle.via.note && <p>{b[activeOlle.via.note]}</p>}
+            </div>
           )}
           {notice && (
             <p className="browse-notice" role="status">

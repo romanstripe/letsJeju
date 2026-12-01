@@ -7,6 +7,7 @@ import { NARRATION_RADIUS_M, NEARBY_MAP_LEVEL } from '../config.js';
 import { narrations } from '../data/narrations.js';
 import { useCurrentLocation } from '../location.js';
 import { MyCourse } from '../myCourse.js';
+import { useDragSort } from '../useDragSort.js';
 
 const noop = () => {};
 
@@ -29,12 +30,14 @@ export default function HereScreen({ t, theme }) {
   const h = t.here;
   const m = t.myCourse;
   const here = useCurrentLocation();
-  const { stops, name: courseName, remove, shift } = useContext(MyCourse);
+  const { stops, name: courseName, remove, move } = useContext(MyCourse);
   const [arrivedId, setArrivedId] = useState(null);
   const [spot, setSpot] = useState(null); // 눌러서 만든 가상 위치
   const [editing, setEditing] = useState(false);
 
   const hasCourse = stops.length > 0;
+  // 편집 중에는 장소를 꾹 눌러 끌어서 순서를 바꾼다
+  const sort = useDragSort(editing && hasCourse, move, '.next-card');
   // 아직 도착한 곳이 없으면 코스에서 설명이 있는 첫 곳을 보여준다
   const first = stops.map(narrationFor).find(Boolean) ?? narrations[0];
   const place = narrations.find((item) => item.id === arrivedId) ?? first;
@@ -125,10 +128,17 @@ export default function HereScreen({ t, theme }) {
           ) : (
             <h2>{h.nextTitle}</h2>
           )}
-          <ul className="next-list">
+          {hasCourse && editing && <p className="next-status next-hint">{m.dragHint}</p>}
+          <ul ref={sort.listRef} className={editing && hasCourse ? 'next-list is-sorting' : 'next-list'}>
             {list.map((item, i) => (
-              <li key={item.id} className="next-item">
-                <button type="button" className="next-row" onClick={() => visit(item)}>
+              <li key={item.id} data-id={item.id} className={sort.dragId === item.id ? 'next-item is-dragging' : 'next-item'}>
+                <button
+                  type="button"
+                  className="next-row"
+                  onPointerDown={(event) => sort.onPointerDown(event, item.id)}
+                  onContextMenu={editing ? (event) => event.preventDefault() : undefined}
+                  onClick={() => !sort.wasDragged() && visit(item)}
+                >
                   <Thumb photo={item.photo} className="thumb-large">
                     {hasCourse && <b className="next-number">{i + 1}</b>}
                   </Thumb>
@@ -151,12 +161,6 @@ export default function HereScreen({ t, theme }) {
                 </button>
                 {hasCourse && editing && (
                   <span className="next-tools">
-                    <button type="button" aria-label={m.up} disabled={i === 0} onClick={() => shift(item.id, -1)}>
-                      ↑
-                    </button>
-                    <button type="button" aria-label={m.down} disabled={i === list.length - 1} onClick={() => shift(item.id, 1)}>
-                      ↓
-                    </button>
                     <button type="button" aria-label={m.remove} onClick={() => remove(item.id)}>
                       <Icon name="close" size={18} />
                     </button>

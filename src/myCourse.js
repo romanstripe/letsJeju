@@ -3,7 +3,7 @@
 // 장소 하나: { id, name(한국어), lat, lng, photo }. 좌표가 없으면 lat, lng 는 비어 있다.
 import { createContext, useCallback, useEffect, useMemo, useState } from 'react';
 
-export const MyCourse = createContext({ stops: [], name: null, has: () => false, add: () => {}, start: () => {}, remove: () => {}, shift: () => {} });
+export const MyCourse = createContext({ stops: [], name: null, has: () => false, add: () => {}, start: () => {}, remove: () => {}, move: () => {} });
 
 const NOTICE_MS = 8000;
 const located = (stop) => Boolean(stop?.lat && stop?.lng);
@@ -81,20 +81,18 @@ export function useMyCourse(origin) {
     [stops],
   );
 
-  // 위(-1)나 아래(1)로 한 칸
-  const shift = useCallback(
-    (id, step) => {
-      const from = stops.findIndex((stop) => stop.id === id);
-      const to = from + step;
-      if (from < 0 || to < 0 || to >= stops.length) return;
-      setStops(stops.toSpliced(from, 1).toSpliced(to, 0, stops[from]));
-    },
-    [stops],
-  );
+  // id 를 to 번째 자리로. 끄는 중에 이어서 불리므로 항상 최신 목록을 기준으로 한다
+  const move = useCallback((id, to) => {
+    setStops((list) => {
+      const from = list.findIndex((stop) => stop.id === id);
+      if (from < 0 || from === to) return list;
+      return list.toSpliced(from, 1).toSpliced(to, 0, list[from]);
+    });
+  }, []);
 
   const actions = useMemo(
-    () => ({ stops, name, has, add, start, remove, shift }),
-    [stops, name, has, add, start, remove, shift],
+    () => ({ stops, name, has, add, start, remove, move }),
+    [stops, name, has, add, start, remove, move],
   );
   return { stops, notice, actions, close: () => setNotice(null) };
 }
