@@ -1,5 +1,6 @@
 import { useContext, useState } from 'react';
 import { MyCourse } from '../myCourse.js';
+import { useNames } from '../names/NamesProvider.jsx';
 import { marketDays, marketDaysText } from '../data/marketDays.js';
 import { todayInKorea } from '../data/events.js';
 import { sunClock, sunMinutes, sunSpot } from '../data/sunTimes.js';
@@ -38,9 +39,10 @@ export default function PlacePanel({ place, t, onClose }) {
   const course = useContext(MyCourse);
   const koName = place.koTitle ?? place.title; // 같은 곳인지는 한국어 이름으로 본다
   const textLang = place.textLang ?? 'ko';
+  const koLine = useNames().koLine(koName, place.title);
   const added = course.has(koName);
   const addPlace = () =>
-    course.add({ id: place.id, name: place.title, koName, nameLang: textLang, lat: place.lat, lng: place.lng, photo: place.photo });
+    course.add({ id: place.id, name: koName, lat: place.lat, lng: place.lng, photo: place.photo });
 
   return (
     <aside className="card panel">
@@ -53,16 +55,21 @@ export default function PlacePanel({ place, t, onClose }) {
         )}
         <p className="panel-meta">
           {m.categories[place.category]}
-          {place.region.length > 0 && <span lang={textLang}>, {place.region.join(' ')}</span>}
+          {place.region.length > 0 && <span lang={place.regionLang ?? 'ko'}>, {place.region.join(' ')}</span>}
         </p>
         <h2 className="panel-title" lang={textLang}>
           {place.title}
         </h2>
+        {koLine && (
+          <p className="ko-name" lang="ko">
+            {koLine}
+          </p>
+        )}
         {marketDays[place.id] && (
           <p className="panel-meta">{t.browse.marketDays.replace('{days}', marketDaysText(place.id))}</p>
         )}
         {sun && <p className="panel-sun">{sun}</p>}
-        <p className="panel-intro" lang={textLang}>
+        <p className="panel-intro" lang={place.introLang ?? 'ko'}>
           {place.introduction}
         </p>
         <ul className="panel-tags">

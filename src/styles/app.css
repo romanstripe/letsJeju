@@ -1945,3 +1945,23 @@ button:disabled {
   width: 64px;
   height: 64px;
 }
+
+/* 외국어 화면에서 장소의 한국어 이름 */
+.ko-name {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--faint);
+}
+
+.here-side .narration-name {
+  grid-column: 2;
+  min-width: 0;
+}
+
+.course-stops button > span {
+  min-width: 0;
+}

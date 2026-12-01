@@ -1,7 +1,7 @@
 export default {
   nativeName: '繁體中文',
   app: {
-    name: '[應用程式名稱]',
+    name: "Let's Jeju",
   },
   language: {
     title: '請選擇語言',

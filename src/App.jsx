@@ -6,6 +6,8 @@ import { MyCourse, useMyCourse } from './myCourse.js';
 import { useCurrentLocation } from './location.js';
 import CourseNotice from './components/CourseNotice.jsx';
 import { load, save } from './storage.js';
+import { useWakeLock } from './useWakeLock.js';
+import { NamesProvider } from './names/NamesProvider.jsx';
 import LanguageScreen from './screens/LanguageScreen.jsx';
 import HereScreen from './screens/HereScreen.jsx';
 import CourseScreen from './screens/CourseScreen.jsx';
@@ -20,6 +22,7 @@ import { NarrationProvider } from './narrationPlayer.jsx';
 const PASSENGER_LANGS = ['en', 'ja', 'zh-CN', 'zh-TW'];
 
 export default function App() {
+  useWakeLock(); // 앱이 켜져 있는 동안 화면이 꺼지지 않게
   const [lang, setLang] = useState(() => {
     const saved = load('lang');
     return LANGS.includes(saved) ? saved : null;
@@ -89,6 +92,7 @@ export default function App() {
 
   return (
     <div className="stage">
+      <NamesProvider lang={lang}>
       <MapSwitch value={{ on: mapOn, offText: t.header.mapDisabled }}>
         <MyCourse value={myCourse.actions}>
           <NarrationProvider>
@@ -129,6 +133,7 @@ export default function App() {
           </NarrationProvider>
         </MyCourse>
       </MapSwitch>
+      </NamesProvider>
     </div>
   );
 }

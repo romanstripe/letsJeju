@@ -55,6 +55,11 @@ function Row({ id, lang, t, here, onMore, onOpen }) {
                 <span className="row-name" lang={item.nameLang}>
                   {item.name}
                 </span>
+                {item.koName && (
+                  <span className="ko-name" lang="ko">
+                    {item.koName}
+                  </span>
+                )}
                 <span className="row-sub">{item.sub ?? item.meta}</span>
               </Box>
             </li>

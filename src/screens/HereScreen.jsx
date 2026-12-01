@@ -8,6 +8,7 @@ import { loadPlaces } from '../data/loadPlaces.js';
 import { narrations } from '../data/narrations.js';
 import { placeKind } from '../data/placeKind.js';
 import { useCurrentLocation } from '../location.js';
+import { useNames } from '../names/NamesProvider.jsx';
 import { Narration } from '../narrationPlayer.jsx';
 import { MyCourse } from '../myCourse.js';
 import { useDragSort } from '../useDragSort.js';
@@ -40,6 +41,7 @@ export default function HereScreen({ t, theme }) {
   const here = useCurrentLocation();
   const { stops, name: courseName, remove, move } = useContext(MyCourse);
   const { id: arrivedId, play } = useContext(Narration);
+  const { lang, nameOf, koLine } = useNames();
   const [spot, setSpot] = useState(null); // 눌러서 만든 가상 위치
   const [editing, setEditing] = useState(false);
   const [places, setPlaces] = useState([]); // 장소 종류를 알기 위한 저장 데이터
@@ -130,8 +132,8 @@ export default function HereScreen({ t, theme }) {
           {hasCourse ? (
             <header className="my-course-head">
               <div>
-                <h2 className="my-course-name" lang={courseName ? 'ko' : undefined}>
-                  {courseName ?? m.mine}
+                <h2 className="my-course-name" lang={courseName ? (courseName[lang] ? lang : 'ko') : undefined}>
+                  {courseName ? (courseName[lang] ?? courseName.ko) : m.mine}
                 </h2>
                 <p className="next-status">
                   {m.count.replace('{n}', stops.length)}
@@ -160,9 +162,14 @@ export default function HereScreen({ t, theme }) {
                     {hasCourse && <b className="next-number">{i + 1}</b>}
                   </Thumb>
                   <span className="next-text">
-                    <span className="next-name" lang={item.nameLang ?? 'ko'}>
-                      {item.name}
+                    <span className="next-name" lang={lang}>
+                      {nameOf(koOf(item))}
                     </span>
+                    {koLine(koOf(item)) && (
+                      <span className="ko-name" lang="ko">
+                        {koOf(item)}
+                      </span>
+                    )}
                     <span className="next-status">
                       {hasCourse && courseName && !item.fromCourse && <span className="next-own">{m.own}</span>}
                       {about(item)}

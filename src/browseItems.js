@@ -8,6 +8,8 @@ import { olleSections } from './data/olleNearby.js';
 import { olleWaypoints } from './data/olleWaypoints.js';
 import { seasonal } from './data/seasonal.js';
 import { sunSpot } from './data/sunTimes.js';
+import { useNames } from './names/NamesProvider.jsx';
+import { nameKey } from './names/nameKey.js';
 import { themeGroups } from './data/tagGroups.js';
 
 export const NOW_COUNT = 16; // "요즘 제주" 카드 수
@@ -45,6 +47,20 @@ const sunMarks = (tags) => {
   const { rise, set } = sunSpot(tags);
   return (rise ? '☀️' : '') + (set ? '🌙' : '');
 };
+
+// 요즘 뜨는 곳의 이름: 시트의 이름_en, 이름_ja, 이름_zh → 공식 이름 → 음역
+function trendName(trend, lang, { nameOf, koLine, official }) {
+  const fromSheet = trend.names?.[lang.slice(0, 2)];
+  const placeName = trend.place && official[nameKey(trend.place.title)];
+  const name = lang === 'ko' ? trend.name : fromSheet || official[nameKey(trend.name)] || placeName || nameOf(trend.name);
+  return { name, nameLang: lang, koName: koLine(trend.name, name) };
+}
+
+function trendTitle(trend, lang, names) {
+  if (lang === 'ko') return {};
+  const { name } = trendName(trend, lang, names);
+  return { title: name, koTitle: trend.name, textLang: lang };
+}
 
 function useLoaded(loader, enabled, lang) {
   const [state, setState] = useState({ list: null, failed: false });
@@ -91,6 +107,7 @@ function nextMarketDate(id, today, lang) {
 
 export function useBrowseItems(button, { lang, t, here, indoor = false }) {
   const b = t.browse;
+  const { nameOf, koLine, official } = useNames();
   const isFood = button in FOOD;
   const group = themeGroups.find((g) => g.id === button);
   const places = useLoaded(loadPlaces, Boolean(group) || button === 'experience', lang);
@@ -111,6 +128,7 @@ export function useBrowseItems(button, { lang, t, here, indoor = false }) {
             id: place.id,
             name: place.title,
             nameLang: place.textLang ?? 'ko',
+            koName: koLine(place.koTitle, place.title),
             lat: place.lat,
             lng: place.lng,
             photo: place.photo,
@@ -151,8 +169,7 @@ export function useBrowseItems(button, { lang, t, here, indoor = false }) {
             return {
               id: `trend:${trend.name}`,
               badge: trend.rising ? t.home.trends.rising.badge : b.talked,
-              name: trend.name,
-              nameLang: 'ko',
+              ...trendName(trend, lang, { nameOf, koLine, official }),
               meta: trend.reason || trend.region, // 시트의 '이유'가 있으면 그 한 줄
               lat: trend.lat,
               lng: trend.lng,
@@ -161,6 +178,7 @@ export function useBrowseItems(button, { lang, t, here, indoor = false }) {
                 type: 'place',
                 data: {
                   ...(place ?? fromTrend(trend)),
+                  ...trendTitle(trend, lang, { nameOf, koLine, official }),
                   ...(trend.photo && { photo: trend.photo }),
                 },
               },
@@ -187,7 +205,8 @@ export function useBrowseItems(button, { lang, t, here, indoor = false }) {
       return {
         items: olleSections(here).map((section) => ({
           id: section.id,
-          name: b.olleName.replace('{n}', section.number).replace('{title}', section.title),
+          name: b.olleName.replace('{n}', section.number).replace('{title}', section.title.split(' - ').map(nameOf).join(' - ')),
+          koName: koLine(section.title, section.title.split(' - ').map(nameOf).join(' - ')),
           meta: (section.startOnly ? b.olleMetaStart : b.olleMeta)
             .replace('{d}', (section.distance / 1000).toFixed(1))
             .replace('{km}', section.km)
@@ -245,7 +264,7 @@ export function useBrowseItems(button, { lang, t, here, indoor = false }) {
       items: sorted.map(button === 'market' ? marketItem : placeItem),
       notice: sorted.length === 0 ? t.themes.empty : null,
     };
-  }, [button, indoor, here, places, food, trendList, events, eventsFailed, today, month, day, lang, t, b]);
+  }, [nameOf, koLine, official, button, indoor, here, places, food, trendList, events, eventsFailed, today, month, day, lang, t, b]);
 
   return { items, notice, day };
 }

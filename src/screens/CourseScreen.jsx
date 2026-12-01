@@ -4,6 +4,7 @@ import Thumb from '../components/Thumb.jsx';
 import { courseFilters, courses, DEFAULT_FILTER } from '../data/courses.js';
 import { olleRoutes } from '../data/olleRoutes.js';
 import { MyCourse } from '../myCourse.js';
+import { useNames } from '../names/NamesProvider.jsx';
 
 const noop = () => {};
 
@@ -31,6 +32,7 @@ const cover = (course) => course.stops.find((stop) => stop.photo)?.photo;
 export default function CourseScreen({ lang, t, theme }) {
   const c = t.course;
   const myCourse = useContext(MyCourse);
+  const { nameOf, koLine } = useNames();
   const [filter, setFilter] = useState(DEFAULT_FILTER);
   const [courseId, setCourseId] = useState(null);
   const [stopIndex, setStopIndex] = useState(0);
@@ -93,8 +95,8 @@ export default function CourseScreen({ lang, t, theme }) {
                   {item.trail || !item.summary ? (
                     <span className="row-sub">{kind(item, c)}</span>
                   ) : (
-                    <span className="row-sub" lang={textLang(item.summary)}>
-                      {text(item.summary).replaceAll(' / ', ', ')}
+                    <span className="row-sub" lang={lang}>
+                      {item.summary.ko.split(' / ').map(nameOf).join(', ')}
                     </span>
                   )}
                 </button>
@@ -115,7 +117,7 @@ export default function CourseScreen({ lang, t, theme }) {
         lng: stop.lng,
         photo: stop.photo,
       })),
-      course.name.ko,
+      course.name, // 언어별 이름 그대로 담아 화면 언어로 보여준다
     );
 
   return (
@@ -159,7 +161,14 @@ export default function CourseScreen({ lang, t, theme }) {
                 <li key={index}>
                   <button type="button" aria-pressed={index === stopIndex} onClick={() => setStopIndex(index)}>
                     <b>{index + 1}</b>
-                    {words('span', stop.name)}
+                    <span>
+                      <span lang={lang}>{nameOf(stop.name.ko)}</span>
+                      {koLine(stop.name.ko) && (
+                        <span className="ko-name" lang="ko">
+                          {stop.name.ko}
+                        </span>
+                      )}
+                    </span>
                   </button>
                 </li>
               ))}

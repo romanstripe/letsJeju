@@ -7,7 +7,9 @@
 // description 과 stop.note 는 지금 화면에 보여주지 않는다.
 // stop: { name, note, move: { mode: 'car' | 'walk' | 'ferry', minutes }, time, stay: 분, withDrive, lat, lng }
 // course: { id, filters, name, summary, description, minutes(전체 분), trail: { km, hours, level }, tip, stops }
-export const courses = [
+import { courseText } from './courseText.js';
+
+const koCourses = [
   {
     "id": "day-1",
     "filters": [
@@ -2008,3 +2010,13 @@ export const courses = [
 // 위쪽 버튼 4개(2x2). 화면 이름은 src/i18n/ 의 course.filters
 export const courseFilters = ['day', 'meal', 'drive', 'olle'];
 export const DEFAULT_FILTER = 'day';
+
+// 제목과 팁의 번역(courseText.js)을 합친다
+export const courses = koCourses.map((course) => {
+  const text = courseText[course.id];
+  return {
+    ...course,
+    name: { ...course.name, ...text?.name },
+    ...(course.tip && { tip: { ...course.tip, ...text?.tip } }),
+  };
+});

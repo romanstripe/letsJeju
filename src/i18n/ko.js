@@ -1,7 +1,7 @@
 export default {
   nativeName: "한국어",
   app: {
-    name: "[앱 이름]",
+    name: "레츠제주",
   },
   language: {
     title: "언어를 고르세요",

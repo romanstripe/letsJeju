@@ -1,14 +1,21 @@
 // 저장해 둔 원본(data/, git 에 없음)에서 화면이 쓰는 필드만 뽑아 public/api-data/<언어>/ 에 만든다.
 // 원본을 새로 받았으면 npm run data 로 다시 만들고 결과를 커밋한다.
 //
-// ko/ 는 전체 값. 다른 언어 폴더에는 번역이 있는 장소의 { id, title, region, introduction } 만 담고
-// (한국어를 복사하지 않는다), 화면이 ko 위에 덮어 쓴다. 파일이 없으면 화면은 ko 를 그대로 쓴다.
-// 언어별 원본: data/visitjeju_<en|jp|cn|zh>.json (node scripts/fetch-visitjeju-locales.mjs)
+// ko/ 는 전체 값. 다른 언어 폴더에는
+//   places.json, gourmet.json: 모든 장소의 { id, title } 과, 번역이 있으면 { region, introduction }.
+//     title 은 공식 이름(비짓제주, TourAPI), 없으면 음역(src/names/transliterate.js). 한국어를 복사하지 않는다.
+//   names.json: 한국어 이름 → 공식 이름 (코스와 설명처럼 장소 id 가 없는 곳에 쓴다)
+// 화면이 ko 위에 덮어 쓰고, 파일이 없으면 ko 를 쓴다.
+// 원본: data/visitjeju_<en|jp|cn|zh>.json (node scripts/fetch-visitjeju-locales.mjs)
+//       data/tourapi_jeju_<en|ja|zh-CN|zh-TW>.json (node scripts/fetch-tourapi-langs.mjs, 있으면)
 // 행사는 TourAPI 한국어만 있어서 ko/events.json 하나다.
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { cafeNames, gourmetList } from '../src/data/gourmet.js';
 import { amenityGroups, detailOnlyTags, themeGroups } from '../src/data/tagGroups.js';
 import { apiFood, fromTour, inJeju, toEvent, toPlace } from '../server/placeData.js';
+import { matchTourNames, officialName } from '../server/placeNames.js';
+import { nameKey } from '../src/names/nameKey.js';
+import { transliterate } from '../src/names/transliterate.js';
 
 const ROOT = new URL('../', import.meta.url);
 // 앱의 언어 → 비짓제주 locale
@@ -71,7 +78,7 @@ async function write(lang, files) {
   for (const [name, list] of Object.entries(files)) {
     const text = JSON.stringify(list);
     await writeFile(new URL(`${name}.json`, dir), text);
-    sizes.push(`${name} ${list.length}개 ${Math.round(Buffer.byteLength(text) / 1024)}KB`);
+    sizes.push(`${name} ${Array.isArray(list) ? list.length : Object.keys(list).length}개 ${Math.round(Buffer.byteLength(text) / 1024)}KB`);
   }
   console.log(`${lang}: ${sizes.join(', ')}`);
 }
@@ -83,19 +90,39 @@ const koPlaces = places.map(card);
 const koGourmet = gourmet.map(card);
 await write('ko', { places: koPlaces, gourmet: koGourmet, events });
 
-for (const [lang, locale] of Object.entries(LOCALES)) {
-  const found = await translations(locale);
-  if (!found) {
-    console.log(`${lang}: data/visitjeju_${locale}.json 이 없어 만들지 않음 (화면은 한국어)`);
-    continue;
+async function tourNames(lang, list) {
+  try {
+    return matchTourNames(list, asList(await readJson(`data/tourapi_jeju_${lang}.json`)));
+  } catch (err) {
+    if (err.code === 'ENOENT') return new Map();
+    throw err;
   }
-  // 이름이 비었거나 한국어 그대로면 번역이 없는 것으로 본다
-  const translated = (list) =>
-    list.flatMap((item) => {
+}
+
+for (const [lang, locale] of Object.entries(LOCALES)) {
+  const found = (await translations(locale)) ?? new Map();
+  const everything = [...new Map([...koPlaces, ...koGourmet].map((item) => [item.id, item])).values()];
+  const fromTourApi = await tourNames(lang, everything);
+  const official = new Map(); // 장소 id → 공식 이름
+  for (const item of everything) {
+    const name = officialName(found.get(item.id)?.title, item.title) ?? fromTourApi.get(item.id);
+    if (name) official.set(item.id, name);
+  }
+
+  const localized = (list) =>
+    list.map((item) => {
       const other = found.get(item.id);
-      if (!other?.title || other.title === item.title) return [];
-      const introduction = other.introduction === item.introduction ? '' : other.introduction;
-      return [{ id: item.id, title: other.title, region: other.region, introduction }];
+      const entry = { id: item.id, title: official.get(item.id) ?? transliterate(item.title, lang) };
+      // 지역과 소개글은 번역이 있을 때만
+      if (other && officialName(other.title, item.title)) {
+        if (other.region.length) entry.region = other.region;
+        if (other.introduction && other.introduction !== item.introduction) entry.introduction = other.introduction;
+      }
+      return entry;
     });
-  await write(lang, { places: translated(koPlaces), gourmet: translated(koGourmet) });
+  const names = {};
+  for (const item of everything) if (official.has(item.id)) names[nameKey(item.title)] ??= official.get(item.id);
+
+  await write(lang, { places: localized(koPlaces), gourmet: localized(koGourmet), names });
+  console.log(`    공식 이름 ${official.size}/${everything.length} (그중 TourAPI ${[...official.keys()].filter((id) => !officialName(found.get(id)?.title, '')).length}), 나머지는 음역`);
 }

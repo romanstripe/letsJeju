@@ -1,4 +1,4 @@
-# 제주 관광 태블릿 웹앱
+# 레츠제주: 제주 관광 태블릿 웹앱
 
 - 한국어로 설명해줘. 바꾼 파일과 이유를 짧게 요약해줘.
 - 한 번에 한 단계만. 끝나면 내가 확인할 방법을 알려주고 멈춰.
@@ -15,6 +15,9 @@
   비짓제주(https), 관광공사, 카카오 REST는 /api/... 를 거쳐서 부른다.
   장소, 식당·카페, 행사는 미리 만든 public/api-data/<언어>/*.json (원본을 새로 받으면 npm run data).
   ko 는 전체 값, 다른 언어는 번역된 글자만. 파일이 없으면 화면이 ko 를 읽는다.
+  오프라인: 서비스 워커(vite-plugin-pwa, vite.config.js)가 화면 파일, api-data, 설명 음성을 저장. 빌드본에서만 동작.
+  장소 이름: 비짓제주 → TourAPI 다국어(활용 신청 후 scripts/fetch-tourapi-langs.mjs) 공식 이름, 없으면 음역(src/names/transliterate.js).
+  외국어 화면은 그 언어 이름을 크게, 한국어 이름을 아래에 작게.
   커밋과 푸시는 사용자가 직접 한다.
   번역과 요즘 뜨는 곳만 Vercel 함수 api/translate.js, api/trends.js (개발 서버도 server/devApi.js 로 같은 파일을 쓴다).
   Vercel 환경 변수: VITE_KAKAO_JS_KEY, GOOGLE_TRANSLATE_KEY(없으면 GOOGLE_TTS_KEY), TRENDS_SHEET_ID(구글 시트 "게시" 탭).

@@ -1,8 +1,10 @@
 import Icon from './Icon.jsx';
+import { useNames } from '../names/NamesProvider.jsx';
 
 // 코스에 담은 뒤 아래에 잠깐 뜨는 알림. onGo 가 없으면(이미 "지금 여기") 이동 버튼은 숨긴다.
 export default function CourseNotice({ course, t, onGo }) {
   const { stops, notice, close } = course;
+  const { nameOf } = useNames();
   if (!notice) return null;
   const m = t.myCourse;
 
@@ -12,7 +14,7 @@ export default function CourseNotice({ course, t, onGo }) {
     if (index < 0) return null;
     if (stops.length === 1) message = m.created;
     else if (index === 0) message = m.addedFirst;
-    else message = m.addedAfter.replace('{name}', stops[index - 1].name);
+    else message = m.addedAfter.replace('{name}', nameOf(stops[index - 1].name));
   }
 
   return (

@@ -1,6 +1,7 @@
 // 장소 목록을 불러오는 곳은 여기 하나.
 // 미리 만들어 둔 파일 (public/api-data, npm run data). ko 는 전체 값이고,
-// 다른 언어 파일에는 번역된 이름, 지역, 소개글만 있다. 파일이 없으면 한국어를 쓴다.
+// 다른 언어 파일에는 그 언어 이름(공식 또는 음역)과, 번역이 있는 지역, 소개글만 있다.
+// 파일이 없으면 한국어를 쓴다.
 const requests = new Map();
 
 // 파일이 없으면 null. (개발 서버는 없는 파일에 index.html 을 200 으로 보내므로 형식까지 본다)
@@ -38,7 +39,7 @@ const loadOther = (name, lang) =>
       });
 
 // 장소, 식당·카페: 한국어 위에 번역된 글자를 덮는다.
-// koTitle 은 코스와 설명에서 같은 곳인지 볼 때, textLang 은 글꼴(lang 속성)에 쓴다.
+// koTitle 은 아래에 작게 보여주고 같은 곳인지 볼 때, textLang, regionLang, introLang 은 글꼴(lang 속성)에 쓴다.
 const merged = new Map();
 function loadTranslated(name, lang = 'ko') {
   const key = `${name}:${lang}`;
@@ -55,10 +56,12 @@ function loadTranslated(name, lang = 'ko') {
             return {
               ...item,
               title: found.title,
-              region: found.region.length ? found.region : item.region,
-              introduction: found.introduction,
+              region: found.region ?? item.region,
+              introduction: found.introduction ?? item.introduction,
               koTitle: item.title,
               textLang: lang,
+              regionLang: found.region ? lang : 'ko',
+              introLang: found.introduction ? lang : 'ko',
             };
           });
         })
@@ -73,6 +76,9 @@ function loadTranslated(name, lang = 'ko') {
 
 export const loadPlaces = (lang) => loadTranslated('places', lang);
 export const loadGourmet = (lang) => loadTranslated('gourmet', lang);
+
+// 한국어 이름 → 공식 외국어 이름
+export const loadNames = async (lang) => (await loadOther('names', lang)) ?? {};
 
 // 행사: 그 언어 파일이 있으면 그것, 없으면 한국어
 export const loadEventList = async (lang = 'ko') => (await loadOther('events', lang)) ?? loadKorean('events');

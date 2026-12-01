@@ -37,6 +37,11 @@ function Card({ item, number, framed, active, onOpen, driveLabel, sunLabel }) {
         <span className="browse-name" lang={item.nameLang}>
           {item.name}
         </span>
+        {item.koName && (
+          <span className="ko-name" lang="ko">
+            {item.koName}
+          </span>
+        )}
         <span className="browse-meta">
           {item.meta}
           {item.tags?.length > 0 && <span className="browse-tags">{item.tags.join(' ')}</span>}

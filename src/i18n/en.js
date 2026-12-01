@@ -1,7 +1,7 @@
 export default {
   nativeName: 'English',
   app: {
-    name: '[App name]',
+    name: "Let's Jeju",
   },
   language: {
     title: 'Choose your language',

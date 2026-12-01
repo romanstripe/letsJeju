@@ -1,5 +1,6 @@
 import { useContext } from 'react';
 import { narrations } from '../data/narrations.js';
+import { useNames } from '../names/NamesProvider.jsx';
 import { Narration } from '../narrationPlayer.jsx';
 import Icon from './Icon.jsx';
 
@@ -7,6 +8,7 @@ import Icon from './Icon.jsx';
 export default function MiniPlayer({ t, onOpen }) {
   const h = t.here;
   const player = useContext(Narration);
+  const { lang, nameOf } = useNames();
   const place = narrations.find((item) => item.id === player.id);
   if (!place || !['playing', 'paused'].includes(player.status)) return null;
   const playing = player.status === 'playing';
@@ -17,7 +19,7 @@ export default function MiniPlayer({ t, onOpen }) {
       <button type="button" className="mini-info" onClick={onOpen}>
         <img src={place.photo} alt="" />
         <span>
-          <b lang="ko">{place.name}</b> {h.status[player.status]}
+          <b lang={lang}>{nameOf(place.name)}</b> {h.status[player.status]}
         </span>
       </button>
       <button type="button" className="mini-toggle" aria-label={playing ? h.pause : h.play} onClick={() => player.toggle(place.id)}>
