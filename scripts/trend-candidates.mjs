@@ -5,6 +5,7 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { setTimeout as sleep } from 'node:timers/promises';
+import { writeTrendCsv } from './trend-csv.mjs';
 
 const ROOT = new URL('../', import.meta.url);
 const BASE = 'https://naverapihub.apigw.ntruss.com';
@@ -394,6 +395,7 @@ try {
     for (const link of p.links) console.log(`    ${link}`);
   }
   console.log('\n저장: data/trend-candidates.json');
+  await writeTrendCsv(); // 구글 시트 "후보" 탭용
 } catch (err) {
   console.error(`\n${err.message}${err.cause ? `\n${err.cause.message}` : ''}`);
   failed = true;

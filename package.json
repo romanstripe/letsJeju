@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "data": "node scripts/build-api-data.mjs"
+    "data": "node scripts/build-api-data.mjs",
+    "trends": "node scripts/trend-candidates.mjs"
   },
   "dependencies": {
     "@fontsource-variable/noto-sans-sc": "^5.3.1",

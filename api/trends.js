@@ -45,7 +45,7 @@ export function parseCsv(text) {
 
 const plainName = (name) => name.toLowerCase().replace(/\(.*?\)|[^0-9a-z가-힣]|제주|서귀포|본점|점$/g, '');
 
-function findPlace({ placeId, name, lat, lng }) {
+export function findPlace({ placeId, name, lat, lng }) {
   if (placeId) return saved.find((p) => p.id === placeId);
   const mine = plainName(name);
   return saved.find(

@@ -18,6 +18,7 @@
   오프라인: 서비스 워커(vite-plugin-pwa, vite.config.js)가 화면 파일, api-data, 설명 음성을 저장. 빌드본에서만 동작.
   장소 이름: 비짓제주 → TourAPI 다국어(활용 신청 후 scripts/fetch-tourapi-langs.mjs) 공식 이름, 없으면 음역(src/names/transliterate.js).
   외국어 화면은 그 언어 이름을 크게, 한국어 이름을 아래에 작게.
+  트렌드(주 1회, 손으로): npm run trends → public/trend-candidates.csv → 커밋. 시트 후보 탭이 IMPORTDATA 로 읽고, 고른 줄만 게시 탭에.
   커밋과 푸시는 사용자가 직접 한다.
   번역과 요즘 뜨는 곳만 Vercel 함수 api/translate.js, api/trends.js (개발 서버도 server/devApi.js 로 같은 파일을 쓴다).
   Vercel 환경 변수: VITE_KAKAO_JS_KEY, GOOGLE_TRANSLATE_KEY(없으면 GOOGLE_TTS_KEY), TRENDS_SHEET_ID(구글 시트 "게시" 탭).

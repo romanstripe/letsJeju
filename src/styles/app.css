@@ -1,3 +1,7 @@
+html {
+  font-size: min(1.25vw, 2dvh);
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -10,15 +14,13 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* 가로 화면을 꽉 채운다. 1024x640 보다 작으면 줄이지 않고 스크롤 */
+/* 기준 1280x800 에서 1rem = 16px. 화면 비율에 맞춰 전체가 같이 늘고 줄어든다 */
 /* position: 안쪽의 absolute 요소(화면 읽기용 글자 등)가 페이지를 늘리지 않게 */
 .stage {
   position: relative;
-  width: 100%;
+  width: 100vw;
   height: 100vh;
   height: 100dvh;
-  min-width: 1024px;
-  min-height: 640px;
   overflow: hidden;
   background: var(--bg);
 }
@@ -53,40 +55,40 @@ h2 {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 24px 28px;
+  padding: 1.5rem 1.75rem;
   text-align: center;
 }
 
 .language-title {
-  font-size: 40px;
-  line-height: 52px;
+  font-size: 2.5rem;
+  line-height: 3.25rem;
 }
 
 .language-subtitle {
-  margin-top: 14px;
-  font-size: 20px;
-  line-height: 28px;
+  margin-top: 0.875rem;
+  font-size: 1.25rem;
+  line-height: 1.75rem;
   color: var(--sub);
 }
 
 .language-grid {
-  margin-top: clamp(20px, 6vh, 64px);
-  width: min(1088px, 100%);
+  margin-top: clamp(1.25rem, 6vh, 4rem);
+  width: min(68rem, 100%);
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  gap: 1.25rem;
 }
 
 .language-card {
-  height: clamp(112px, 18.5vh, 180px);
+  height: clamp(7rem, 18.5vh, 11.25rem);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 0.625rem;
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 24px;
+  border-radius: 1.5rem;
 }
 
 .language-card[aria-pressed='true'] {
@@ -95,19 +97,19 @@ h2 {
 }
 
 .language-native {
-  font-size: 34px;
+  font-size: 2.125rem;
   font-weight: 700;
-  line-height: 44px;
+  line-height: 2.75rem;
 }
 
 .language-sub {
-  font-size: 16px;
+  font-size: 1rem;
   color: var(--sub);
 }
 
 .language-hint {
-  margin-top: clamp(20px, 6.5vh, 64px);
-  font-size: 16px;
+  margin-top: clamp(1.25rem, 6.5vh, 4rem);
+  font-size: 1rem;
   color: var(--faint);
 }
 
@@ -115,11 +117,11 @@ h2 {
 .shell {
   position: relative;
   height: 100%;
-  padding: 20px 28px 20px 10px;
+  padding: 1.25rem 1.75rem 1.25rem 0.625rem;
   display: grid;
   grid-template-rows: minmax(0, 1fr);
-  grid-template-columns: 90px minmax(0, 1fr);
-  column-gap: 18px;
+  grid-template-columns: 5.625rem minmax(0, 1fr);
+  column-gap: 1.125rem;
 }
 
 .content {
@@ -127,7 +129,7 @@ h2 {
   min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 1rem;
 }
 
 .content > :not(.translate-bar, .mini-player) {
@@ -138,7 +140,7 @@ h2 {
 .card {
   background: var(--card);
   box-shadow: var(--shadow);
-  border-radius: 24px;
+  border-radius: 1.5rem;
   min-height: 0;
   overflow: hidden;
 }
@@ -148,29 +150,29 @@ h2 {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 1rem;
 }
 
 .translate-bar h1 {
-  font-size: 28px;
+  font-size: 1.75rem;
 }
 
 .pill-button {
-  height: 46px;
+  height: 2.875rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 0.625rem;
   background: var(--card);
   border: 1px solid transparent;
-  border-radius: 23px;
+  border-radius: 1.4375rem;
   box-shadow: var(--shadow);
 }
 
 .pill-button {
-  min-width: 96px;
-  padding: 0 20px;
-  font-size: 16px;
+  min-width: 6rem;
+  padding: 0 1.25rem;
+  font-size: 1rem;
   font-weight: 500;
 }
 
@@ -186,28 +188,28 @@ h2 {
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 6px;
+  gap: 0.375rem;
   min-height: 0;
 }
 
 .side-clock {
-  padding: 2px 0 14px;
+  padding: 0.125rem 0 0.875rem;
   text-align: center;
-  font-size: 20px;
+  font-size: 1.25rem;
   font-weight: 700;
   color: var(--sub);
 }
 
 .side-item {
-  min-height: 62px;
+  min-height: 3.875rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  padding: 6px 2px;
-  border-radius: 16px;
-  font-size: 16px;
+  gap: 0.3125rem;
+  padding: 0.375rem 0.125rem;
+  border-radius: 1rem;
+  font-size: 1rem;
   line-height: 1.25;
   text-align: center;
   color: var(--faint);
@@ -228,75 +230,75 @@ h2 {
 .home {
   height: 100%;
   display: grid;
-  grid-template-columns: 766px 1fr;
+  grid-template-columns: 47.875rem 1fr;
   grid-template-rows: 100%;
-  gap: 20px;
+  gap: 1.25rem;
 }
 
 .place {
-  padding: 32px 28px;
+  padding: 2rem 1.75rem;
 }
 
 .card-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  min-height: 44px;
+  gap: 0.75rem;
+  min-height: 2.75rem;
 }
 
 .card-header h2 {
-  font-size: 20px;
+  font-size: 1.25rem;
 }
 
 .text-button {
-  min-width: 44px;
-  min-height: 44px;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
   flex: none;
-  font-size: 16px;
+  font-size: 1rem;
   color: var(--accent);
   text-decoration: underline;
-  text-underline-offset: 3px;
+  text-underline-offset: 0.1875rem;
 }
 
 .event {
-  margin-top: 4px;
+  margin-top: 0.25rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 1rem;
 }
 
 .event-meta {
-  font-size: 16px;
+  font-size: 1rem;
   color: var(--teal);
 }
 
 .event-note {
-  font-size: 16px;
+  font-size: 1rem;
   color: var(--sub);
 }
 
 .qr {
-  width: 86px;
-  height: 86px;
+  width: 5.375rem;
+  height: 5.375rem;
   flex: none;
   display: grid;
   place-items: center;
   background: var(--qr-bg);
   color: var(--qr-ink);
   border: 1px solid var(--line);
-  border-radius: 12px;
-  font-size: 16px;
+  border-radius: 0.75rem;
+  font-size: 1rem;
   font-weight: 700;
 }
 
 .chip {
   flex: none;
-  padding: 4px 10px;
-  border-radius: 14px;
+  padding: 0.25rem 0.625rem;
+  border-radius: 0.875rem;
   background: var(--chip);
-  font-size: 16px;
+  font-size: 1rem;
   color: var(--sub);
 }
 
@@ -307,9 +309,9 @@ h2 {
 
 .badge {
   flex: none;
-  padding: 4px 8px;
-  border-radius: 7px;
-  font-size: 16px;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.4375rem;
+  font-size: 1rem;
   font-weight: 700;
   color: var(--on-accent);
 }
@@ -329,7 +331,7 @@ h2 {
   flex: none;
   display: block;
   background: color-mix(in srgb, var(--line) 70%, var(--card));
-  border-radius: 14px;
+  border-radius: 0.875rem;
 }
 
 .thumb img {
@@ -349,21 +351,21 @@ img.is-whole,
 }
 
 .thumb-large {
-  width: 48px;
-  height: 48px;
+  width: 3rem;
+  height: 3rem;
 }
 
 .thumb-small {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.75rem;
 }
 
 .tabs {
   grid-column: 1 / -1;
   display: flex;
   align-items: stretch;
-  gap: 4px;
+  gap: 0.25rem;
   border-bottom: 1px solid var(--line);
   white-space: nowrap;
   overflow-x: auto;
@@ -372,11 +374,11 @@ img.is-whole,
 
 .tab {
   flex: none;
-  min-width: 56px;
-  height: 46px;
-  padding: 0 11px;
+  min-width: 3.5rem;
+  height: 2.875rem;
+  padding: 0 0.6875rem;
   border-bottom: 3px solid transparent;
-  font-size: 16px;
+  font-size: 1rem;
   color: var(--sub);
 }
 
@@ -388,40 +390,18 @@ img.is-whole,
 
 .tab-divider {
   width: 1px;
-  margin: 12px 8px;
+  margin: 0.75rem 0.5rem;
   background: var(--line);
-}
-
-/* 좁은 화면에서는 탭 간격을 줄인다 */
-@media (max-width: 1100px) {
-  .tabs {
-    gap: 0;
-  }
-
-  .tab {
-    min-width: 44px;
-    padding: 0 8px;
-    font-size: 16px;
-  }
-
-  .course-left .tab {
-    padding: 0 2px;
-    font-size: 16px;
-  }
-
-  .tab-divider {
-    margin: 12px 4px;
-  }
 }
 
 /* 실내만 켜기 (카드 위의 안내 문구 자리) */
 .indoor-toggle {
   flex: none;
   width: 100%;
-  min-height: 44px;
-  border-radius: 14px;
+  min-height: 2.75rem;
+  border-radius: 0.875rem;
   background: var(--chip);
-  font-size: 16px;
+  font-size: 1rem;
   color: var(--sub);
 }
 
@@ -437,13 +417,13 @@ img.is-whole,
 }
 
 .section-number {
-  width: 30px;
-  height: 30px;
+  width: 1.875rem;
+  height: 1.875rem;
   border: 2px solid var(--card);
   border-radius: 50%;
   background: var(--teal);
   color: var(--on-accent);
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 700;
 }
 
@@ -453,17 +433,17 @@ img.is-whole,
 
 .photo-pin {
   position: relative;
-  width: 52px;
-  height: 60px;
+  width: 3.25rem;
+  height: 3.75rem;
   display: block;
 }
 
 .photo-pin-face {
   position: absolute;
-  left: 2px;
+  left: 0.125rem;
   top: 0;
-  width: 48px;
-  height: 48px;
+  width: 3rem;
+  height: 3rem;
   overflow: hidden;
   border: 3px solid var(--card);
   border-radius: 50%;
@@ -480,10 +460,10 @@ img.is-whole,
 .photo-pin::after {
   content: '';
   position: absolute;
-  left: 20px;
-  top: 46px;
-  border: 6px solid transparent;
-  border-top: 9px solid var(--card);
+  left: 1.25rem;
+  top: 2.875rem;
+  border: 0.375rem solid transparent;
+  border-top: 0.5625rem solid var(--card);
   border-bottom: 0;
 }
 
@@ -501,17 +481,17 @@ img.is-whole,
 
 .photo-pin-number {
   position: absolute;
-  right: -4px;
-  top: -4px;
-  width: 22px;
-  height: 22px;
+  right: -0.25rem;
+  top: -0.25rem;
+  width: 1.375rem;
+  height: 1.375rem;
   display: grid;
   place-items: center;
   border: 2px solid var(--card);
   border-radius: 50%;
   background: var(--text);
   color: var(--card);
-  font-size: 16px;
+  font-size: 1rem;
 }
 
 .photo-pin.is-active .photo-pin-number {
@@ -522,18 +502,18 @@ img.is-whole,
 /* 눌리는 칸은 44px, 보이는 고리는 20px */
 .map-ring {
   position: relative;
-  width: 44px;
-  height: 44px;
+  width: 2.75rem;
+  height: 2.75rem;
 }
 
 .map-ring::before {
   content: '';
   position: absolute;
-  left: 12px;
-  top: 12px;
-  width: 20px;
-  height: 20px;
-  border: 4px solid var(--teal);
+  left: 0.75rem;
+  top: 0.75rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 0.25rem solid var(--teal);
   border-radius: 50%;
   background: var(--card);
 }
@@ -546,20 +526,20 @@ img.is-whole,
   position: absolute;
   left: 50%;
   top: 100%;
-  transform: translate(-50%, -6px);
-  padding: 2px 8px;
-  border-radius: 10px;
+  transform: translate(-50%, -0.375rem);
+  padding: 0.125rem 0.5rem;
+  border-radius: 0.625rem;
   background: var(--card);
   color: var(--text);
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 700;
   white-space: nowrap;
 }
 
 /* 이번 쪽에 없는 곳. 위치만 알려주고 누를 수 없다 */
 .map-dot {
-  width: 10px;
-  height: 10px;
+  width: 0.625rem;
+  height: 0.625rem;
   border: 2px solid var(--card);
   border-radius: 50%;
   background: var(--teal);
@@ -569,46 +549,46 @@ img.is-whole,
 
 /* 현재 위치: 작은 점(.map-dot)과 헷갈리지 않게 색을 반대로 (가운데 밝게, 테두리 청록) */
 .me-dot {
-  width: 22px;
-  height: 22px;
-  border: 6px solid var(--teal);
+  width: 1.375rem;
+  height: 1.375rem;
+  border: 0.375rem solid var(--teal);
   border-radius: 50%;
   background: var(--card);
-  box-shadow: 0 0 0 10px color-mix(in srgb, var(--teal) 25%, transparent);
+  box-shadow: 0 0 0 0.625rem color-mix(in srgb, var(--teal) 25%, transparent);
 }
 
 .drive-time {
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 16px;
+  gap: 0.375rem;
+  font-size: 1rem;
   color: var(--faint);
 }
 
 /* ---------- 지금 여기 ---------- */
 .next-card {
   overflow-y: auto;
-  padding: 18px 20px;
+  padding: 1.125rem 1.25rem;
 }
 
 .next-card h2 {
-  font-size: 16px;
+  font-size: 1rem;
   color: var(--faint);
 }
 
 .next-list {
-  margin-top: 12px;
+  margin-top: 0.75rem;
   display: grid;
-  gap: 14px;
+  gap: 0.875rem;
 }
 
 .next-row {
   width: 100%;
-  min-height: 44px;
+  min-height: 2.75rem;
   text-align: left;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 0.75rem;
 }
 
 .next-text {
@@ -618,12 +598,12 @@ img.is-whole,
 }
 
 .next-name {
-  font-size: 17px;
+  font-size: 1.0625rem;
   font-weight: 700;
 }
 
 .next-status {
-  font-size: 16px;
+  font-size: 1rem;
   color: var(--faint);
 }
 
@@ -632,14 +612,14 @@ img.is-whole,
   height: 100%;
   display: grid;
   grid-template-columns: minmax(0, 0.945fr) minmax(0, 1fr);
-  grid-template-rows: 47px minmax(0, 1fr);
-  gap: 16px;
+  grid-template-rows: 2.9375rem minmax(0, 1fr);
+  gap: 1rem;
 }
 
 .browse-side {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 0.75rem;
   min-height: 0;
 }
 
@@ -648,10 +628,10 @@ img.is-whole,
 }
 
 .browse-notice {
-  padding: 10px 14px;
-  border-radius: 14px;
+  padding: 0.625rem 0.875rem;
+  border-radius: 0.875rem;
   background: var(--chip);
-  font-size: 16px;
+  font-size: 1rem;
   text-align: center;
   color: var(--sub);
 }
@@ -662,7 +642,7 @@ img.is-whole,
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-rows: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  gap: 0.875rem;
 }
 
 .browse-grid li {
@@ -675,7 +655,7 @@ img.is-whole,
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border-radius: 20px;
+  border-radius: 1.25rem;
   background: var(--card);
   box-shadow: var(--shadow);
   text-align: left;
@@ -704,16 +684,16 @@ img.is-whole,
 }
 
 .browse-number {
-  left: 10px;
-  top: 10px;
-  width: 28px;
-  height: 28px;
+  left: 0.625rem;
+  top: 0.625rem;
+  width: 1.75rem;
+  height: 1.75rem;
   display: grid;
   place-items: center;
   border-radius: 50%;
   background: var(--scrim);
   color: var(--on-scrim);
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 700;
 }
 
@@ -723,26 +703,26 @@ img.is-whole,
 }
 
 .browse-badge {
-  right: 10px;
-  top: 10px;
-  padding: 4px 9px;
-  border-radius: 8px;
+  right: 0.625rem;
+  top: 0.625rem;
+  padding: 0.25rem 0.5625rem;
+  border-radius: 0.5rem;
   background: var(--accent);
   color: var(--on-accent);
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 700;
 }
 
 .browse-drive {
-  right: 10px;
-  bottom: 10px;
+  right: 0.625rem;
+  bottom: 0.625rem;
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px 11px;
-  border-radius: 16px;
+  gap: 0.375rem;
+  padding: 0.3125rem 0.6875rem;
+  border-radius: 1rem;
   background: var(--card);
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 700;
 }
 
@@ -750,8 +730,8 @@ img.is-whole,
   flex: none;
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 10px 14px 12px;
+  gap: 0.125rem;
+  padding: 0.625rem 0.875rem 0.75rem;
 }
 
 .browse-name,
@@ -762,39 +742,39 @@ img.is-whole,
 }
 
 .browse-name {
-  font-size: 17px;
+  font-size: 1.0625rem;
   font-weight: 700;
 }
 
 .browse-meta {
-  font-size: 16px;
+  font-size: 1rem;
   color: var(--faint);
 }
 
 .browse-tags {
-  margin-left: 8px;
+  margin-left: 0.5rem;
 }
 
 .browse-pager {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 0.625rem;
 }
 
 .browse-summary {
   flex: 1;
   min-width: 0;
-  font-size: 16px;
+  font-size: 1rem;
   color: var(--faint);
 }
 
 .page-button {
-  width: 44px;
-  height: 44px;
+  width: 2.75rem;
+  height: 2.75rem;
   border-radius: 50%;
   background: var(--card);
   box-shadow: var(--shadow);
-  font-size: 22px;
+  font-size: 1.375rem;
   line-height: 1;
 }
 
@@ -807,15 +787,15 @@ img.is-whole,
 .course {
   height: 100%;
   display: grid;
-  grid-template-columns: clamp(280px, 27.8%, 440px) minmax(0, 1fr) clamp(280px, 27.8%, 440px);
+  grid-template-columns: clamp(17.5rem, 27.8%, 27.5rem) minmax(0, 1fr) clamp(17.5rem, 27.8%, 27.5rem);
   grid-template-rows: 100%;
-  gap: 20px;
+  gap: 1.25rem;
 }
 
 .course-hero-text {
   position: relative;
   width: 100%;
-  padding: 28px 20px 10px;
+  padding: 1.75rem 1.25rem 0.625rem;
   background: linear-gradient(transparent, var(--scrim));
   color: var(--on-scrim);
 }
@@ -830,45 +810,45 @@ img.is-whole,
 .log {
   height: 100%;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(320px, 31%, 460px);
+  grid-template-columns: minmax(0, 1fr) clamp(20rem, 31%, 28.75rem);
   grid-template-rows: 100%;
-  gap: 20px;
+  gap: 1.25rem;
 }
 
 .take-banner {
   position: absolute;
-  left: 16px;
-  right: 16px;
-  bottom: 36px;
+  left: 1rem;
+  right: 1rem;
+  bottom: 2.25rem;
   z-index: 30;
   display: flex;
   align-items: center;
-  gap: 18px;
-  padding: 14px 16px;
-  border-radius: 20px;
+  gap: 1.125rem;
+  padding: 0.875rem 1rem;
+  border-radius: 1.25rem;
   background: var(--scrim);
   color: var(--on-scrim);
 }
 
 .take-banner h2 {
-  font-size: 19px;
+  font-size: 1.1875rem;
 }
 
 .take-banner p {
-  margin-top: 4px;
-  font-size: 16px;
+  margin-top: 0.25rem;
+  font-size: 1rem;
 }
 
 .take-banner .qr {
-  width: 84px;
-  height: 84px;
+  width: 5.25rem;
+  height: 5.25rem;
 }
 
 .take-close {
   flex: none;
   align-self: flex-start;
-  width: 44px;
-  height: 44px;
+  width: 2.75rem;
+  height: 2.75rem;
   margin-left: auto;
   display: grid;
   place-items: center;
@@ -878,11 +858,11 @@ img.is-whole,
 .log-card {
   display: flex;
   flex-direction: column;
-  padding: 14px 20px;
+  padding: 0.875rem 1.25rem;
 }
 
 .log-card h2 {
-  font-size: 18px;
+  font-size: 1.125rem;
 }
 
 .log-scroll {
@@ -897,10 +877,10 @@ img.is-whole,
 }
 
 .log-scroll h3 {
-  margin-top: 8px;
-  padding-top: 14px;
+  margin-top: 0.5rem;
+  padding-top: 0.875rem;
   border-top: 1px solid var(--line);
-  font-size: 16px;
+  font-size: 1rem;
   color: var(--faint);
 }
 
@@ -908,26 +888,26 @@ img.is-whole,
   position: relative;
   display: flex;
   align-items: center;
-  gap: 14px;
-  margin-top: 14px;
+  gap: 0.875rem;
+  margin-top: 0.875rem;
 }
 
 /* 시간순 연결선 */
 .log-list .log-row + .log-row::before {
   content: '';
   position: absolute;
-  left: 23px;
-  top: -12px;
-  height: 10px;
-  width: 2px;
+  left: 1.4375rem;
+  top: -0.75rem;
+  height: 0.625rem;
+  width: 0.125rem;
   background: var(--line);
 }
 
 .log-ring {
   flex: none;
-  width: 14px;
-  height: 14px;
-  margin: 17px;
+  width: 0.875rem;
+  height: 0.875rem;
+  margin: 1.0625rem;
   border: 3px solid var(--teal);
   border-radius: 50%;
 }
@@ -940,13 +920,13 @@ img.is-whole,
 }
 
 .log-name {
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 700;
 }
 
 .log-note,
 .log-row time {
-  font-size: 16px;
+  font-size: 1rem;
   color: var(--faint);
 }
 
@@ -954,14 +934,14 @@ img.is-whole,
 .translate {
   height: 100%;
   display: grid;
-  grid-template-rows: minmax(0, 1fr) 48px;
-  gap: 16px;
+  grid-template-rows: minmax(0, 1fr) 3rem;
+  gap: 1rem;
 }
 
 .talks {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 20px;
+  gap: 1.25rem;
   min-height: 0;
 }
 
@@ -969,7 +949,7 @@ img.is-whole,
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 28px;
+  padding: 1.75rem;
 }
 
 .talk-label,
@@ -978,7 +958,7 @@ img.is-whole,
 }
 
 .talk-label {
-  font-size: 16px;
+  font-size: 1rem;
   color: var(--teal);
 }
 
@@ -990,40 +970,40 @@ img.is-whole,
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  margin: 16px 0;
+  margin: 1rem 0;
   overflow-wrap: anywhere;
 }
 
 .talk-original {
-  font-size: 30px;
+  font-size: 1.875rem;
   font-weight: 700;
-  line-height: 42px;
+  line-height: 2.625rem;
 }
 
 .talk-hint {
-  font-size: 22px;
+  font-size: 1.375rem;
   color: var(--faint);
 }
 
 .talk-translated {
   display: block;
-  min-height: 44px;
-  margin-top: 14px;
+  min-height: 2.75rem;
+  margin-top: 0.875rem;
   text-align: left;
-  font-size: 20px;
-  line-height: 30px;
+  font-size: 1.25rem;
+  line-height: 1.875rem;
   color: var(--sub);
 }
 
 .talk-status {
-  margin-top: 14px;
-  font-size: 16px;
+  margin-top: 0.875rem;
+  font-size: 1rem;
   color: var(--sub);
 }
 
 .mic-button {
-  width: 96px;
-  height: 96px;
+  width: 6rem;
+  height: 6rem;
   flex: none;
   display: grid;
   place-items: center;
@@ -1037,12 +1017,12 @@ img.is-whole,
 }
 
 .mic-button[aria-pressed='true'] {
-  outline: 6px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  outline: 0.375rem solid color-mix(in srgb, var(--accent) 40%, transparent);
 }
 
 .phrases {
   display: flex;
-  gap: 10px;
+  gap: 0.625rem;
   overflow-x: auto;
   white-space: nowrap;
   scrollbar-width: none;
@@ -1058,17 +1038,17 @@ img.is-whole,
 .filters {
   grid-column: 1 / -1;
   display: flex;
-  gap: 8px;
+  gap: 0.5rem;
 }
 
 .filter-button {
-  min-width: 64px;
-  height: 46px;
-  padding: 0 18px;
+  min-width: 4rem;
+  height: 2.875rem;
+  padding: 0 1.125rem;
   border: 1px solid var(--line);
-  border-radius: 23px;
+  border-radius: 1.4375rem;
   background: var(--chip);
-  font-size: 16px;
+  font-size: 1rem;
 }
 
 .filter-button[aria-pressed='true'] {
@@ -1090,11 +1070,11 @@ img.is-whole,
 
 .map-locate {
   position: absolute;
-  right: 12px;
-  top: 12px;
+  right: 0.75rem;
+  top: 0.75rem;
   z-index: 10;
-  width: 48px;
-  height: 48px;
+  width: 3rem;
+  height: 3rem;
   display: grid;
   place-items: center;
   border-radius: 50%;
@@ -1120,14 +1100,14 @@ img.is-whole,
 
 .panel-empty {
   margin: auto;
-  padding: 24px;
+  padding: 1.5rem;
   color: var(--faint);
   text-align: center;
 }
 
 .panel-photo {
   width: 100%;
-  height: 180px;
+  height: 11.25rem;
   flex: none;
   display: grid;
   place-items: center;
@@ -1140,25 +1120,25 @@ img.is-whole,
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  padding: 20px 24px 12px;
+  padding: 1.25rem 1.5rem 0.75rem;
 }
 
 .panel-meta {
-  font-size: 16px;
+  font-size: 1rem;
   color: var(--teal);
 }
 
 .panel-title {
-  margin-top: 10px;
-  font-size: 26px;
-  line-height: 34px;
+  margin-top: 0.625rem;
+  font-size: 1.625rem;
+  line-height: 2.125rem;
   overflow-wrap: anywhere;
 }
 
 .panel-intro {
-  margin-top: 12px;
-  font-size: 16px;
-  line-height: 26px;
+  margin-top: 0.75rem;
+  font-size: 1rem;
+  line-height: 1.625rem;
   color: var(--sub);
   display: -webkit-box;
   -webkit-box-orient: vertical;
@@ -1167,27 +1147,27 @@ img.is-whole,
 }
 
 .panel-tags {
-  margin-top: 14px;
+  margin-top: 0.875rem;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 0.5rem;
 }
 
 .panel-actions {
   display: flex;
-  gap: 10px;
-  padding: 12px 24px 20px;
+  gap: 0.625rem;
+  padding: 0.75rem 1.5rem 1.25rem;
 }
 
 .primary-button,
 .secondary-button {
-  height: 52px;
-  border-radius: 16px;
-  font-size: 16px;
+  height: 3.25rem;
+  border-radius: 1rem;
+  font-size: 1rem;
 }
 
 .primary-button {
-  width: 150px;
+  width: 9.375rem;
   background: var(--accent);
   color: var(--on-accent);
   font-weight: 700;
@@ -1209,11 +1189,11 @@ button:disabled {
 .events-column {
   display: flex;
   flex-direction: column;
-  padding: 20px;
+  padding: 1.25rem;
 }
 
 .events-column h2 {
-  font-size: 20px;
+  font-size: 1.25rem;
 }
 
 .event-detail-body {
@@ -1224,33 +1204,33 @@ button:disabled {
 }
 
 .event-detail-body h2 {
-  margin: 6px 0 12px;
-  font-size: 24px;
+  margin: 0.375rem 0 0.75rem;
+  font-size: 1.5rem;
 }
 
 .event-detail-body img {
   max-width: 100%;
-  height: 170px;
+  height: 10.625rem;
   object-fit: contain;
 }
 
 .event-detail-body figcaption {
-  margin-bottom: 8px;
-  font-size: 16px;
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
   color: var(--faint);
 }
 
 .event-booking {
-  margin-top: 14px;
+  margin-top: 0.875rem;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 0.5rem;
 }
 
 .event-detail > .secondary-button {
   flex: none;
-  margin-top: 12px;
+  margin-top: 0.75rem;
 }
 
 /* ---------- 다크 모드의 카카오 지도 타일 (src/config.js 의 DARK_MAP_FILTER) ---------- */
@@ -1267,7 +1247,7 @@ button:disabled {
 
 .panel-close {
   float: right;
-  margin: -12px -4px 0 8px;
+  margin: -0.75rem -0.25rem 0 0.5rem;
 }
 
 /* ---------- 코스에 담은 알림 ---------- */
@@ -1275,48 +1255,48 @@ button:disabled {
   position: absolute;
   z-index: 30;
   left: 50%;
-  bottom: 24px;
+  bottom: 1.5rem;
   transform: translateX(-50%);
   width: max-content;
-  max-width: calc(100% - 56px);
+  max-width: calc(100% - 3.5rem);
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 10px 10px 10px 22px;
+  gap: 0.75rem;
+  padding: 0.625rem 0.625rem 0.625rem 1.375rem;
   border: 1px solid var(--line);
-  border-radius: 24px;
+  border-radius: 1.5rem;
   background: var(--card);
   box-shadow: var(--shadow);
 }
 
 .course-toast p {
-  margin-right: 8px;
-  font-size: 16px;
+  margin-right: 0.5rem;
+  font-size: 1rem;
   font-weight: 700;
 }
 
 .course-toast-count {
   display: block;
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 400;
   color: var(--faint);
 }
 
 .course-toast-go {
   flex: none;
-  min-height: 44px;
-  padding: 0 20px;
-  border-radius: 22px;
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border-radius: 1.375rem;
   background: var(--accent);
   color: var(--on-accent);
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 700;
 }
 
 .course-toast-close {
   flex: none;
-  width: 44px;
-  height: 44px;
+  width: 2.75rem;
+  height: 2.75rem;
   display: grid;
   place-items: center;
   color: var(--faint);
@@ -1327,29 +1307,29 @@ button:disabled {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 0.75rem;
 }
 
 .next-card .my-course-name {
-  font-size: 17px;
+  font-size: 1.0625rem;
   color: var(--text);
 }
 
 .my-course-edit {
   flex: none;
-  min-width: 64px;
-  min-height: 44px;
-  padding: 0 16px;
-  border-radius: 22px;
+  min-width: 4rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border-radius: 1.375rem;
   background: var(--chip);
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 700;
 }
 
 .next-item {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 0.5rem;
 }
 
 .next-item .next-row {
@@ -1359,26 +1339,26 @@ button:disabled {
 
 .next-number {
   position: absolute;
-  left: 4px;
-  top: 4px;
-  min-width: 20px;
-  height: 20px;
-  border-radius: 10px;
+  left: 0.25rem;
+  top: 0.25rem;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 0.625rem;
   background: var(--scrim);
   color: var(--on-scrim);
-  font-size: 16px;
-  line-height: 20px;
+  font-size: 1rem;
+  line-height: 1.25rem;
   text-align: center;
 }
 
 .next-own {
-  margin-right: 8px;
+  margin-right: 0.5rem;
   color: var(--teal);
   font-weight: 700;
 }
 
 .next-hint {
-  margin-top: 8px;
+  margin-top: 0.5rem;
 }
 
 /* 순서 바꾸기: 꾹 눌러도 글자 선택이나 사진 메뉴가 뜨지 않게 */
@@ -1394,24 +1374,24 @@ button:disabled {
 }
 
 .next-item.is-dragging {
-  border-radius: 14px;
+  border-radius: 0.875rem;
   background: var(--chip);
-  box-shadow: 0 0 0 2px var(--accent);
+  box-shadow: 0 0 0 0.125rem var(--accent);
 }
 
 .next-tools {
   display: flex;
-  gap: 4px;
+  gap: 0.25rem;
 }
 
 .next-tools button {
-  width: 44px;
-  height: 44px;
+  width: 2.75rem;
+  height: 2.75rem;
   display: grid;
   place-items: center;
-  border-radius: 12px;
+  border-radius: 0.75rem;
   background: var(--chip);
-  font-size: 18px;
+  font-size: 1.125rem;
 }
 
 /* ---------- 둘러보기 첫 화면 ---------- */
@@ -1420,18 +1400,18 @@ button:disabled {
   height: 100%;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 0.625rem;
 }
 
 .browse-top {
   display: flex;
-  gap: 6px;
+  gap: 0.375rem;
 }
 
 .browse-top button {
-  min-height: 44px;
-  padding: 0 12px;
-  font-size: 19px;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  font-size: 1.1875rem;
   color: var(--faint);
 }
 
@@ -1451,32 +1431,32 @@ button:disabled {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 12px;
+  padding: 0 0.75rem;
 }
 
 .row-head h2 {
-  font-size: 18px;
+  font-size: 1.125rem;
 }
 
 .row-more {
-  min-width: 44px;
-  min-height: 44px;
-  font-size: 16px;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  font-size: 1rem;
   color: var(--faint);
 }
 
 .row-scroll {
   display: flex;
-  gap: 20px;
+  gap: 1.25rem;
   overflow-x: auto;
   scrollbar-width: none;
-  padding: 0 12px 18px;
-  scroll-padding: 0 12px;
+  padding: 0 0.75rem 1.125rem;
+  scroll-padding: 0 0.75rem;
   scroll-snap-type: x proximity;
 }
 
 .row-scroll li {
-  flex: 0 0 310px;
+  flex: 0 0 19.375rem;
   min-width: 0;
   scroll-snap-align: start;
 }
@@ -1491,8 +1471,8 @@ button:disabled {
   display: block;
   position: relative;
   width: 100%;
-  height: clamp(130px, 21.5vh, 220px);
-  border-radius: 16px;
+  height: clamp(8.125rem, 21.5vh, 13.75rem);
+  border-radius: 1rem;
 }
 
 .row-name,
@@ -1504,18 +1484,18 @@ button:disabled {
 }
 
 .row-name {
-  margin-top: 10px;
-  font-size: 17px;
+  margin-top: 0.625rem;
+  font-size: 1.0625rem;
   font-weight: 700;
 }
 
 .row-sub {
-  font-size: 16px;
+  font-size: 1rem;
   color: var(--faint);
 }
 
 .row-message {
-  padding: 0 12px 18px;
+  padding: 0 0.75rem 1.125rem;
   color: var(--faint);
 }
 
@@ -1531,7 +1511,7 @@ button:disabled {
   top: 0;
   right: 0;
   bottom: 0;
-  width: 420px;
+  width: 26.25rem;
   display: flex;
   flex-direction: column;
 }
@@ -1547,8 +1527,8 @@ button:disabled {
 
 .browse-title {
   align-self: center;
-  padding: 0 8px;
-  font-size: 19px;
+  padding: 0 0.5rem;
+  font-size: 1.1875rem;
 }
 
 /* ---------- 추천 코스 ---------- */
@@ -1556,23 +1536,23 @@ button:disabled {
   height: 100%;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 1.125rem;
   min-width: 0;
 }
 
 .course-cards {
   display: flex;
-  gap: 22px;
+  gap: 1.375rem;
   min-width: 0;
   overflow-x: auto;
   scrollbar-width: none;
-  padding: 0 12px;
-  scroll-padding: 0 12px;
+  padding: 0 0.75rem;
+  scroll-padding: 0 0.75rem;
   scroll-snap-type: x proximity;
 }
 
 .course-cards li {
-  flex: 0 0 352px;
+  flex: 0 0 22rem;
   min-width: 0;
   scroll-snap-align: start;
 }
@@ -1581,8 +1561,8 @@ button:disabled {
   display: block;
   position: relative;
   width: 100%;
-  height: clamp(280px, 56vh, 560px);
-  border-radius: 20px;
+  height: clamp(17.5rem, 56vh, 35rem);
+  border-radius: 1.25rem;
 }
 
 .course-detail {
@@ -1590,7 +1570,7 @@ button:disabled {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   grid-template-rows: 100%;
-  gap: 28px;
+  gap: 1.75rem;
 }
 
 .course-side {
@@ -1602,20 +1582,20 @@ button:disabled {
 
 .course-back {
   align-self: flex-start;
-  min-height: 44px;
-  padding: 0 8px 0 0;
-  font-size: 18px;
+  min-height: 2.75rem;
+  padding: 0 0.5rem 0 0;
+  font-size: 1.125rem;
   color: var(--faint);
 }
 
 .course-title {
-  font-size: 32px;
+  font-size: 2rem;
   line-height: 1.3;
 }
 
 .course-kind {
-  margin-top: 4px;
-  font-size: 17px;
+  margin-top: 0.25rem;
+  font-size: 1.0625rem;
   color: var(--faint);
 }
 
@@ -1623,28 +1603,28 @@ button:disabled {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  margin: 14px 0;
+  margin: 0.875rem 0;
 }
 
 .course-stops button {
   width: 100%;
-  min-height: 56px;
+  min-height: 3.5rem;
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 1.125rem;
   text-align: left;
-  font-size: 20px;
+  font-size: 1.25rem;
 }
 
 .course-stops b {
   flex: none;
-  width: 36px;
-  height: 36px;
+  width: 2.25rem;
+  height: 2.25rem;
   display: grid;
   place-items: center;
   border-radius: 50%;
   background: var(--card);
-  font-size: 16px;
+  font-size: 1rem;
   color: var(--sub);
 }
 
@@ -1654,8 +1634,8 @@ button:disabled {
 }
 
 .course-info p {
-  margin-bottom: 14px;
-  font-size: 17px;
+  margin-bottom: 0.875rem;
+  font-size: 1.0625rem;
 }
 
 .course-info strong {
@@ -1663,31 +1643,31 @@ button:disabled {
 }
 
 .course-info .course-credit {
-  font-size: 16px;
+  font-size: 1rem;
   color: var(--faint);
 }
 
 .course-actions {
   flex: none;
   display: flex;
-  gap: 10px;
+  gap: 0.625rem;
 }
 
 .course-start {
   flex: 1;
-  min-height: 68px;
-  border-radius: 20px;
+  min-height: 4.25rem;
+  border-radius: 1.25rem;
   background: var(--accent);
   color: var(--on-accent);
-  font-size: 22px;
+  font-size: 1.375rem;
   font-weight: 700;
 }
 
 .course-info-button {
-  width: 68px;
-  border-radius: 20px;
+  width: 4.25rem;
+  border-radius: 1.25rem;
   background: var(--chip);
-  font-size: 22px;
+  font-size: 1.375rem;
   font-weight: 700;
 }
 
@@ -1698,24 +1678,24 @@ button:disabled {
 
 /* ---------- 글자 크기 ---------- */
 .side-item {
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 
 .browse-top button,
 .tabs .tab,
 .browse-title {
-  font-size: 24px;
+  font-size: 1.5rem;
 }
 
 .row-head h2,
 .row-name,
 .browse-name {
-  font-size: 22px;
+  font-size: 1.375rem;
 }
 
 .row-sub,
 .browse-meta {
-  font-size: 17px;
+  font-size: 1.0625rem;
 }
 
 /* 지도를 꺼 두면 흐리게 */
@@ -1729,7 +1709,7 @@ button:disabled {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   grid-template-rows: 100%;
-  gap: 28px;
+  gap: 1.75rem;
 }
 
 .here-side {
@@ -1737,7 +1717,7 @@ button:disabled {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 16px;
+  gap: 1rem;
   min-height: 0;
 }
 
@@ -1749,11 +1729,11 @@ button:disabled {
 
 .narration-photo {
   position: relative;
-  height: clamp(200px, 38vh, 420px);
+  height: clamp(12.5rem, 38vh, 26.25rem);
   flex: 0 1 auto;
-  min-height: 140px;
+  min-height: 8.75rem;
   overflow: hidden;
-  border-radius: 24px;
+  border-radius: 1.5rem;
   background: var(--chip);
 }
 
@@ -1766,27 +1746,27 @@ button:disabled {
 }
 
 .narration-caption {
-  margin-top: 18px;
-  font-size: 17px;
+  margin-top: 1.125rem;
+  font-size: 1.0625rem;
   color: var(--faint);
 }
 
 .narration-title {
-  font-size: 36px;
+  font-size: 2.25rem;
   line-height: 1.3;
 }
 
 .narration-player {
   display: flex;
   align-items: center;
-  gap: 20px;
-  margin-top: 16px;
+  gap: 1.25rem;
+  margin-top: 1rem;
 }
 
 .play-button {
   flex: none;
-  width: 72px;
-  height: 72px;
+  width: 4.5rem;
+  height: 4.5rem;
   display: grid;
   place-items: center;
   border-radius: 50%;
@@ -1796,9 +1776,9 @@ button:disabled {
 
 .progress-track {
   flex: 1;
-  height: 6px;
+  height: 0.375rem;
   overflow: hidden;
-  border-radius: 3px;
+  border-radius: 0.1875rem;
   background: var(--line);
 }
 
@@ -1811,25 +1791,25 @@ button:disabled {
 /* 해와 달: 사진이 비쳐 보이는 칩 */
 .browse-sun {
   position: absolute;
-  right: 10px;
-  top: 10px;
-  padding: 3px 9px;
-  border-radius: 999px;
+  right: 0.625rem;
+  top: 0.625rem;
+  padding: 0.1875rem 0.5625rem;
+  border-radius: 62.4375rem;
   background: color-mix(in srgb, var(--card) 40%, transparent);
-  backdrop-filter: blur(4px);
-  font-size: 20px;
+  backdrop-filter: blur(0.25rem);
+  font-size: 1.25rem;
   line-height: 1.3;
 }
 
 .panel-sun {
-  margin: 8px 0;
-  font-size: 17px;
+  margin: 0.5rem 0;
+  font-size: 1.0625rem;
   font-weight: 700;
 }
 
 .photo-source {
-  padding: 0 12px 8px;
-  font-size: 16px;
+  padding: 0 0.75rem 0.5rem;
+  font-size: 1rem;
   color: var(--faint);
 }
 
@@ -1839,11 +1819,11 @@ button:disabled {
   flex: none;
   display: flex;
   align-items: center;
-  gap: 12px;
-  height: 64px;
-  padding: 0 8px;
+  gap: 0.75rem;
+  height: 4rem;
+  padding: 0 0.5rem;
   overflow: hidden;
-  border-radius: 16px;
+  border-radius: 1rem;
   background: var(--card);
   box-shadow: var(--shadow);
 }
@@ -1854,27 +1834,27 @@ button:disabled {
   height: 100%;
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 0.875rem;
   text-align: left;
-  font-size: 17px;
+  font-size: 1.0625rem;
   color: var(--faint);
 }
 
 .mini-info img {
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.625rem;
   object-fit: cover;
 }
 
 .mini-info b {
-  margin-right: 6px;
+  margin-right: 0.375rem;
   color: var(--text);
 }
 
 .mini-toggle {
-  width: 52px;
-  height: 52px;
+  width: 3.25rem;
+  height: 3.25rem;
   display: grid;
   place-items: center;
 }
@@ -1883,12 +1863,12 @@ button:disabled {
   position: absolute;
   left: 0;
   bottom: 0;
-  height: 3px;
+  height: 0.1875rem;
   background: var(--accent);
 }
 
 .shell:has(.mini-player) .course-toast {
-  bottom: 100px;
+  bottom: 6.25rem;
 }
 
 /* 지금 여기: 위는 설명, 남는 자리는 코스 목록 */
@@ -1901,7 +1881,7 @@ button:disabled {
 }
 
 .here-side .narration-photo {
-  height: clamp(150px, 28vh, 360px);
+  height: clamp(9.375rem, 28vh, 22.5rem);
 }
 
 .here-side .next-card {
@@ -1912,17 +1892,17 @@ button:disabled {
 /* 지금 여기: 작은 사진은 왼쪽, 이름과 재생은 오른쪽. 코스 목록 자리를 넓게 */
 .here-side .narration {
   display: grid;
-  grid-template-columns: clamp(160px, 38%, 240px) minmax(0, 1fr);
+  grid-template-columns: clamp(10rem, 38%, 15rem) minmax(0, 1fr);
   grid-template-rows: auto auto auto;
   align-content: center;
-  column-gap: 20px;
+  column-gap: 1.25rem;
 }
 
 .here-side .narration-photo {
   grid-column: 1;
   grid-row: 1 / -1;
   height: 100%;
-  min-height: 160px;
+  min-height: 10rem;
 }
 
 .here-side .narration-caption,
@@ -1937,13 +1917,13 @@ button:disabled {
 }
 
 .here-side .narration-player {
-  gap: 14px;
-  margin-top: 10px;
+  gap: 0.875rem;
+  margin-top: 0.625rem;
 }
 
 .here-side .play-button {
-  width: 64px;
-  height: 64px;
+  width: 4rem;
+  height: 4rem;
 }
 
 /* 외국어 화면에서 장소의 한국어 이름 */
@@ -1952,7 +1932,7 @@ button:disabled {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 400;
   color: var(--faint);
 }
