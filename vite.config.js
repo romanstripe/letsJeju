@@ -22,7 +22,27 @@ export default defineConfig(({ mode }) => {
       VitePWA({
         registerType: "autoUpdate", // 새로 배포하면 다음에 열 때 바꾼다
         injectRegister: false, // 등록은 src/offline.js
-        manifest: false, // 홈 화면 설치용 설정은 안 씀
+        // 홈 화면 설치용 설정. 빌드하면 manifest.webmanifest 가 만들어지고 index.html 에 링크가 들어간다
+        includeAssets: ["icons/apple-touch-icon.png"],
+        manifest: {
+          name: "레츠제주",
+          short_name: "레츠제주",
+          start_url: "/",
+          display: "fullscreen",
+          orientation: "landscape",
+          background_color: "#F3F5F6",
+          theme_color: "#F3F5F6",
+          icons: [
+            { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+            { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
+            {
+              src: "/icons/icon-maskable-512.png",
+              sizes: "512x512",
+              type: "image/png",
+              purpose: "maskable",
+            },
+          ],
+        },
         workbox: {
           // 화면 파일과 장소·행사 데이터는 설치할 때 모두 저장
           globPatterns: ["**/*.{js,css,html}", "api-data/**/*.json"],
