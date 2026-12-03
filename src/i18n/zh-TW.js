@@ -148,7 +148,7 @@ export default {
       foodCafe: '咖啡廳',
       experience: '室內體驗',
     },
-    drive: '[N]分鐘',
+    drive: '{n}分鐘',
     order: '依距地圖中心由近到遠 {from}–{to} / {total}',
     orderHere: '依距目前位置由近到遠 {from}–{to} / {total}',
     noneInView: '地圖範圍內沒有地點',
@@ -175,7 +175,7 @@ export default {
   here: {
     play: '播放解說',
     nextTitle: '下一站',
-    minutes: '[N]分鐘',
+    minutes: '{n}分鐘',
     voice: '韓語語音',
     pause: '暫停',
     status: {

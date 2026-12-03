@@ -148,7 +148,7 @@ export default {
       foodCafe: 'カフェ',
       experience: '体験する',
     },
-    drive: '[N]分',
+    drive: '{n}分',
     order: '地図の中心から近い順 {from}–{to} / {total}',
     orderHere: '現在地から近い順 {from}–{to} / {total}',
     noneInView: '地図内に該当する場所がありません',
@@ -175,7 +175,7 @@ export default {
   here: {
     play: '解説を再生',
     nextTitle: '次のスポット',
-    minutes: '[N]分',
+    minutes: '{n}分',
     voice: '音声は韓国語です',
     pause: '一時停止',
     status: {

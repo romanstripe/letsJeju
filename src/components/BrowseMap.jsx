@@ -61,7 +61,7 @@ export default function BrowseMap(props) {
   return on ? <KakaoMap {...props} /> : <p className="map-message map-off">{offText}</p>;
 }
 
-function KakaoMap({ pins, fit, path = false, lines, others, sections, me, level = LEVEL, onMapClick, onPick, onView, theme, errorText, locateLabel }) {
+function KakaoMap({ pins, fit, path = false, lines, routeLines, others, sections, me, level = LEVEL, onMapClick, onPick, onView, theme, errorText, locateLabel }) {
   const container = useRef(null);
   const [kakaoMap, setKakaoMap] = useState(null);
   const [failed, setFailed] = useState(false);
@@ -265,6 +265,9 @@ function KakaoMap({ pins, fit, path = false, lines, others, sections, me, level 
     let drawn = [];
     if (lines) {
       drawn = lines.map((line) => draw(line, '--accent'));
+    } else if (path && routeLines) {
+      // 길찾기로 받은 길 모양을 그대로 잇는다
+      drawn = routeLines.map((line) => draw(line, '--accent'));
     } else if (path) {
       const stops = pins.filter((pin) => pin.kind !== 'missed');
       if (stops.length > 1) {
@@ -272,7 +275,7 @@ function KakaoMap({ pins, fit, path = false, lines, others, sections, me, level 
       }
     }
     return () => drawn.forEach((line) => line.setMap(null));
-  }, [kakaoMap, path, lines, pins, theme]);
+  }, [kakaoMap, path, lines, routeLines, pins, theme]);
 
   // 코스를 바꾸면 모든 핀이 보이게 맞춘다. 고른 곳만 바뀔 때는 지도를 그대로 둔다.
   const route = path ? pins.map((pin) => `${pin.lat},${pin.lng}`).join(' ') : '';

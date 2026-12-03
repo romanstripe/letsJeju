@@ -151,7 +151,7 @@ export default {
       foodCafe: "카페",
       experience: '체험하기',
     },
-    drive: "[N]분",
+    drive: "{n}분",
     order: "지도 가운데에서 가까운 순 {from}–{to} / {total}",
     orderHere: "지금 위치에서 가까운 순 {from}–{to} / {total}",
     noneInView: "지도에 보이는 곳이 없어요",
@@ -178,7 +178,7 @@ export default {
   here: {
     play: "설명 재생",
     nextTitle: "다음 장소",
-    minutes: "[N]분",
+    minutes: "{n}분",
     voice: '한국어 음성',
     pause: '일시정지',
     status: {

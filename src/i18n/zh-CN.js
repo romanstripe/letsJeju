@@ -148,7 +148,7 @@ export default {
       foodCafe: '咖啡馆',
       experience: '室内体验',
     },
-    drive: '[N]分钟',
+    drive: '{n}分钟',
     order: '按距地图中心由近到远 {from}–{to} / {total}',
     orderHere: '按距当前位置由近到远 {from}–{to} / {total}',
     noneInView: '地图范围内没有地点',
@@ -175,7 +175,7 @@ export default {
   here: {
     play: '播放讲解',
     nextTitle: '下一站',
-    minutes: '[N]分钟',
+    minutes: '{n}分钟',
     voice: '韩语语音',
     pause: '暂停',
     status: {

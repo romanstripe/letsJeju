@@ -7,7 +7,9 @@ import { NARRATION_RADIUS_M, NEARBY_MAP_LEVEL } from '../config.js';
 import { loadPlaces } from '../data/loadPlaces.js';
 import { narrations } from '../data/narrations.js';
 import { placeKind } from '../data/placeKind.js';
-import { useCurrentLocation } from '../location.js';
+import { driveText, minutesText } from '../driveTime.js';
+import { useDriveRoute } from '../driveRoute.js';
+import { setVirtualLocation, useCurrentLocation } from '../location.js';
 import { useNames } from '../names/NamesProvider.jsx';
 import { Narration } from '../narrationPlayer.jsx';
 import { MyCourse } from '../myCourse.js';
@@ -42,7 +44,6 @@ export default function HereScreen({ t, theme }) {
   const { stops, name: courseName, remove, move } = useContext(MyCourse);
   const { id: arrivedId, play } = useContext(Narration);
   const { lang, nameOf, koLine } = useNames();
-  const [spot, setSpot] = useState(null); // 눌러서 만든 가상 위치
   const [editing, setEditing] = useState(false);
   const [places, setPlaces] = useState([]); // 장소 종류를 알기 위한 저장 데이터
   useEffect(() => {
@@ -63,6 +64,18 @@ export default function HereScreen({ t, theme }) {
   const index = narrations.indexOf(place);
   // 담은 코스가 있으면 그 순서대로, 없으면 설명이 있는 곳을 지금 장소 다음부터
   const list = hasCourse ? stops : [...narrations.slice(index + 1), ...narrations.slice(0, index)];
+  // 담은 코스는 현재 위치에서 1번, 그다음은 이전 장소에서 다음 장소까지의 구간 시간.
+  // 길찾기를 경유지로 한 번에 불러 순서대로 잇는다. 못 불러오면 직선 어림, 선도 직선
+  const located = useMemo(() => stops.filter((stop) => stop.lat && stop.lng), [stops]);
+  const routePoints = useMemo(() => (located.length ? [here, ...located] : []), [here, located]);
+  const legs = useDriveRoute(routePoints);
+  const legTime = (item) => {
+    if (!hasCourse) return driveText(h.minutes, here, item); // 코스가 없으면 현재 위치에서
+    const at = located.indexOf(item);
+    if (at < 0) return null;
+    return legs ? minutesText(h.minutes, legs[at].minutes) : driveText(h.minutes, at ? located[at - 1] : here, item);
+  };
+  const routeLines = useMemo(() => legs?.map((leg) => leg.path).filter((line) => line.length > 1), [legs]);
   const ownCount = stops.filter((stop) => !stop.fromCourse).length;
 
   const pins = useMemo(() => {
@@ -84,11 +97,11 @@ export default function HereScreen({ t, theme }) {
 
   const arrive = useCallback((id) => {
     play(id);
-    setSpot(narrations.find((item) => item.id === id));
+    setVirtualLocation(narrations.find((item) => item.id === id));
   }, [play]);
   // 근처에 장소가 없으면 위치만 옮기고, 듣던 설명은 그대로 둔다
   const moveTo = useCallback((point) => {
-    setSpot(point);
+    setVirtualLocation(point);
     const found = nearby(point);
     if (found) play(found.id);
   }, [play]);
@@ -97,7 +110,7 @@ export default function HereScreen({ t, theme }) {
     (stop) => {
       const found = narrationFor(stop);
       if (found) arrive(found.id);
-      else if (stop.lat && stop.lng) setSpot({ lat: stop.lat, lng: stop.lng });
+      else setVirtualLocation(stop);
     },
     [arrive],
   );
@@ -116,7 +129,8 @@ export default function HereScreen({ t, theme }) {
         <BrowseMap
           pins={pins}
           path={hasCourse}
-          me={spot ?? here}
+          routeLines={routeLines}
+          me={here}
           level={NEARBY_MAP_LEVEL}
           onMapClick={moveTo}
           onPick={pick}
@@ -175,11 +189,11 @@ export default function HereScreen({ t, theme }) {
                       {about(item)}
                     </span>
                   </span>
-                  {!editing && (
+                  {!editing && legTime(item) && (
                     <span className="drive-time">
                       <Icon name="car" size={16} />
                       <span className="sr-only">{t.course.modes.car}</span>
-                      {h.minutes}
+                      {legTime(item)}
                     </span>
                   )}
                 </button>

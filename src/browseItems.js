@@ -8,6 +8,7 @@ import { olleSections } from './data/olleNearby.js';
 import { olleWaypoints } from './data/olleWaypoints.js';
 import { seasonal } from './data/seasonal.js';
 import { sunSpot } from './data/sunTimes.js';
+import { driveText } from './driveTime.js';
 import { useNames } from './names/NamesProvider.jsx';
 import { nameKey } from './names/nameKey.js';
 import { themeGroups } from './data/tagGroups.js';
@@ -132,7 +133,7 @@ export function useBrowseItems(button, { lang, t, here, indoor = false }) {
             lat: place.lat,
             lng: place.lng,
             photo: place.photo,
-            drive: b.drive,
+            drive: driveText(b.drive, here, place),
             meta: place.region.at(-1),
             tags: hashtags(place, t),
             sun: button === 'oreum' || button === 'sea' ? sunMarks(place.tags) : null,

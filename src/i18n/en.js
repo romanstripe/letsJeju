@@ -148,7 +148,7 @@ export default {
       foodCafe: 'Cafés',
       experience: 'Experiences',
     },
-    drive: '[N] min',
+    drive: '{n} min',
     order: 'Nearest to map center {from}–{to} of {total}',
     orderHere: 'Nearest to you {from}–{to} of {total}',
     noneInView: 'Nothing in this map area',
@@ -175,7 +175,7 @@ export default {
   here: {
     play: 'Play story',
     nextTitle: 'Next stops',
-    minutes: '[N] min',
+    minutes: '{n} min',
     voice: 'Audio in Korean',
     pause: 'Pause',
     status: {

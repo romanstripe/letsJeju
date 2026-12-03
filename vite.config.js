@@ -11,6 +11,7 @@ export default defineConfig(({ mode }) => {
     "GOOGLE_TRANSLATE_KEY",
     "GOOGLE_TTS_KEY",
     "TRENDS_SHEET_ID",
+    "KAKAO_REST_KEY",
   ]) {
     if (env[name]) process.env[name] = env[name];
   }
