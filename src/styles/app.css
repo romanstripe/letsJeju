@@ -1942,6 +1942,11 @@ button:disabled {
   min-width: 0;
 }
 
-.course-stops button > span {
+.course-stops button > span:not(.drive-time) {
+  flex: 1;
   min-width: 0;
+}
+
+.course-stops .drive-time {
+  flex: none;
 }

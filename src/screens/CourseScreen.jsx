@@ -1,8 +1,11 @@
 import { useCallback, useContext, useMemo, useState } from 'react';
 import BrowseMap from '../components/BrowseMap.jsx';
+import Icon from '../components/Icon.jsx';
 import Thumb from '../components/Thumb.jsx';
 import { courseFilters, courses, DEFAULT_FILTER } from '../data/courses.js';
 import { olleRoutes } from '../data/olleRoutes.js';
+import { useDriveRoute } from '../driveRoute.js';
+import { minutesText } from '../driveTime.js';
 import { MyCourse } from '../myCourse.js';
 import { useNames } from '../names/NamesProvider.jsx';
 
@@ -65,6 +68,23 @@ export default function CourseScreen({ lang, t, theme }) {
     [course, stopIndex],
   );
   const route = course && olleRoutes[course.id];
+
+  // 드라이브 코스는 장소들을 순서대로 이어 길찾기를 한 번에 부른다. 올레길은 따로 가진 경로를 쓴다.
+  // 앞 장소에서 그 장소까지의 구간 시간과 지도 선이 여기서 나온다. 못 불러오면 직선, 시간은 적어 둔 값
+  const located = useMemo(
+    () => (course && !route && !course.trail ? course.stops.filter((stop) => stop.lat && stop.lng) : []),
+    [course, route],
+  );
+  const legs = useDriveRoute(located);
+  const routeLines = useMemo(() => legs?.map((leg) => leg.path).filter((line) => line.length > 1), [legs]);
+  // 이 장소로 오는 길: 걷는 곳은 적어 둔 분, 차로 가는 곳은 길찾기 분
+  const arrival = (stop) => {
+    if (stop.move?.mode === 'walk') return { mode: 'walk', text: minutesText(c.minute, stop.move.minutes) };
+    const at = located.indexOf(stop);
+    if (at < 1) return null;
+    const text = legs ? minutesText(c.minute, legs[at - 1].minutes) : minutesText(c.minute, stop.move?.minutes);
+    return text && { mode: 'car', text };
+  };
   const pickStop = useCallback((index) => setStopIndex(index), []);
 
   function open(id) {
@@ -126,6 +146,7 @@ export default function CourseScreen({ lang, t, theme }) {
         <BrowseMap
           pins={pins}
           path={!route}
+          routeLines={routeLines}
           lines={route?.segments}
           onPick={pickStop}
           onView={noop}
@@ -157,7 +178,9 @@ export default function CourseScreen({ lang, t, theme }) {
             </div>
           ) : (
             <ol className="course-stops">
-              {course.stops.map((stop, index) => (
+              {course.stops.map((stop, index) => {
+                const come = arrival(stop);
+                return (
                 <li key={index}>
                   <button type="button" aria-pressed={index === stopIndex} onClick={() => setStopIndex(index)}>
                     <b>{index + 1}</b>
@@ -169,9 +192,17 @@ export default function CourseScreen({ lang, t, theme }) {
                         </span>
                       )}
                     </span>
+                    {come && (
+                      <span className="drive-time">
+                        <Icon name={come.mode} size={16} />
+                        <span className="sr-only">{c.modes[come.mode]}</span>
+                        {come.text}
+                      </span>
+                    )}
                   </button>
                 </li>
-              ))}
+                );
+              })}
             </ol>
           )}
         </div>
