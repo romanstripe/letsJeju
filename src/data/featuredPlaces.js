@@ -5,4 +5,6 @@
 // reason  : 목적지 카드의 "요즘 여기가 뜨는 이유" 한 줄. 비우면 비짓제주 소개를 보여준다
 export const featuredPlaces = [
   { id: 'yongduam', name: '용두암', placeId: 'CONT_000000000500469', lat: 33.5149624, lng: 126.5116869, reason: '' },
+  { id: 'gwangchigi', name: '광치기해변', placeId: 'CNTS_000000000018413', lat: 33.452452755358465, lng: 126.92458139419557, reason: '' },
+  { id: 'seopjikoji', name: '섭지코지', placeId: 'CONT_000000000500343', lat: 33.4236948, lng: 126.9296022, reason: '' },
 ];

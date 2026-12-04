@@ -1,8 +1,7 @@
 // 피처드 페이지(/featured/<id>)의 구간 음성과 사진을 만든다.
 // 실행: npm run featured -- yongduam
 // 입력: content/places/<id>.json (content/ 는 git 제외라서, 화면이 읽는 값은 아래 결과에 옮겨 적는다)
-// 결과: public/audio/featured/*.mp3, src/data/featured/<id>.json (비짓제주 사진, 커밋한다)
-//       PHOTO_SOURCE=web 이면 src/data/featured-web/<id>.json 도 (인터넷 사진, 시험용, git 제외)
+// 결과: public/audio/featured/*.mp3, src/data/featured/<id>.json (웹 사진 포함, 커밋한다)
 // 사진 파일은 저장하지 않고 주소와 출처 페이지만 적는다.
 // 키: .env.local 의 GOOGLE_TTS_KEY, OPENAI_API_KEY, KAKAO_REST_KEY (web 일 때)
 import { createHash } from 'node:crypto';
@@ -14,7 +13,6 @@ import { SPEAKING_RATE, synthesize, VOICE } from './tts-narration.mjs';
 
 const AUDIO = new URL('public/audio/featured/', ROOT);
 const DATA = new URL('src/data/featured/', ROOT);
-const WEB_DATA = new URL('src/data/featured-web/', ROOT);
 const WEB_CANDIDATES = 8;
 const MIN_WIDTH = 900;
 const MAX_BYTES = 8 * 1024 * 1024;
@@ -203,6 +201,10 @@ async function main(id) {
   const audio = await makeAudio(id, place.대본);
   const candidates = await visitCandidates(place);
   const picks = await pickVisit(config, place);
+  const web = await pickWeb(config, place);
+  place.대본.forEach((part, i) => {
+    if (web[i]) picks[i] = web[i];
+  });
   await save(DATA, id, {
     id,
     name: place.이름,
@@ -210,12 +212,6 @@ async function main(id) {
     fallback: candidates[0],
   });
   console.log(`저장: src/data/featured/${id}.json`);
-
-  if (process.env.PHOTO_SOURCE !== 'web') return;
-  const web = await pickWeb(config, place);
-  // 대본이 바뀌면 맞지 않으므로 장면 글자로 짝을 짓는다
-  await save(WEB_DATA, id, Object.fromEntries(place.대본.map((part, i) => [part.사진, web[i]]).filter(([, photo]) => photo)));
-  console.log(`저장: src/data/featured-web/${id}.json`);
 }
 
 try {

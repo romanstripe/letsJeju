@@ -15,11 +15,7 @@ export default defineConfig(({ mode }) => {
   ]) {
     if (env[name]) process.env[name] = env[name];
   }
-  // 피처드 페이지 사진. PHOTO_SOURCE=web 일 때만 인터넷 사진(시험용), 배포(Vercel)는 항상 비짓제주
-  const photoSource =
-    env.PHOTO_SOURCE === "web" && !process.env.VERCEL ? "web" : "visitjeju";
   return {
-    define: { __PHOTO_SOURCE__: JSON.stringify(photoSource) },
     plugins: [
       react(),
       devApi(),

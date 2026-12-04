@@ -2,8 +2,6 @@
 import { featuredPlaces } from '../data/featuredPlaces.js';
 
 const pages = import.meta.glob('../data/featured/*.json', { eager: true, import: 'default' });
-// PHOTO_SOURCE=web 이 아니면 인터넷 사진 주소는 빌드에도 들어가지 않는다
-const webPhotos = __PHOTO_SOURCE__ === 'web' ? import.meta.glob('../data/featured-web/*.json', { eager: true, import: 'default' }) : {};
 
 const pageOf = (id) => pages[`../data/featured/${id}.json`];
 
@@ -19,7 +17,6 @@ export const findFeatured = ({ name, placeId }) =>
 
 // 구간의 사진. broken(열리지 않은 주소)은 건너뛴다
 export function featuredPhoto(page, index, broken) {
-  const { scene, photo } = page.parts[index];
-  const web = webPhotos[`../data/featured-web/${page.id}.json`]?.[scene];
-  return [web, photo, page.fallback].find((p) => p && !broken?.has(p.url)) ?? page.fallback;
+  const photo = page.parts[index].photo;
+  return [photo, page.fallback].find((p) => p && !broken?.has(p.url)) ?? page.fallback;
 }

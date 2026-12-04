@@ -1,15 +1,13 @@
-// 피처드 구간마다 인터넷 사진을 고른다 (시험용).
+// 피처드 구간마다 사용할 인터넷 사진을 고른다.
 // 실행: node scripts/pick-photos.mjs yongduam
 // 카카오(다음) 이미지 검색 "장소 이름 + 사진 장면" → OpenAI 가 구간마다 한 장 고름
 // 입력: src/data/featured/<id>.json 의 name, parts[].text, parts[].scene
-// 결과: src/data/featured-web/<id>.json (git 제외). 사진 파일은 저장하지 않고 주소와 출처 페이지만.
-//       PHOTO_SOURCE=web 으로 켠 개발 서버에서만 쓰인다.
+// 결과: src/data/featured/<id>.json 의 parts[].photo 에 저장한다.
 // 키: .env.local 의 KAKAO_REST_KEY, OPENAI_API_KEY (모델은 OPENAI_MODEL)
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = new URL('../', import.meta.url);
-const OUT = new URL('src/data/featured-web/', ROOT);
 const DEFAULT_MODEL = 'gpt-6.2-sol';
 const CANDIDATES = 8;
 const MIN_WIDTH = 900;
@@ -155,6 +153,6 @@ for (const [i, part] of page.parts.entries()) {
     chosen[part.scene] = photo;
   }
 }
-await mkdir(OUT, { recursive: true });
-await writeFile(new URL(`${id}.json`, OUT), `${JSON.stringify(chosen, null, 2)}\n`, 'utf8');
-console.log(`저장: src/data/featured-web/${id}.json (${Object.keys(chosen).length}구간)`);
+for (const part of page.parts) if (chosen[part.scene]) part.photo = chosen[part.scene];
+await writeFile(new URL(`src/data/featured/${id}.json`, ROOT), `${JSON.stringify(page, null, 2)}\n`, 'utf8');
+console.log(`저장: src/data/featured/${id}.json (${Object.keys(chosen).length}구간)`);
