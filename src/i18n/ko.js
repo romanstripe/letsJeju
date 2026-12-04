@@ -22,8 +22,9 @@ export default {
     mapOff: "지도 끔",
   },
   nav: {
+    search: "검색하기",
     here: "지금 여기",
-    myCourse: "나의 코스 보기",
+    myCourse: "나의 코스",
     course: "추천 코스",
     browse: "둘러보기",
     log: "오늘 기록",
@@ -73,6 +74,11 @@ export default {
     ],
   },
   myCourse: {
+    addDest: "나의 코스에 추가하기",
+    today: "오늘의 코스",
+    empty: "아직 담은 곳이 없어요",
+    destAdded: "목적지를 추가했어요!",
+    seeInCourse: "나의 코스에서 보기",
     mine: "직접 만든 코스",
     own: "직접 담음",
     ownCount: "직접 담은 곳 {n}곳",

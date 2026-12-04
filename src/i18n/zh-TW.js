@@ -22,6 +22,7 @@ export default {
     mapOff: '地圖關',
   },
   nav: {
+    search: '搜尋',
     here: '目前位置',
     myCourse: '我的路線',
     course: '推薦路線',
@@ -72,6 +73,11 @@ export default {
     ],
   },
   myCourse: {
+    addDest: '加入我的路線',
+    today: '今天的路線',
+    empty: '尚未加入地點',
+    destAdded: '已加入目的地！',
+    seeInCourse: '在我的路線中查看',
     mine: '自訂路線',
     own: '自行加入',
     ownCount: '自行加入 {n}處',

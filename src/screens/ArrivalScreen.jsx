@@ -1,4 +1,6 @@
-// 도착 화면 (design/navi 3): 사진, 소개, 사진 찍는 팁, 근처에서 같이 하기 좋은 곳.
+// "이런 곳이에요" (design/navi 3): 사진, 소개, 사진 찍는 팁, 근처에서 같이 하기 좋은 곳.
+// 목적지에 도착했을 때, 이야기를 끝까지 봤을 때, 나의 코스에서 장소를 눌렀을 때 나온다 (onBack 이 있으면 설명만 보기).
+import Icon from '../components/Icon.jsx';
 import Thumb from '../components/Thumb.jsx';
 import { findSpot, fromPlace, koTitle, meters, sameName, useSpots } from '../destination.js';
 import { driveMinutes } from '../driveTime.js';
@@ -21,13 +23,14 @@ function nearbySpots(spots, destination) {
   return [...picked, ...around.filter((p) => !picked.includes(p))].slice(0, NEAR_COUNT);
 }
 
-export default function ArrivalScreen({ lang, destination, onChoose, onReset }) {
+export default function ArrivalScreen({ lang, destination, onChoose, onReset, onBack, backText, onFeatured }) {
   const t = taxiMessages[lang];
   const a = t.arrival;
   const { nameOf, koLine } = useNames();
   const spots = useSpots(lang) ?? [];
   const spot = findSpot(spots, destination);
-  const story = findFeatured(destination)?.page;
+  const own = findFeatured(destination);
+  const story = own?.page;
   const tipPhoto = story && featuredPhoto(story, TIP_PART);
   const photo = tipPhoto?.url ?? destination.photo ?? spot?.photo;
   const near = nearbySpots(spots, destination);
@@ -52,7 +55,7 @@ export default function ArrivalScreen({ lang, destination, onChoose, onReset }) 
 
       <div className="arrival-info">
         <p className="arrival-label" role="status">
-          {a.label}
+          {t.trip.about}
         </p>
         <h1 lang={lang}>{nameOf(destination.name)}</h1>
         {koLine(destination.name) && (
@@ -60,16 +63,26 @@ export default function ArrivalScreen({ lang, destination, onChoose, onReset }) 
             {destination.name}
           </span>
         )}
-        <p className="arrival-about" lang={spot?.introduction ? (spot.introLang ?? lang) : lang}>
-          {spot?.introduction || a.noAbout}
-        </p>
-        <section className="arrival-tip">
-          <h2>{a.tip}</h2>
-          <p lang={story ? 'ko' : lang}>{story?.parts[TIP_PART]?.text ?? a.noTip}</p>
-        </section>
-        <button type="button" className="taxi-button" onClick={onReset}>
-          {a.again}
-        </button>
+        <div className="arrival-box">
+          <p className="arrival-about" lang={spot?.introduction ? (spot.introLang ?? lang) : lang}>
+            {spot?.introduction || a.noAbout}
+          </p>
+          <section className="arrival-tip">
+            <h2>{a.tip}</h2>
+            <p lang={story ? 'ko' : lang}>{story?.parts[TIP_PART]?.text ?? a.noTip}</p>
+          </section>
+        </div>
+        <div className="arrival-actions">
+          {onBack && own && (
+            <button type="button" className="arrival-story" onClick={() => onFeatured(own.id)}>
+              <Icon name="play" size={20} />
+              {t.trip.story}
+            </button>
+          )}
+          <button type="button" className="taxi-button" onClick={onBack ?? onReset}>
+            {backText ?? a.again}
+          </button>
+        </div>
       </div>
 
       <section className="arrival-near">

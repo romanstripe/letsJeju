@@ -21,6 +21,8 @@ import { NarrationProvider } from '../narrationPlayer.jsx';
 import StartScreen from '../screens/StartScreen.jsx';
 import DestinationScreen from '../screens/DestinationScreen.jsx';
 import ArrivalScreen from '../screens/ArrivalScreen.jsx';
+import MyCourseScreen from '../screens/MyCourseScreen.jsx';
+import taxiMessages from '../i18n/taxi.js';
 import FeaturedPage from '../features/featured/FeaturedPage.jsx';
 import StoryBar from '../features/featured/StoryBar.jsx';
 import { StoryProvider } from '../features/featured/storyPlayer.jsx';
@@ -36,7 +38,7 @@ export default function App() {
     return LANGS.includes(saved) ? saved : null;
   });
   const [theme, setTheme] = useState(() => (load('themeChoice') === 'dark' ? 'dark' : 'light'));
-  const { tab, setTab, destination, arrived, featuredId, choose, arrive, openFeatured, closeFeatured, reset } = useTrip();
+  const { tab, select, destination, arrived, viewed, featuredId, view, choose, arrive, openFeatured, closeFeatured, finishFeatured, reset } = useTrip();
   const [choosing, setChoosing] = useState(false);
   const [mapOn, setMapOn] = useState(() => load('mapChoice') !== 'off');
   const [passengerChoice, setPassengerChoice] = useState(null);
@@ -60,6 +62,7 @@ export default function App() {
     setLang(code);
     save('lang', code);
     reset(); // 다음 승객은 목적지 고르기부터
+    myCourse.close();
     setPassengerChoice(null);
     setChoosing(false);
   }
@@ -110,7 +113,7 @@ export default function App() {
             <SideNav
               t={t}
               tab={tab === 'featured' ? 'here' : tab}
-              onSelect={setTab}
+              onSelect={select}
               mapOn={mapOn}
               onToggleMap={toggleMap}
               onToggleTheme={toggleTheme}
@@ -125,13 +128,34 @@ export default function App() {
                 </header>
               )}
               {tab === 'featured' ? (
-                <FeaturedPage key={featuredId} id={featuredId} lang={current} onClose={closeFeatured} />
+                <FeaturedPage key={featuredId} id={featuredId} lang={current} onClose={closeFeatured} onFinish={finishFeatured} />
+              ) : tab === 'search' ? (
+                <StartScreen lang={current} onChoose={choose} />
               ) : tab === 'myCourse' ? (
-                <HereScreen t={t} theme={theme} />
+                <MyCourseScreen t={t} theme={theme} onOpen={view} onSearch={() => select('search')} />
               ) : tab === 'here' && !TAXI_SCREENS ? (
                 <HereScreen t={t} theme={theme} />
+              ) : tab === 'here' && viewed ? (
+                <ArrivalScreen
+                  key={viewed.name}
+                  lang={current}
+                  destination={viewed}
+                  onChoose={choose}
+                  backText={
+                    viewed.from === 'myCourse'
+                      ? taxiMessages[current].arrival.backToCourse
+                      : taxiMessages[current].arrival[destination ? 'backToTrip' : 'toSearch']
+                  }
+                  onBack={() => select(viewed.from === 'myCourse' ? 'myCourse' : destination ? 'here' : 'search')}
+                  onFeatured={openFeatured}
+                />
               ) : tab === 'here' && !destination ? (
-                <StartScreen lang={current} onChoose={choose} />
+                <div className="trip-empty">
+                  <p>{taxiMessages[current].trip.none}</p>
+                  <button type="button" className="taxi-button" onClick={() => select('search')}>
+                    {taxiMessages[current].trip.pick}
+                  </button>
+                </div>
               ) : tab === 'here' && arrived ? (
                 <ArrivalScreen lang={current} destination={destination} onChoose={choose} onReset={reset} />
               ) : tab === 'here' ? (
@@ -142,6 +166,7 @@ export default function App() {
                   destination={destination}
                   onArrive={arrive}
                   onFeatured={openFeatured}
+                  onAdd={myCourse.addDestination}
                   onReset={reset}
                 />
               ) : tab === 'course' ? (
@@ -156,9 +181,9 @@ export default function App() {
               {/* 피처드를 내려도 이야기는 계속 나오고, 어느 화면에서나 아래 막대로 끈다 */}
               {tab !== 'featured' && <StoryBar lang={current} t={t} onOpen={openFeatured} />}
               {/* 예전 설명의 재생 막대는 예전 "지금 여기"를 켰을 때만 */}
-              {!TAXI_SCREENS && tab !== 'here' && <MiniPlayer t={t} onOpen={() => setTab('here')} />}
+              {!TAXI_SCREENS && tab !== 'here' && <MiniPlayer t={t} onOpen={() => select('here')} />}
             </main>
-            <CourseNotice course={myCourse} t={t} onGo={tab === 'myCourse' ? undefined : () => setTab('myCourse')} />
+            <CourseNotice course={myCourse} t={t} onGo={tab === 'myCourse' ? undefined : () => select('myCourse')} />
           </div>
           </StoryProvider>
           </NarrationProvider>

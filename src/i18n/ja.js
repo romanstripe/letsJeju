@@ -22,6 +22,7 @@ export default {
     mapOff: '地図オフ',
   },
   nav: {
+    search: '検索する',
     here: '今ここ',
     myCourse: 'マイコース',
     course: 'おすすめコース',
@@ -72,6 +73,11 @@ export default {
     ],
   },
   myCourse: {
+    addDest: 'マイコースに追加',
+    today: '今日のコース',
+    empty: 'まだ追加した場所がありません',
+    destAdded: '目的地を追加しました！',
+    seeInCourse: 'マイコースで見る',
     mine: '自分で作ったコース',
     own: '自分で追加',
     ownCount: '自分で追加 {n}か所',
