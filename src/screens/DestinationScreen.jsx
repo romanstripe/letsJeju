@@ -1,6 +1,6 @@
 // 지금 여기 (design/navi 1): 왼쪽은 지도와 남은 시간, 오른쪽은 오늘의 목적지 카드.
 // 지도를 누르면 그곳이 가상 위치가 된다. 예전 설명 음성은 택시 화면에서 쓰지 않는다.
-import { useCallback, useMemo } from 'react';
+import { useCallback, useContext, useMemo } from 'react';
 import BrowseMap from '../components/BrowseMap.jsx';
 import Icon from '../components/Icon.jsx';
 import { NEARBY_MAP_LEVEL } from '../app/config.js';
@@ -10,6 +10,7 @@ import { useDriveRoute } from '../driveRoute.js';
 import { featuredPhoto, findFeatured } from '../features/featured/featuredData.js';
 import taxiMessages from '../i18n/taxi.js';
 import { setVirtualLocation, useCurrentLocation } from '../location.js';
+import { MyCourse } from '../myCourse.js';
 import { useNames } from '../names/NamesProvider.jsx';
 
 const noop = () => {};
@@ -20,7 +21,7 @@ const subjectMark = (name) => {
   return code >= 0 && code <= 11171 && code % 28 ? '이' : '가';
 };
 
-export default function DestinationScreen({ lang, t, theme, destination, onArrive, onFeatured, onReset }) {
+export default function DestinationScreen({ lang, t, theme, destination, onArrive, onFeatured, onAdd, onReset }) {
   const trip = taxiMessages[lang].trip;
   const here = useCurrentLocation();
   const { nameOf, koLine } = useNames();
@@ -30,6 +31,11 @@ export default function DestinationScreen({ lang, t, theme, destination, onArriv
   const own = findFeatured(destination);
   const photo = own ? featuredPhoto(own.page, 0).url : tier === 2 ? (spot.photo ?? destination.photo) : destination.photo;
   const { lat, lng } = destination;
+  // 목적지를 고르는 것만으로는 담지 않는다. 보기만 할 수도 있어서 버튼을 눌러야 담긴다
+  const course = useContext(MyCourse);
+  const stopId = destination.placeId ?? `dest:${destination.name}`;
+  const added = course.has(destination.name) || course.stops.some((stop) => stop.id === stopId);
+  const add = () => onAdd({ id: stopId, name: destination.name, lat, lng, photo });
 
   const points = useMemo(() => (lat ? [here, { lat, lng }] : []), [here, lat, lng]);
   const legs = useDriveRoute(points);
@@ -103,9 +109,14 @@ export default function DestinationScreen({ lang, t, theme, destination, onArriv
               </span>
             )}
           </div>
-          <button type="button" className="taxi-button" onClick={onReset}>
-            {trip.change}
-          </button>
+          <div className="trip-head-buttons">
+            <button type="button" className="taxi-button trip-add" onClick={add} disabled={added}>
+              {added ? t.myCourse.inCourse : t.myCourse.addDest}
+            </button>
+            <button type="button" className="taxi-button" onClick={onReset}>
+              {trip.change}
+            </button>
+          </div>
         </header>
 
         <div className="trip-card" data-tier={tier ?? undefined}>

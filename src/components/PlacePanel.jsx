@@ -1,6 +1,7 @@
 import { useContext, useState } from 'react';
 import { MyCourse } from '../myCourse.js';
 import { useNames } from '../names/NamesProvider.jsx';
+import { useLeaveAfterAdd } from './useLeaveAfterAdd.js';
 import { marketDays, marketDaysText } from '../data/marketDays.js';
 import { todayInKorea } from '../data/events.js';
 import { sunClock, sunMinutes, sunSpot } from '../data/sunTimes.js';
@@ -41,11 +42,14 @@ export default function PlacePanel({ place, t, onClose }) {
   const textLang = place.textLang ?? 'ko';
   const koLine = useNames().koLine(koName, place.title);
   const added = course.has(koName);
-  const addPlace = () =>
+  const { leave, boxProps } = useLeaveAfterAdd(place.id, onClose);
+  const addPlace = () => {
     course.add({ id: place.id, name: koName, lat: place.lat, lng: place.lng, photo: place.photo });
+    leave();
+  };
 
   return (
-    <aside className="card panel">
+    <aside {...boxProps('card panel')}>
       <Photo key={place.id} place={place} fallback={m.noPhoto} />
       <div className="panel-body" key={`body-${place.id}`}>
         {onClose && (

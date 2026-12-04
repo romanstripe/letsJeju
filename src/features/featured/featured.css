@@ -169,45 +169,57 @@
   display: flex;
   align-items: flex-end;
   min-height: 6.5rem;
-  margin: 0.5rem 0 1.5rem;
+  margin: 0.5rem 0 0;
   font-size: 1.875rem;
   font-weight: 700;
   line-height: 1.45;
   word-break: keep-all;
 }
 
-.featured-buttons {
-  display: flex;
-  align-items: center;
-  gap: 0.875rem;
-  /* 보이지 않는 버튼 여백만큼 당겨서 < 를 자막 왼쪽에 맞춘다 */
-  margin-left: -1.25rem;
+/* 화면 3등분 터치 영역. 위아래 글자는 눌러도 아래 영역으로 지나가고, 닫기만 눌린다 */
+.featured-zones {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
 }
 
-.featured-buttons button {
+.featured-zones button:disabled {
+  cursor: default;
+}
+
+.featured-zones button:focus-visible {
+  outline-offset: -3px;
+}
+
+.featured-top,
+.featured-bottom {
+  pointer-events: none;
+}
+
+.featured-title button {
+  pointer-events: auto;
+}
+
+/* 멈췄을 때만 가운데에. 처음 틀 때 잠깐 번쩍이지 않게 조금 늦게 나타난다 */
+.featured-paused {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
   display: grid;
   place-items: center;
-  width: 3.25rem;
-  height: 3.25rem;
-  min-width: 44px;
-  min-height: 44px;
-  color: var(--on-scrim);
-}
-
-.featured-buttons .featured-play {
-  width: 4rem;
-  height: 4rem;
+  width: 6.5rem;
+  height: 6.5rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--scrim) 65%, transparent);
+  pointer-events: none;
+  animation: featured-fade 0.2s 0.25s ease both;
 }
 
 /* 뒤에 칩이 없어서 밝은 사진 위에서도 보이게 그림자만 */
-.featured-title button svg,
-.featured-buttons button svg {
+.featured-title button svg {
   filter: drop-shadow(0 1px 4px var(--scrim));
-}
-
-.featured-buttons button:disabled {
-  opacity: 0.4;
-  cursor: default;
 }
 
 .featured-qr {

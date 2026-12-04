@@ -1,15 +1,19 @@
 import { useContext } from 'react';
 import { formatPeriod } from '../data/events.js';
 import { MyCourse } from '../myCourse.js';
+import { useLeaveAfterAdd } from './useLeaveAfterAdd.js';
 
 export default function EventDetail({ event, lang, t, onClose }) {
   const e = t.events;
   const course = useContext(MyCourse);
   const added = course.has(event.title);
-  const addEvent = () =>
+  const { leave, boxProps } = useLeaveAfterAdd(event.id, onClose);
+  const addEvent = () => {
     course.add({ id: `event:${event.id}`, name: event.title, lat: event.lat, lng: event.lng, photo: event.photo });
+    leave();
+  };
   return (
-    <aside className="card events-column event-detail">
+    <aside {...boxProps('card events-column event-detail')}>
       <div className="card-header">
         <p className="event-meta">{formatPeriod(event, lang)}</p>
         <button type="button" className="text-button" onClick={onClose}>

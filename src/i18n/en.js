@@ -22,6 +22,7 @@ export default {
     mapOff: 'Map off',
   },
   nav: {
+    search: 'Search',
     here: 'Here now',
     myCourse: 'My course',
     course: 'Courses',
@@ -72,6 +73,11 @@ export default {
     ],
   },
   myCourse: {
+    addDest: 'Add to My course',
+    today: "Today's course",
+    empty: 'Nothing in your course yet',
+    destAdded: 'Destination added!',
+    seeInCourse: 'See in My course',
     mine: 'Your own course',
     own: 'Added by you',
     ownCount: '{n} added by you',
