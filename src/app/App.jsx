@@ -105,7 +105,7 @@ export default function App() {
       <MapSwitch value={{ on: mapOn, offText: t.header.mapDisabled }}>
         <MyCourse value={myCourse.actions}>
           <NarrationProvider>
-          <StoryProvider>
+          <StoryProvider lang={current}>
           <div className="shell">
             <SideNav
               t={t}
@@ -126,6 +126,8 @@ export default function App() {
               )}
               {tab === 'featured' ? (
                 <FeaturedPage key={featuredId} id={featuredId} lang={current} onClose={closeFeatured} />
+              ) : tab === 'myCourse' ? (
+                <HereScreen t={t} theme={theme} />
               ) : tab === 'here' && !TAXI_SCREENS ? (
                 <HereScreen t={t} theme={theme} />
               ) : tab === 'here' && !destination ? (
@@ -156,7 +158,7 @@ export default function App() {
               {/* 예전 설명의 재생 막대는 예전 "지금 여기"를 켰을 때만 */}
               {!TAXI_SCREENS && tab !== 'here' && <MiniPlayer t={t} onOpen={() => setTab('here')} />}
             </main>
-            <CourseNotice course={myCourse} t={t} onGo={tab === 'here' ? undefined : () => setTab('here')} />
+            <CourseNotice course={myCourse} t={t} onGo={tab === 'myCourse' ? undefined : () => setTab('myCourse')} />
           </div>
           </StoryProvider>
           </NarrationProvider>

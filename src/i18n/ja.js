@@ -23,6 +23,7 @@ export default {
   },
   nav: {
     here: '今ここ',
+    myCourse: 'マイコース',
     course: 'おすすめコース',
     browse: '周辺を見る',
     log: '今日の記録',
@@ -84,7 +85,7 @@ export default {
     addedAfter: '{name}の次に追加しました',
     started: 'コースを追加しました',
     count: 'コース {n}か所',
-    goHere: '「今ここ」へ移動',
+    goCourse: 'マイコースへ',
   },
   course: {
     filters: {

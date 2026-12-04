@@ -10,6 +10,12 @@ export const featured = featuredPlaces.map((place) => ({ ...place, page: pageOf(
 
 export const featuredPage = (id) => featured.find((place) => place.id === id)?.page;
 
+const audioLocale = { ko: 'kr', en: 'en', ja: 'jp', 'zh-CN': 'cn', 'zh-TW': 'zh' };
+export const featuredAudio = (part, lang) => {
+  if (typeof part.audio === 'string') return part.audio; // 이전 데이터
+  return part.audio?.[audioLocale[lang]] ?? part.audio?.kr ?? '';
+};
+
 const squash = (name) => String(name).replace(/\s/g, '');
 // 목적지(또는 이름)에 해당하는 피처드 장소. 없으면 undefined
 export const findFeatured = ({ name, placeId }) =>

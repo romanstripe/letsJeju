@@ -1,7 +1,7 @@
 import Icon from './Icon.jsx';
 import { useNames } from '../names/NamesProvider.jsx';
 
-// 코스에 담은 뒤 아래에 잠깐 뜨는 알림. onGo 가 없으면(이미 "지금 여기") 이동 버튼은 숨긴다.
+// 코스에 담은 뒤 아래에 잠깐 뜨는 알림. 내 코스 화면에서는 이동 버튼을 숨긴다.
 export default function CourseNotice({ course, t, onGo }) {
   const { stops, notice, close } = course;
   const { nameOf } = useNames();
@@ -32,7 +32,7 @@ export default function CourseNotice({ course, t, onGo }) {
             onGo();
           }}
         >
-          {m.goHere}
+          {m.goCourse}
         </button>
       )}
       <button type="button" className="course-toast-close" aria-label={t.events.close} onClick={close}>

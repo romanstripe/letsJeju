@@ -4,7 +4,7 @@ import { useContext, useEffect, useState } from 'react';
 import Icon from '../../components/Icon.jsx';
 import taxiMessages from '../../i18n/taxi.js';
 import { useNames } from '../../names/NamesProvider.jsx';
-import { featuredPage, featuredPhoto } from './featuredData.js';
+import { featuredAudio, featuredPage, featuredPhoto } from './featuredData.js';
 import { Story } from './storyPlayer.jsx';
 import './featured.css';
 
@@ -87,7 +87,7 @@ function Viewer({ id, page, t, onClose }) {
       <header className="featured-top">
         <ol className="featured-steps" aria-hidden="true">
           {page.parts.map((p, i) => (
-            <li key={p.audio}>
+            <li key={featuredAudio(p, lang) || i}>
               <span style={{ width: `${i < index ? 100 : i === index ? progress * 100 : 0}%` }} />
             </li>
           ))}

@@ -23,6 +23,7 @@ export default {
   },
   nav: {
     here: 'Here now',
+    myCourse: 'My course',
     course: 'Courses',
     browse: 'Explore',
     log: "Today's log",
@@ -84,7 +85,7 @@ export default {
     addedAfter: 'Added after {name}',
     started: 'Course added',
     count: '{n} stops in course',
-    goHere: 'Go to Here now',
+    goCourse: 'Go to my course',
   },
   course: {
     filters: {

@@ -23,6 +23,7 @@ export default {
   },
   nav: {
     here: "지금 여기",
+    myCourse: "나의 코스 보기",
     course: "추천 코스",
     browse: "둘러보기",
     log: "오늘 기록",
@@ -85,7 +86,7 @@ export default {
     addedAfter: "{name} 다음에 담았어요",
     started: "코스를 담았어요",
     count: "코스 {n}곳",
-    goHere: "지금 여기로 이동하기",
+    goCourse: "나의 코스 가기",
   },
   course: {
     filters: {

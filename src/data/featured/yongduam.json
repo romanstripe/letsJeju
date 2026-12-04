@@ -5,56 +5,81 @@
     {
       "text": "용두암의 주인공은 파도와 바람에 깎인 높이 약 십 미터의 화산암이에요. 용연에 살던 용이 하늘로 오르려다 바위로 굳었다는 전설이 있어요.",
       "scene": "바다 위로 솟은 용두암 전경",
-      "audio": "/audio/featured/yongduam-1-832bfadc.mp3",
+      "audio": {
+        "kr": "/audio/featured/yongduam/kr1.mp3"
+      },
       "photo": {
         "url": "https://postfiles.pstatic.net/20160618_185/k62mj_14662424911014jbec_JPEG/3.JPG?type=w1",
         "source": "네이버블로그",
         "page": "http://blog.naver.com/k62mj/220739774247",
         "reason": "파도가 부딪치는 바다 위로 용의 머리를 닮은 용두암이 솟아 있는 모습이 가로 구도에 선명하게 담겨 있습니다."
+      },
+      "audioHash": {
+        "kr": "832bfadc"
       }
     },
     {
       "text": "용두암은 용의 머리 모양을 한 바위라는 뜻이에요. 낮에는 바다를 배경으로 솟은 바위의 굴곡과 용의 머리 모양이 또렷하게 보여요.",
       "scene": "낮에 또렷이 드러나는 용 머리 윤곽",
-      "audio": "/audio/featured/yongduam-2-7a6c8958.mp3",
+      "audio": {
+        "kr": "/audio/featured/yongduam/kr2.mp3"
+      },
       "photo": {
         "url": "https://blog.kakaocdn.net/dn/YbSzC/btq7OwwZRsI/nlHzCMOHvdQ2zcl7GOv6l0/img.jpg",
         "source": "티스토리",
         "page": "https://tkd-learning.tistory.com/353",
         "reason": "낮에 찍은 가로 풍경 사진으로, 바닷가에 솟은 용두암의 용 머리 윤곽이 또렷하게 보입니다."
+      },
+      "audioHash": {
+        "kr": "7a6c8958"
       }
     },
     {
       "text": "파도가 치는 날에는 바위에 부딪쳐 튀어 오르는 물보라를 바위와 함께 담기 좋아요. 날이 맑으면 바위와 바다의 색 대비가 선명해요.",
       "scene": "용두암에 파도가 부딪쳐 물보라가 이는 순간",
-      "audio": "/audio/featured/yongduam-3-56b48972.mp3",
+      "audio": {
+        "kr": "/audio/featured/yongduam/kr3.mp3"
+      },
       "photo": {
         "url": "https://postfiles.pstatic.net/MjAyNjAxMjdfMjEg/MDAxNzY5NDYzNDAwMTM2.Bj5ImTLJrdFkcz20gWyDdQ1hZVgHZab9KpqFVRe36yUg._-b1xsyAhhtGZNXqirxCTR5vrJTg8KVFAY_ikiPwxkog.JPEG/900%EF%BC%BF20260121%EF%BC%BF102621.jpg?type=w966",
         "source": "네이버블로그",
         "page": "http://blog.naver.com/dsroh5312/224163891511",
         "reason": "용두암의 용머리 모양 바위와 파도가 바위에 부딪쳐 하얀 물보라가 솟는 순간이 가로 구도에 선명하게 담겨 있습니다."
+      },
+      "audioHash": {
+        "kr": "56b48972"
       }
     },
     {
       "text": "용두암에서 걸어서 약 오 분이면 용연계곡이에요. 용연구름다리와 기암절벽, 계곡물이 있고 저녁에는 조명이 켜진 산책길을 걸을 수 있어요.",
       "scene": "용연구름다리와 계곡의 기암절벽",
-      "audio": "/audio/featured/yongduam-4-4efbef04.mp3",
+      "audio": {
+        "kr": "/audio/featured/yongduam/kr4.mp3"
+      },
       "photo": {
         "url": "https://postfiles.pstatic.net/MjAxNzAzMDdfMjg1/MDAxNDg4ODc2MjU1Mjk1.cFvqreS6VkclAQf2pLW3dYKlBEYLFQX7inT_P05m0NUg.luZu7HOdlvf8KcGmh-ygNW0bvKBX9fSo8LKKU45LmPIg.JPEG.jejulovetour/PM-1.P-pa/DPP_0021.jpg?type=w966",
         "source": "네이버블로그",
         "page": "http://blog.naver.com/jejulovetour/220952958056",
         "reason": "용연구름다리와 계곡 양쪽의 기암절벽, 푸른 계곡물이 한 화면에 선명하게 담겨 있습니다."
+      },
+      "audioHash": {
+        "kr": "4efbef04"
       }
     },
     {
       "text": "이제 곧 용두암이에요. 입구로 들어가면서 인어공주상과 그 위로 낮게 지나는 착륙 비행기를 한 장에 담아 보세요.",
       "scene": "입구 인어공주상 위로 낮게 지나는 비행기",
-      "audio": "/audio/featured/yongduam-5-999192d9.mp3",
+      "audio": {
+        "kr": "/audio/featured/yongduam/kr5.mp3"
+      },
       "photo": {
         "url": "https://api.cdn.visitjeju.net/photomng/imgpath/201804/30/1ba2e146-ef7a-4281-b27a-2a474b5705d4.webp",
         "source": "비짓제주",
         "page": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500469",
         "title": "용두암"
+      },
+      "audioHash": {
+        "kr": "999192d9"
       }
     }
   ],
