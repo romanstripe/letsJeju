@@ -7,6 +7,7 @@ import '@fontsource-variable/noto-sans-tc';
 import './styles/fonts.css';
 import './styles/tokens.css';
 import './styles/app.css';
+import './styles/taxi.css';
 
 prepareOffline();
 

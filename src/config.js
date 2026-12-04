@@ -20,3 +20,13 @@ export const VIRTUAL_ARRIVAL = true;
 // 차로 걸리는 시간 어림 (src/driveTime.js). 직선 거리에 도로 굽은 정도를 곱해 평균 속도로 나눈다.
 export const DRIVE_ROAD_FACTOR = 1.4;
 export const DRIVE_SPEED_KMH = 40;
+
+// ── 택시 버전
+// true 면 "지금 여기"가 목적지 고르기 → 오늘의 목적지 → 도착 화면이 된다. false 면 예전 화면 (screens/HereScreen.jsx)
+export const TAXI_SCREENS = true;
+// 왼쪽 메뉴의 "추천 코스". 화면 코드는 그대로 두고 메뉴에서만 숨긴다
+export const SHOW_COURSE = false;
+// 가상 위치가 목적지에서 이 거리 안으로 들어오면 도착 화면 (m). 실제 GPS 감지는 아직 없다
+export const ARRIVAL_RADIUS_M = 300;
+// 피처드가 없는 곳(공항, 호텔, 주소)으로 갈 때, 가는 길이나 목적지에서 이 거리 안의 피처드 장소를 알려준다 (m)
+export const FEATURED_NEAR_M = 3000;

@@ -1,0 +1,67 @@
+{
+  "id": "seopjikoji",
+  "name": "섭지코지",
+  "parts": [
+    {
+      "text": "섭지코지는 바다로 뻗은 화산 해안이에요. 해안 산책로에서 절벽 아래 바다를 내려다보면 촛대처럼 가늘게 솟은 선돌바위가 보여요.",
+      "scene": "해안 산책로에서 내려다본 선돌바위",
+      "audio": "/audio/featured/seopjikoji-1-2c9ee5f7.mp3",
+      "photo": {
+        "url": "https://blog.kakaocdn.net/dn/bzyyzR/dJMb992r1io/scXDKEq8RtfabbX41qFg71/img.jpg",
+        "source": "티스토리",
+        "page": "https://silverocean.tistory.com/100",
+        "reason": "섭지코지 해안 산책로에서 내려다본 바다 위로 선돌바위가 촛대처럼 솟아 있는 모습이 선명하게 보입니다."
+      }
+    },
+    {
+      "text": "코지는 바다로 튀어나온 땅을 뜻하는 제주어예요. 곶 끝의 그랜드 스윙을 정면에서 보면 둥근 그네 테두리 안에 바다 건너 성산일출봉이 들어와요.",
+      "scene": "그랜드 스윙의 둥근 테두리 안에 들어온 성산일출봉",
+      "audio": "/audio/featured/seopjikoji-2-0ee62458.mp3",
+      "photo": {
+        "url": "https://api.cdn.visitjeju.net/photomng/imgpath/202408/16/6efa0dd8-7e17-47b9-8265-caf514b7ccef.webp",
+        "source": "비짓제주",
+        "page": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500343",
+        "title": "섭지코지"
+      }
+    },
+    {
+      "text": "유민미술관으로 걸어가면 두꺼비 모양 바위를 얹은 돌탑 삼석총이 나와요. 매표소를 지나 전시실로 가는 길엔 벽 틈을 액자 삼아 성산일출봉을 담아 보세요.",
+      "scene": "전시실 가는 길의 벽 틈에 담긴 성산일출봉",
+      "audio": "/audio/featured/seopjikoji-3-ed76506e.mp3",
+      "photo": {
+        "url": "https://postfiles.pstatic.net/MjAyNDA3MjNfMjY1/MDAxNzIxNzM4NzA1MTI4.O2mJLQGfG3N_sS0dY-nsYaiZqtdeJlhWGXuWGX2zgHsg.obHVFle4ZZK_oL8waAzzGthcqn5p7DDsisXZBGDrnk8g.JPEG/DSC05904.JPG?type=w966",
+        "source": "네이버블로그",
+        "page": "http://blog.naver.com/kikitravellife/223523208361",
+        "reason": "벽 틈 너머로 초록 들판과 바다가 펼쳐지고, 그 뒤로 안개에 싸인 성산일출봉이 보입니다."
+      }
+    },
+    {
+      "text": "붉은오름 방두포등대 앞에선 유민미술관과 글라스하우스가 내려다보이고 그 너머로 성산일출봉이 보여요. 곶 안쪽을 돌아보면 코지하우스와 돌로 쌓은 협자연대가 보이니, 연대에도 들러 보세요.",
+      "scene": "방두포등대에서 곶 안쪽으로 본 협자연대와 코지하우스",
+      "audio": "/audio/featured/seopjikoji-4-1ca6cfa9.mp3",
+      "photo": {
+        "url": "http://cfile267.uf.daum.net/image/175F2041515E671C11160C",
+        "source": "Daum카페",
+        "page": "https://cafe.daum.net/dulbom/5Da/209",
+        "reason": "붉은 지붕의 코지하우스와 오른쪽의 돌로 쌓은 협자연대가 한 화면에 담겨 있습니다."
+      }
+    },
+    {
+      "text": "이제 곧 섭지코지예요.",
+      "scene": "바다로 뻗은 섭지코지 전경",
+      "audio": "/audio/featured/seopjikoji-5-a0096f41.mp3",
+      "photo": {
+        "url": "https://blog.kakaocdn.net/dn/bb17yJ/dJMcab5J0jf/Elxwz0f4kKja2J7CLl4Ej1/tfile.jpg",
+        "source": "티스토리",
+        "page": "https://ikje1225.tistory.com/614",
+        "reason": "바다로 뻗은 섭지코지의 초록 곶과 검은 바위 해안선이 글자나 광고 없이 한눈에 들어오는 가로 사진입니다."
+      }
+    }
+  ],
+  "fallback": {
+    "url": "https://api.cdn.visitjeju.net/photomng/imgpath/202408/16/6efa0dd8-7e17-47b9-8265-caf514b7ccef.webp",
+    "source": "비짓제주",
+    "page": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500343",
+    "title": "섭지코지"
+  }
+}

@@ -6,3 +6,7 @@ node_modules/
 dist/
 
 /audio-test
+
+# 대본 만들기 작업 파일
+/engine/raw/
+/content

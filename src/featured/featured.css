@@ -1,0 +1,239 @@
+/* 택시 승객용 피처드 화면. 색은 tokens.css 의 변수만 */
+.featured {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  /* 확대되는 사진이 둥근 모서리 밖으로 나가지 않게 */
+  isolation: isolate;
+  animation: featured-up 0.35s ease both;
+  background: var(--card);
+  color: var(--on-scrim);
+}
+
+.featured.is-closing {
+  animation: featured-down 0.3s ease forwards;
+  pointer-events: none;
+}
+
+@keyframes featured-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes featured-down {
+  to {
+    transform: translateY(105%);
+  }
+}
+
+.featured-missing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  color: var(--text);
+  font-size: 1.375rem;
+}
+
+.featured-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* 멈추면 살짝 줌도 함께 멈춘다. 앞 사진도 같은 애니메이션이라 넘어갈 때 튀지 않는다 */
+  animation:
+    featured-fade 1.8s ease both,
+    featured-zoom 24s ease-out both;
+  animation-play-state: running, paused;
+}
+
+.featured.is-playing .featured-photo {
+  animation-play-state: running, running;
+}
+
+@keyframes featured-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes featured-zoom {
+  to {
+    transform: scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .featured-photo {
+    animation-name: featured-fade, none;
+  }
+
+  /* 닫기는 애니메이션이 끝나야 해서 없애지 않고 아주 짧게 */
+  .featured,
+  .featured.is-closing {
+    animation-duration: 0.01s;
+  }
+}
+
+/* 위아래 글자가 읽히게 사진을 어둡게 */
+.featured-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--scrim) 65%, transparent),
+    transparent 28%,
+    transparent 45%,
+    var(--scrim)
+  );
+}
+
+.featured-top {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.75rem;
+  right: 1.75rem;
+}
+
+.featured-steps {
+  display: flex;
+  gap: 0.5rem;
+  list-style: none;
+}
+
+.featured-steps li {
+  flex: 1;
+  height: 0.3125rem;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--on-scrim) 35%, transparent);
+}
+
+.featured-steps span {
+  display: block;
+  height: 100%;
+  background: var(--on-scrim);
+}
+
+.featured-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.625rem;
+  font-size: 1.125rem;
+}
+
+.featured-title button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  min-width: 44px;
+  min-height: 44px;
+  color: inherit;
+}
+
+.featured-title h1 {
+  font-size: 1.5rem;
+}
+
+.featured-credit {
+  margin-left: auto;
+  font-size: 1rem;
+}
+
+.featured-bottom {
+  position: absolute;
+  left: 2.5rem;
+  right: 2.25rem;
+  bottom: 2.25rem;
+  display: flex;
+  align-items: flex-end;
+  gap: 2rem;
+}
+
+.featured-story {
+  flex: 1;
+  min-width: 0;
+}
+
+.featured-label {
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.featured-caption {
+  display: flex;
+  align-items: flex-end;
+  min-height: 6.5rem;
+  margin: 0.5rem 0 1.5rem;
+  font-size: 1.875rem;
+  font-weight: 700;
+  line-height: 1.45;
+  word-break: keep-all;
+}
+
+.featured-buttons {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  /* 보이지 않는 버튼 여백만큼 당겨서 < 를 자막 왼쪽에 맞춘다 */
+  margin-left: -1.25rem;
+}
+
+.featured-buttons button {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--on-scrim);
+}
+
+.featured-buttons .featured-play {
+  width: 4rem;
+  height: 4rem;
+}
+
+/* 뒤에 칩이 없어서 밝은 사진 위에서도 보이게 그림자만 */
+.featured-title button svg,
+.featured-buttons button svg {
+  filter: drop-shadow(0 1px 4px var(--scrim));
+}
+
+.featured-buttons button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.featured-qr {
+  flex: none;
+  width: 13rem;
+  padding: 1rem;
+  border-radius: 1.25rem;
+  background: var(--qr-bg);
+  color: var(--qr-ink);
+  text-align: center;
+}
+
+.featured-qr div {
+  display: grid;
+  place-items: center;
+  width: 8rem;
+  height: 8rem;
+  margin: 0 auto 0.625rem;
+  border: 2px dashed currentColor;
+  border-radius: 0.5rem;
+  font-size: 1.25rem;
+}
+
+.featured-qr p {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: pre-line;
+}

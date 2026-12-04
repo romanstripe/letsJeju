@@ -15,8 +15,16 @@ import BrowseScreen from './screens/BrowseScreen.jsx';
 import LogScreen from './screens/LogScreen.jsx';
 import TranslateScreen from './screens/TranslateScreen.jsx';
 import SideNav from './components/SideNav.jsx';
+import { TAXI_SCREENS } from './config.js';
 import MiniPlayer from './components/MiniPlayer.jsx';
 import { NarrationProvider } from './narrationPlayer.jsx';
+import StartScreen from './screens/StartScreen.jsx';
+import DestinationScreen from './screens/DestinationScreen.jsx';
+import ArrivalScreen from './screens/ArrivalScreen.jsx';
+import FeaturedPage from './featured/FeaturedPage.jsx';
+import StoryBar from './featured/StoryBar.jsx';
+import { StoryProvider } from './featured/storyPlayer.jsx';
+import { useTrip } from './useTrip.js';
 
 // 번역에서 승객이 고를 수 있는 언어 (기사님은 한국어)
 const PASSENGER_LANGS = ['en', 'ja', 'zh-CN', 'zh-TW'];
@@ -28,7 +36,7 @@ export default function App() {
     return LANGS.includes(saved) ? saved : null;
   });
   const [theme, setTheme] = useState(() => (load('themeChoice') === 'dark' ? 'dark' : 'light'));
-  const [tab, setTab] = useState('here');
+  const { tab, setTab, destination, arrived, featuredId, choose, arrive, openFeatured, closeFeatured, reset } = useTrip();
   const [choosing, setChoosing] = useState(false);
   const [mapOn, setMapOn] = useState(() => load('mapChoice') !== 'off');
   const [passengerChoice, setPassengerChoice] = useState(null);
@@ -51,12 +59,13 @@ export default function App() {
   function chooseLanguage(code) {
     setLang(code);
     save('lang', code);
-    setTab('here');
+    reset(); // 다음 승객은 목적지 고르기부터
     setPassengerChoice(null);
     setChoosing(false);
   }
 
-  if (!lang || choosing) {
+  // 피처드 주소(/featured/<id>)로 바로 열면 언어를 고르기 전에도 보여준다
+  if ((!lang && tab !== 'featured') || choosing) {
     return (
       <div className="stage">
         <LanguageScreen current={current} onChoose={chooseLanguage} />
@@ -92,14 +101,15 @@ export default function App() {
 
   return (
     <div className="stage">
-      <NamesProvider lang={lang}>
+      <NamesProvider lang={current}>
       <MapSwitch value={{ on: mapOn, offText: t.header.mapDisabled }}>
         <MyCourse value={myCourse.actions}>
           <NarrationProvider>
+          <StoryProvider>
           <div className="shell">
             <SideNav
               t={t}
-              tab={tab}
+              tab={tab === 'featured' ? 'here' : tab}
               onSelect={setTab}
               mapOn={mapOn}
               onToggleMap={toggleMap}
@@ -114,8 +124,24 @@ export default function App() {
                   {passengerButton}
                 </header>
               )}
-              {tab === 'here' ? (
+              {tab === 'featured' ? (
+                <FeaturedPage key={featuredId} id={featuredId} lang={current} onClose={closeFeatured} />
+              ) : tab === 'here' && !TAXI_SCREENS ? (
                 <HereScreen t={t} theme={theme} />
+              ) : tab === 'here' && !destination ? (
+                <StartScreen lang={current} onChoose={choose} />
+              ) : tab === 'here' && arrived ? (
+                <ArrivalScreen lang={current} destination={destination} onChoose={choose} onReset={reset} />
+              ) : tab === 'here' ? (
+                <DestinationScreen
+                  lang={current}
+                  t={t}
+                  theme={theme}
+                  destination={destination}
+                  onArrive={arrive}
+                  onFeatured={openFeatured}
+                  onReset={reset}
+                />
               ) : tab === 'course' ? (
                 <CourseScreen lang={lang} t={t} theme={theme} />
               ) : tab === 'browse' ? (
@@ -125,11 +151,14 @@ export default function App() {
               ) : (
                 <TranslateScreen key={passenger} passenger={passenger} />
               )}
-              {/* 지금 여기에는 큰 재생기가 있으므로 다른 화면에서만 */}
-              {tab !== 'here' && <MiniPlayer t={t} onOpen={() => setTab('here')} />}
+              {/* 피처드를 내려도 이야기는 계속 나오고, 어느 화면에서나 아래 막대로 끈다 */}
+              {tab !== 'featured' && <StoryBar lang={current} t={t} onOpen={openFeatured} />}
+              {/* 예전 설명의 재생 막대는 예전 "지금 여기"를 켰을 때만 */}
+              {!TAXI_SCREENS && tab !== 'here' && <MiniPlayer t={t} onOpen={() => setTab('here')} />}
             </main>
             <CourseNotice course={myCourse} t={t} onGo={tab === 'here' ? undefined : () => setTab('here')} />
           </div>
+          </StoryProvider>
           </NarrationProvider>
         </MyCourse>
       </MapSwitch>
