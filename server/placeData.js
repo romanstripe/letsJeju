@@ -37,6 +37,7 @@ export function fromTour(item) {
 // 비짓제주는 분류가 없어서 이름과 태그의 낱말로 추정한다.
 const CAFE_NAME = /카페|커피|베이커리|디저트|찻집|티룸|빵집|제과|다방|로스터|cafe|coffee/i;
 const CAFE_TAG = /카페|커피전문|베이커리|찻집|티룸/;
+export const isCafe = (place) => CAFE_NAME.test(place.title) || place.tags.some((tag) => CAFE_TAG.test(tag));
 
 // 같은 가게인지: 이름(띄어쓰기·지점 표시 제외)이 서로를 포함하고 300m 안
 const plainName = (name) => name.toLowerCase().replace(/\(.*?\)|[^0-9a-z가-힣]|제주|서귀포|본점|점$/g, '');
@@ -56,8 +57,7 @@ export function apiFood(visit, tour, listed) {
     .filter((item) => item.contentscd?.value === 'c4')
     .map((item) => {
       const place = toPlace(item);
-      const cafe = CAFE_NAME.test(place.title) || place.tags.some((tag) => CAFE_TAG.test(tag));
-      return { ...place, group: cafe ? 'cafe' : 'restaurant' };
+      return { ...place, group: isCafe(place) ? 'cafe' : 'restaurant' };
     });
   const fromTourFood = tour
     .filter((item) => tourGroup.has(`tour:${item.contentid}`))

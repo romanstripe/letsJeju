@@ -6,3 +6,10 @@ node_modules/
 dist/
 
 /audio-test
+
+# 시험용 인터넷 사진 주소 (PHOTO_SOURCE=web)
+/src/data/featured-web/
+
+# 대본 만들기 작업 파일
+/engine/raw/
+/content

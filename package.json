@@ -8,7 +8,11 @@
     "build": "vite build",
     "preview": "vite preview",
     "data": "node scripts/build-api-data.mjs",
-    "trends": "node scripts/trend-candidates.mjs"
+    "trends": "node scripts/trend-candidates.mjs",
+    "engine": "node engine/generate.mjs",
+    "engine:memo": "node engine/memo.mjs",
+    "engine:check": "node engine/check.mjs",
+    "featured": "node scripts/build-featured.mjs"
   },
   "dependencies": {
     "@fontsource-variable/noto-sans-sc": "^5.3.1",

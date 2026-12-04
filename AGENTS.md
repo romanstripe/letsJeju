@@ -20,7 +20,8 @@
   외국어 화면은 그 언어 이름을 크게, 한국어 이름을 아래에 작게.
   트렌드(주 1회, 손으로): npm run trends → public/trend-candidates.csv → 커밋. 시트 후보 탭이 IMPORTDATA 로 읽고, 고른 줄만 게시 탭에.
   커밋과 푸시는 사용자가 직접 한다.
-  번역과 요즘 뜨는 곳만 Vercel 함수 api/translate.js, api/trends.js (개발 서버도 server/devApi.js 로 같은 파일을 쓴다).
+  번역, 요즘 뜨는 곳, 길찾기, 장소·주소 검색은 Vercel 함수 api/translate.js, api/trends.js, api/route.js, api/search.js (개발 서버도 server/devApi.js 로 같은 파일을 쓴다).
+  피처드가 있는 장소 목록은 src/data/featuredPlaces.js 하나에서 관리.
   Vercel 환경 변수: VITE_KAKAO_JS_KEY, GOOGLE_TRANSLATE_KEY(없으면 GOOGLE_TTS_KEY), TRENDS_SHEET_ID(구글 시트 "게시" 탭).
 - 실제 데이터가 없는 자리는 [ ]로 비워 두고, 지어낸 가게 이름이나 숫자 넣지 마.
 - 브랜드 이름, 로고 쓰지 마.
@@ -41,7 +42,8 @@ text #0F2A3A, sub #46606F, faint #5B7483, accent #0A6EAD, teal #0E7C86, on-accen
 글자 크기: 상단 탭 24, 줄 제목과 카드 이름 22, 카드 설명 17, 왼쪽 메뉴 15, 지금 여기 장소 이름 36.
 그 밖의 글씨는 16 아래로 내리지 않는다.
 처음 켜면 언어 고르기 화면.
-나레이션은 장소를 누르면 "가상 도착"으로 재생한다. 실제 GPS 감지는 요청 전까지 만들지 마.
+택시 화면(config.js TAXI_SCREENS)의 소리는 피처드 이야기 하나다. 닫아도 계속 나오고 아래 막대에서 끈다.
+예전 설명 나레이션(장소를 누르면 "가상 도착"으로 재생)은 예전 "지금 여기"에서만. 실제 GPS 감지는 요청 전까지 만들지 마.
 
 ## API 메모
 
