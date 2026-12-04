@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react';
-import { DEV_LOCATION, VIRTUAL_ARRIVAL } from './config.js';
+import { DEV_LOCATION, VIRTUAL_ARRIVAL } from './app/config.js';
 
 // 현재 위치를 얻는 곳은 여기 하나.
 // 지금은 "가상 도착"으로 정한 위치(지금 여기에서 장소·지도를 누른 곳)를 쓰고,

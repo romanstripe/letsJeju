@@ -1,9 +1,9 @@
 // 피처드 화면 데이터 (src/data/featured/<id>.json). 어떤 장소가 있는지는 src/data/featuredPlaces.js
-import { featuredPlaces } from '../data/featuredPlaces.js';
+import { featuredPlaces } from '../../data/featuredPlaces.js';
 
-const pages = import.meta.glob('../data/featured/*.json', { eager: true, import: 'default' });
+const pages = import.meta.glob('../../data/featured/*.json', { eager: true, import: 'default' });
 
-const pageOf = (id) => pages[`../data/featured/${id}.json`];
+const pageOf = (id) => pages[`../../data/featured/${id}.json`];
 
 // 목록에 있고 데이터 파일도 있는 곳만: { ...장소, page }
 export const featured = featuredPlaces.map((place) => ({ ...place, page: pageOf(place.id) })).filter((place) => place.page);

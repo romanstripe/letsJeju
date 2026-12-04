@@ -5,7 +5,7 @@ import EventDetail from '../components/EventDetail.jsx';
 import Icon from '../components/Icon.jsx';
 import PlacePanel from '../components/PlacePanel.jsx';
 import Thumb from '../components/Thumb.jsx';
-import { NEARBY_MAP_LEVEL } from '../config.js';
+import { NEARBY_MAP_LEVEL } from '../app/config.js';
 import { INDOOR_BUTTONS } from '../data/browseButtons.js';
 import { isMarketDay } from '../data/marketDays.js';
 import { useCurrentLocation } from '../location.js';

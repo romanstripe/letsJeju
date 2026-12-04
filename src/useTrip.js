@@ -1,8 +1,8 @@
 // 택시 한 번의 흐름: 어느 화면인지, 목적지, 도착했는지. 피처드는 주소(/featured/<id>)도 같이 바꾼다.
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ARRIVAL_RADIUS_M } from './config.js';
+import { ARRIVAL_RADIUS_M } from './app/config.js';
 import { destinationFromName, meters } from './destination.js';
-import { featuredPage } from './featured/featuredData.js';
+import { featuredPage } from './features/featured/featuredData.js';
 import { useCurrentLocation } from './location.js';
 
 const featuredInPath = () => window.location.pathname.match(/^\/featured\/([a-z0-9-]+)\/?$/)?.[1] ?? null;

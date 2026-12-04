@@ -1,9 +1,9 @@
 // 택시 승객용 피처드 화면 (design/navi 2). 사진을 크게 보여주고, 대본 구간마다 자막과 사진이 넘어간다.
 // 소리는 앱의 이야기 재생기(storyPlayer)가 낸다. X 로 화면을 내려도 계속 나온다.
 import { useContext, useEffect, useState } from 'react';
-import Icon from '../components/Icon.jsx';
-import taxiMessages from '../i18n/taxi.js';
-import { useNames } from '../names/NamesProvider.jsx';
+import Icon from '../../components/Icon.jsx';
+import taxiMessages from '../../i18n/taxi.js';
+import { useNames } from '../../names/NamesProvider.jsx';
 import { featuredPage, featuredPhoto } from './featuredData.js';
 import { Story } from './storyPlayer.jsx';
 import './featured.css';

@@ -2,7 +2,7 @@
 import Thumb from '../components/Thumb.jsx';
 import { findSpot, fromPlace, koTitle, meters, sameName, useSpots } from '../destination.js';
 import { driveMinutes } from '../driveTime.js';
-import { featuredPhoto, findFeatured } from '../featured/featuredData.js';
+import { featuredPhoto, findFeatured } from '../features/featured/featuredData.js';
 import taxiMessages from '../i18n/taxi.js';
 import { useNames } from '../names/NamesProvider.jsx';
 

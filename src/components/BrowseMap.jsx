@@ -1,7 +1,7 @@
 import { useContext, useEffect, useRef, useState } from 'react';
 import { MapSwitch } from '../mapSwitch.js';
 import { loadKakao } from '../map/kakao.js';
-import { DARK_MAP_FILTER } from '../config.js';
+import { DARK_MAP_FILTER } from '../app/config.js';
 import Icon from './Icon.jsx';
 import { isWholePhoto } from './Thumb.jsx';
 

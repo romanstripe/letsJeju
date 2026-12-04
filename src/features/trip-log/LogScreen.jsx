@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import BrowseMap from '../components/BrowseMap.jsx';
-import Icon from '../components/Icon.jsx';
-import Thumb from '../components/Thumb.jsx';
-import { demoMissed, demoVisits } from '../data/demoLog.js';
+import BrowseMap from '../../components/BrowseMap.jsx';
+import Icon from '../../components/Icon.jsx';
+import Thumb from '../../components/Thumb.jsx';
+import { demoMissed, demoVisits } from './demoLog.js';
 
 const noop = () => {};
 const stayed = demoVisits.filter((v) => v.kind === 'visited');

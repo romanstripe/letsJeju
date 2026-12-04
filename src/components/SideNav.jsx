@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { SHOW_COURSE } from '../config.js';
+import { SHOW_COURSE } from '../app/config.js';
 import Icon from './Icon.jsx';
 
 // 왼쪽 메뉴: 시계, 화면 3개, 아래에 번역과 설정. 모든 화면 공통 (design/navi 35~41 시안).

@@ -1,8 +1,8 @@
 // 피처드를 닫은 뒤 다른 화면 아래에 보이는 이야기 재생 막대. 누르면 다시 크게 보고, X 로 끈다.
 import { useContext } from 'react';
-import Icon from '../components/Icon.jsx';
-import taxiMessages from '../i18n/taxi.js';
-import { useNames } from '../names/NamesProvider.jsx';
+import Icon from '../../components/Icon.jsx';
+import taxiMessages from '../../i18n/taxi.js';
+import { useNames } from '../../names/NamesProvider.jsx';
 import { featuredPage, featuredPhoto } from './featuredData.js';
 import { Story } from './storyPlayer.jsx';
 
