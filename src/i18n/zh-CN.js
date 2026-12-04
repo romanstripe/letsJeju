@@ -23,6 +23,7 @@ export default {
   },
   nav: {
     here: '当前位置',
+    myCourse: '我的路线',
     course: '推荐路线',
     browse: '逛一逛',
     log: '今日记录',
@@ -84,7 +85,7 @@ export default {
     addedAfter: '已添加到{name}之后',
     started: '路线已添加',
     count: '路线 {n}处',
-    goHere: '前往“当前位置”',
+    goCourse: '前往我的路线',
   },
   course: {
     filters: {

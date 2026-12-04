@@ -1,4 +1,4 @@
-import { DRIVE_ROAD_FACTOR, DRIVE_SPEED_KMH } from './config.js';
+import { DRIVE_ROAD_FACTOR, DRIVE_SPEED_KMH } from './app/config.js';
 
 // 차로 걸리는 시간(분) 어림. 직선 거리 기준이라 실제 길과는 다를 수 있다.
 // 나중에 카카오 길찾기로 바꿀 때는 이 함수만 바꾼다. 좌표가 없으면 null.

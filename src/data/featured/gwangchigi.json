@@ -5,56 +5,81 @@
     {
       "text": "바다 너머로 성산일출봉이 한눈에 들어오는 곳이에요. 썰물 때는 검은 바위 위로 초록 이끼가 드러나서, 성산일출봉과 함께 제일 예쁜 사진이 나와요.",
       "scene": "썰물 이끼와 일출봉",
-      "audio": "/audio/featured/gwangchigi-1-80a16bb1.mp3",
+      "audio": {
+        "kr": "/audio/featured/gwangchigi/kr1.mp3"
+      },
       "photo": {
         "url": "https://postfiles.pstatic.net/MjAyNjEwMzFfOTYg/MDAxNzkzNDE2MTA0ODg1.bb2mFewqA-iobF6v2wJfaIDJ1vIf76AhQZB1N8Ookl8g.PTj9wyh-pUDfe4klgPReaXaJ6aYgUiJDJAytBt490IYg.JPEG/%EC%A0%9C%EC%A3%BC_%EA%B4%91%EC%B9%98%EA%B8%B0%ED%95%B4%EB%B3%80_(5).jpg?type=w966",
         "source": "네이버블로그",
         "page": "http://blog.naver.com/5004yurim/224459999361",
         "reason": "썰물에 드러난 검은 바위와 초록 이끼가 전경을 채우고, 바다 너머 성산일출봉이 넓은 가로 구도에 함께 담겨 있어요."
+      },
+      "audioHash": {
+        "kr": "80a16bb1"
       }
     },
     {
       "text": "광치기는 제주어로 너럭바위가 넓게 펼쳐진 곳이라는 뜻이에요. 짙은 흑모래 위로 검은 현무암 바위가 광야처럼 넓게 깔려 있어요.",
       "scene": "흑모래와 현무암",
-      "audio": "/audio/featured/gwangchigi-2-cf2e84cc.mp3",
+      "audio": {
+        "kr": "/audio/featured/gwangchigi/kr2.mp3"
+      },
       "photo": {
         "url": "https://postfiles.pstatic.net/MjAyNTA0MDhfMjUw/MDAxNzQ0MDc3Njg5NjQw.RUgqF9H1rTCbJTuPq1lw48XdMsz4lza0WUuO9u7WHfcg.TldgBYBdv6nU6Z2UYiuQdS_0AG9XzGj6RhY6tVXsSE0g.JPEG/3.jpg?type=w966",
         "source": "네이버블로그",
         "page": "http://blog.naver.com/findjeju/223825945877",
         "reason": "사진 아래쪽의 짙은 흑모래와 얕은 바닷물 사이로 넓게 펼쳐진 현무암 너럭바위가 한눈에 들어와요."
+      },
+      "audioHash": {
+        "kr": "cf2e84cc"
       }
     },
     {
       "text": "올레길 2코스 시작점인 스탬프 팻말 앞에 서서 왼쪽을 보면 성산일출봉이 바로 보여요. 해 뜰 무렵에 맞추면 하늘까지 주황빛으로 물들어요.",
       "scene": "스탬프 팻말과 일출",
-      "audio": "/audio/featured/gwangchigi-3-ccc3ee7d.mp3",
+      "audio": {
+        "kr": "/audio/featured/gwangchigi/kr3.mp3"
+      },
       "photo": {
         "url": "https://api.cdn.visitjeju.net/photomng/imgpath/201804/30/315ce1af-1c6c-4977-8668-4710321df6a1.webp",
         "source": "비짓제주",
         "page": "https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_000000000018413",
         "title": "광치기해변"
+      },
+      "audioHash": {
+        "kr": "ccc3ee7d"
       }
     },
     {
       "text": "바로 옆이 성산일출봉이라, 사진을 찍고 나서 차로 몇 분이면 올라가는 입구에 닿아요.",
       "scene": "일출봉 입구",
-      "audio": "/audio/featured/gwangchigi-4-39a7e307.mp3",
+      "audio": {
+        "kr": "/audio/featured/gwangchigi/kr4.mp3"
+      },
       "photo": {
         "url": "https://api.cdn.visitjeju.net/photomng/imgpath/202409/20/b2087c57-7cb6-420d-a840-c6e7e581072e.webp",
         "source": "비짓제주",
         "page": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500349",
         "title": "성산일출봉"
+      },
+      "audioHash": {
+        "kr": "39a7e307"
       }
     },
     {
       "text": "이제 곧 광치기해변이에요. 검은 모래와 용암 바위가 만든 독특한 해안 풍경이 기다리고 있어요.",
       "scene": "해변 전경",
-      "audio": "/audio/featured/gwangchigi-5-c540465e.mp3",
+      "audio": {
+        "kr": "/audio/featured/gwangchigi/kr5.mp3"
+      },
       "photo": {
         "url": "https://postfiles.pstatic.net/MjAyNjA5MTJfMTA1/MDAxNzg5MjEzMDQ3Mzky.rfMskdHq6kmCQ_fmGSw7FN2ZLjDD6ddrs8lLx3jWDRIg.wFuPd8th4Y6K9LZfczsWQf6n-VHBu198CNtwSOAxdi8g.JPEG/9%EC%9B%94_%EC%A0%9C%EC%A3%BC%EC%84%9C_%EA%BC%AD_%EB%B4%90%EC%95%BC_%ED%95%A0_%27%EC%97%AD%EB%8C%80%EA%B8%89%27_%ED%95%B4%EC%95%88_%EC%A0%88%EA%B2%BD_%EC%A0%9C%EC%A3%BC_%EA%B4%91%EC%B9%98%EA%B8%B0%ED%95%B4%EB%B3%80_(1).jpg?type=w966",
         "source": "네이버블로그",
         "page": "http://blog.naver.com/5004yurim/224409598407",
         "reason": "광치기해변의 용암 바위가 드러난 해안과 성산일출봉을 한눈에 담은 가로 풍경 사진입니다."
+      },
+      "audioHash": {
+        "kr": "c540465e"
       }
     }
   ],

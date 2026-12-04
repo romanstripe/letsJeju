@@ -1,10 +1,10 @@
 // 목적지 { name(한국어), lat, lng, photo, placeId?, reason? } 와 목적지 카드의 세 단계
 import { useEffect, useState } from 'react';
-import { FEATURED_NEAR_M } from './config.js';
+import { FEATURED_NEAR_M } from './app/config.js';
 import { loadGourmet, loadPlaces, loadTrends } from './data/loadPlaces.js';
 import { narrations } from './data/narrations.js';
 import { driveMinutes } from './driveTime.js';
-import { featured, findFeatured } from './featured/featuredData.js';
+import { featured, findFeatured } from './features/featured/featuredData.js';
 
 export const meters = (a, b) => Math.hypot((a.lat - b.lat) * 111_000, (a.lng - b.lng) * 93_000);
 

@@ -1,0 +1,92 @@
+{
+  "id": "hamdeok",
+  "name": "함덕해수욕장",
+  "parts": [
+    {
+      "text": "함덕해수욕장의 주인공은 흰 모래 너머로 펼쳐지는 얕은 에메랄드빛 바다예요. 그 물빛 덕분에 한국의 몰디브라는 별칭이 붙은 곳이에요.",
+      "scene": "흰 백사장과 맞닿은 에메랄드빛 얕은 바다",
+      "audio": {
+        "kr": "/audio/featured/hamdeok/kr1.mp3"
+      },
+      "photo": {
+        "url": "https://postfiles.pstatic.net/MjAyMzExMjFfNTkg/MDAxNzAwNTU0MjkyNjk1.L7xNoQY3-3UOjsK1iqpfjyxISuhPXrESEatbT2vArDwg.9wLBOku707oO6ucpa-GEGNpgcuFrYecsmzR7y_LOeawg.PNG.dakto/%ED%95%A8%EB%8D%95%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5_(2).png?type=w966",
+        "source": "네이버블로그",
+        "page": "http://blog.naver.com/dakto/223270926775",
+        "reason": "흰 백사장에 맞닿은 얕고 투명한 에메랄드빛 바다가 가로 화면에 가득 담겨 있어요."
+      },
+      "audioHash": {
+        "kr": "5263cf0b"
+      }
+    },
+    {
+      "text": "함덕은 함씨가 놓았다는 돌다리 함다리에서 온 이름이라고 해요. 덕은 제주말로 넓고 평평한 바위라는 뜻인데, 해변 곳곳엔 현무암 암초도 보여요.",
+      "scene": "모래사장 곳곳에 드러난 현무암 암초",
+      "audio": {
+        "kr": "/audio/featured/hamdeok/kr2.mp3"
+      },
+      "photo": {
+        "url": "https://postfiles.pstatic.net/MjAyNjA2MjVfMjQ1/MDAxNzgyMzkwNzcyMTIx.2PYUkM1EJXNdVCdsPZX7MCoLAYA4JdTs11oKS4fzklIg.6IZnEKNzXx6eaqGcfSOc6Q1RLeOig4uf_-7wAdfLh-Ug.JPEG/900_20250502_095304.jpg?type=w966",
+        "source": "네이버블로그",
+        "page": "http://blog.naver.com/rechardpark/224327442255",
+        "reason": "함덕해수욕장의 모래와 얕은 바닷물이 맞닿는 곳에 검은 현무암 암초가 선명하게 드러나 있어요."
+      },
+      "audioHash": {
+        "kr": "964969d0"
+      }
+    },
+    {
+      "text": "봄에는 서우봉의 유채꽃이 보이는 자리에서 꽃과 함덕 바다를 한 화면에 담을 수 있어요. 날이 맑으면 그곳에서 한라산과 오름도 보여요.",
+      "scene": "서우봉 유채꽃 너머로 펼쳐진 함덕 바다",
+      "audio": {
+        "kr": "/audio/featured/hamdeok/kr3.mp3"
+      },
+      "photo": {
+        "url": "https://postfiles.pstatic.net/MjAyNTA0MDZfMTcz/MDAxNzQzOTM4MTk0MzUw.O1xBaiUJtLvwAb34RBaCYTB4zhCQxfNThi6wNftLVhcg.TPgSIyrzVF_jktS6TX5KoKLWmNY6DrMB0toYcK0ygJgg.JPEG/900%EF%BC%BF20250403%EF%BC%BF105617.jpg?type=w966",
+        "source": "네이버블로그",
+        "page": "http://blog.naver.com/beautiful_landing/223826654922",
+        "reason": "서우봉 비탈에 핀 노란 유채꽃 너머로 푸른 함덕 바다가 넓게 펼쳐져 요청한 장면에 가장 잘 맞습니다."
+      },
+      "audioHash": {
+        "kr": "fc250967"
+      }
+    },
+    {
+      "text": "해변을 걷고 나서는 해수욕장과 같은 주소에 있는 베이커리 카페 라 플라주에 들를 수 있어요. 실내에서 빵과 음료를 곁들여 쉬어 가기 좋아요.",
+      "scene": "라 플라주 실내의 빵과 음료",
+      "audio": {
+        "kr": "/audio/featured/hamdeok/kr4.mp3"
+      },
+      "photo": {
+        "url": "https://api.cdn.visitjeju.net/photomng/imgpath/202408/20/513120bd-dc32-4f3a-9cf1-64d7561990c3.webp",
+        "source": "비짓제주",
+        "page": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500693",
+        "title": "함덕해수욕장"
+      },
+      "audioHash": {
+        "kr": "8437f2a6"
+      }
+    },
+    {
+      "text": "이제 곧 함덕해수욕장이에요.",
+      "scene": "함덕해수욕장 전경",
+      "audio": {
+        "kr": "/audio/featured/hamdeok/kr5.mp3"
+      },
+      "photo": {
+        "url": "http://cfile266.uf.daum.net/image/1236343A5080CB9408704B",
+        "source": "Daum카페",
+        "page": "https://cafe.daum.net/syschurch/IlBt/24",
+        "reason": "높은 곳에서 함덕해수욕장의 백사장과 푸른 바다, 해안 마을을 한눈에 담은 가로 풍경 사진입니다."
+      },
+      "audioHash": {
+        "kr": "069d030d"
+      }
+    }
+  ],
+  "fallback": {
+    "url": "https://api.cdn.visitjeju.net/photomng/imgpath/202408/20/513120bd-dc32-4f3a-9cf1-64d7561990c3.webp",
+    "source": "비짓제주",
+    "page": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500693",
+    "title": "함덕해수욕장"
+  }
+}

@@ -3,11 +3,11 @@
 import { useCallback, useMemo } from 'react';
 import BrowseMap from '../components/BrowseMap.jsx';
 import Icon from '../components/Icon.jsx';
-import { NEARBY_MAP_LEVEL } from '../config.js';
+import { NEARBY_MAP_LEVEL } from '../app/config.js';
 import { destinationTier, findSpot, nearestFeatured, useSpots } from '../destination.js';
 import { driveMinutes } from '../driveTime.js';
 import { useDriveRoute } from '../driveRoute.js';
-import { featuredPhoto, findFeatured } from '../featured/featuredData.js';
+import { featuredPhoto, findFeatured } from '../features/featured/featuredData.js';
 import taxiMessages from '../i18n/taxi.js';
 import { setVirtualLocation, useCurrentLocation } from '../location.js';
 import { useNames } from '../names/NamesProvider.jsx';

@@ -1,30 +1,30 @@
 import { useEffect, useLayoutEffect, useState } from 'react';
-import { DEFAULT_LANG, LANGS, messages } from './i18n/index.js';
-import Icon from './components/Icon.jsx';
-import { MapSwitch } from './mapSwitch.js';
-import { MyCourse, useMyCourse } from './myCourse.js';
-import { useCurrentLocation } from './location.js';
-import CourseNotice from './components/CourseNotice.jsx';
-import { load, save } from './storage.js';
-import { useWakeLock } from './useWakeLock.js';
-import { NamesProvider } from './names/NamesProvider.jsx';
-import LanguageScreen from './screens/LanguageScreen.jsx';
-import HereScreen from './screens/HereScreen.jsx';
-import CourseScreen from './screens/CourseScreen.jsx';
-import BrowseScreen from './screens/BrowseScreen.jsx';
-import LogScreen from './screens/LogScreen.jsx';
-import TranslateScreen from './screens/TranslateScreen.jsx';
-import SideNav from './components/SideNav.jsx';
+import { DEFAULT_LANG, LANGS, messages } from '../i18n/index.js';
+import Icon from '../components/Icon.jsx';
+import { MapSwitch } from '../mapSwitch.js';
+import { MyCourse, useMyCourse } from '../myCourse.js';
+import { useCurrentLocation } from '../location.js';
+import CourseNotice from '../components/CourseNotice.jsx';
+import { load, save } from '../storage.js';
+import { useWakeLock } from '../useWakeLock.js';
+import { NamesProvider } from '../names/NamesProvider.jsx';
+import LanguageScreen from '../screens/LanguageScreen.jsx';
+import HereScreen from '../screens/HereScreen.jsx';
+import CourseScreen from '../features/course/CourseScreen.jsx';
+import BrowseScreen from '../screens/BrowseScreen.jsx';
+import LogScreen from '../features/trip-log/LogScreen.jsx';
+import TranslateScreen from '../screens/TranslateScreen.jsx';
+import SideNav from '../components/SideNav.jsx';
 import { TAXI_SCREENS } from './config.js';
-import MiniPlayer from './components/MiniPlayer.jsx';
-import { NarrationProvider } from './narrationPlayer.jsx';
-import StartScreen from './screens/StartScreen.jsx';
-import DestinationScreen from './screens/DestinationScreen.jsx';
-import ArrivalScreen from './screens/ArrivalScreen.jsx';
-import FeaturedPage from './featured/FeaturedPage.jsx';
-import StoryBar from './featured/StoryBar.jsx';
-import { StoryProvider } from './featured/storyPlayer.jsx';
-import { useTrip } from './useTrip.js';
+import MiniPlayer from '../components/MiniPlayer.jsx';
+import { NarrationProvider } from '../narrationPlayer.jsx';
+import StartScreen from '../screens/StartScreen.jsx';
+import DestinationScreen from '../screens/DestinationScreen.jsx';
+import ArrivalScreen from '../screens/ArrivalScreen.jsx';
+import FeaturedPage from '../features/featured/FeaturedPage.jsx';
+import StoryBar from '../features/featured/StoryBar.jsx';
+import { StoryProvider } from '../features/featured/storyPlayer.jsx';
+import { useTrip } from '../useTrip.js';
 
 // 번역에서 승객이 고를 수 있는 언어 (기사님은 한국어)
 const PASSENGER_LANGS = ['en', 'ja', 'zh-CN', 'zh-TW'];
@@ -105,7 +105,7 @@ export default function App() {
       <MapSwitch value={{ on: mapOn, offText: t.header.mapDisabled }}>
         <MyCourse value={myCourse.actions}>
           <NarrationProvider>
-          <StoryProvider>
+          <StoryProvider lang={current}>
           <div className="shell">
             <SideNav
               t={t}
@@ -126,6 +126,8 @@ export default function App() {
               )}
               {tab === 'featured' ? (
                 <FeaturedPage key={featuredId} id={featuredId} lang={current} onClose={closeFeatured} />
+              ) : tab === 'myCourse' ? (
+                <HereScreen t={t} theme={theme} />
               ) : tab === 'here' && !TAXI_SCREENS ? (
                 <HereScreen t={t} theme={theme} />
               ) : tab === 'here' && !destination ? (
@@ -156,7 +158,7 @@ export default function App() {
               {/* 예전 설명의 재생 막대는 예전 "지금 여기"를 켰을 때만 */}
               {!TAXI_SCREENS && tab !== 'here' && <MiniPlayer t={t} onOpen={() => setTab('here')} />}
             </main>
-            <CourseNotice course={myCourse} t={t} onGo={tab === 'here' ? undefined : () => setTab('here')} />
+            <CourseNotice course={myCourse} t={t} onGo={tab === 'myCourse' ? undefined : () => setTab('myCourse')} />
           </div>
           </StoryProvider>
           </NarrationProvider>

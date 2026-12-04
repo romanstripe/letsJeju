@@ -19,24 +19,33 @@ const MAX_BYTES = 8 * 1024 * 1024;
 const SCHEMA = object({ 번호: integer, 이유: text });
 
 // ── 음성
-// 파일 이름에 내용의 해시를 넣는다. 글이 같으면 다시 만들지 않고, 바뀌면 저장해 둔 옛 음성(서비스 워커)을 쓰지 않는다
+// 언어 코드와 구간 번호로 이름을 고정하고, 해시로 대본이 바뀐 음성만 다시 만든다.
 async function makeAudio(id, parts) {
-  await mkdir(AUDIO, { recursive: true });
-  const names = [];
+  const placeAudio = new URL(`${id}/`, AUDIO);
+  await mkdir(placeAudio, { recursive: true });
+  const file = new URL(`${id}.json`, DATA);
+  const existing = existsSync(file) ? await readJson(file) : null;
+  const tracks = [];
   for (const [i, part] of parts.entries()) {
     const hash = createHash('sha1').update(`${VOICE}|${SPEAKING_RATE}|${part.text}`).digest('hex').slice(0, 8);
-    const name = `${id}-${i + 1}-${hash}.mp3`;
-    if (!existsSync(new URL(name, AUDIO))) {
+    const name = `kr${i + 1}.mp3`;
+    const oldHash = existing?.parts?.[i]?.audioHash?.kr;
+    if (!existsSync(new URL(name, placeAudio)) || oldHash !== hash) {
       const key = process.env.GOOGLE_TTS_KEY;
       if (!key) throw new Stop('.env.local 에 GOOGLE_TTS_KEY 가 없습니다.');
-      await writeFile(new URL(name, AUDIO), await synthesize(key, part.text));
-      console.log(`음성 만듦: public/audio/featured/${name}`);
+      await writeFile(new URL(name, placeAudio), await synthesize(key, part.text));
+      console.log(`음성 만듦: public/audio/featured/${id}/${name}`);
     }
-    names.push(name);
+    tracks.push({
+      path: `/audio/featured/${id}/${name}`,
+      hash,
+      previousAudio: existing?.parts?.[i]?.audio,
+      previousHash: existing?.parts?.[i]?.audioHash,
+    });
   }
-  const old = (await readdir(AUDIO)).filter((f) => new RegExp(`^${id}-\\d+-[0-9a-f]{8}\\.mp3$`).test(f) && !names.includes(f));
+  const old = (await readdir(AUDIO)).filter((f) => new RegExp(`^${id}-(?:\\d+-[0-9a-f]{8}|(?:kr|en|jp|cn|zh)\\d+)\\.mp3$`).test(f));
   await Promise.all(old.map((f) => unlink(new URL(f, AUDIO))));
-  return names.map((name) => `/audio/featured/${name}`);
+  return tracks;
 }
 
 // ── 비짓제주 사진
@@ -208,7 +217,13 @@ async function main(id) {
   await save(DATA, id, {
     id,
     name: place.이름,
-    parts: place.대본.map((part, i) => ({ text: part.text, scene: part.사진, audio: audio[i], photo: picks[i] ?? candidates[0] })),
+    parts: place.대본.map((part, i) => ({
+      text: part.text,
+      scene: part.사진,
+      audio: { ...(typeof audio[i].previousAudio === 'object' ? audio[i].previousAudio : {}), kr: audio[i].path },
+      audioHash: { ...(audio[i].previousHash ?? {}), kr: audio[i].hash },
+      photo: web[i] ? web[i] : (picks[i] ?? candidates[0]),
+    })),
     fallback: candidates[0],
   });
   console.log(`저장: src/data/featured/${id}.json`);

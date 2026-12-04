@@ -3,7 +3,7 @@ import BrowseMap from '../components/BrowseMap.jsx';
 import Icon from '../components/Icon.jsx';
 import NarrationCard from '../components/NarrationCard.jsx';
 import Thumb from '../components/Thumb.jsx';
-import { NARRATION_RADIUS_M, NEARBY_MAP_LEVEL } from '../config.js';
+import { NARRATION_RADIUS_M, NEARBY_MAP_LEVEL } from '../app/config.js';
 import { loadPlaces } from '../data/loadPlaces.js';
 import { narrations } from '../data/narrations.js';
 import { placeKind } from '../data/placeKind.js';

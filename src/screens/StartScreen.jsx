@@ -3,10 +3,10 @@
 import { useEffect, useRef, useState } from 'react';
 import Icon from '../components/Icon.jsx';
 import Thumb from '../components/Thumb.jsx';
-import { DEV_LOCATION } from '../config.js';
+import { DEV_LOCATION } from '../app/config.js';
 import { destinationFromName, fromPlace, fromTrend, koTitle, nameMatches, sameName, useSpots, useTrendList } from '../destination.js';
 import taxiMessages from '../i18n/taxi.js';
-import { findFeatured } from '../featured/featuredData.js';
+import { findFeatured } from '../features/featured/featuredData.js';
 import { useNames } from '../names/NamesProvider.jsx';
 import { fromSearch, searchPlaces, usePlaceSearch } from '../placeSearch.js';
 import { listen } from '../speech.js';

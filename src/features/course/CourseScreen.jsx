@@ -1,13 +1,13 @@
 import { useCallback, useContext, useMemo, useState } from 'react';
-import BrowseMap from '../components/BrowseMap.jsx';
-import Icon from '../components/Icon.jsx';
-import Thumb from '../components/Thumb.jsx';
-import { courseFilters, courses, DEFAULT_FILTER } from '../data/courses.js';
-import { olleRoutes } from '../data/olleRoutes.js';
-import { useDriveRoute } from '../driveRoute.js';
-import { minutesText } from '../driveTime.js';
-import { MyCourse } from '../myCourse.js';
-import { useNames } from '../names/NamesProvider.jsx';
+import BrowseMap from '../../components/BrowseMap.jsx';
+import Icon from '../../components/Icon.jsx';
+import Thumb from '../../components/Thumb.jsx';
+import { courseFilters, courses, DEFAULT_FILTER } from '../../data/courses.js';
+import { olleRoutes } from '../../data/olleRoutes.js';
+import { useDriveRoute } from '../../driveRoute.js';
+import { minutesText } from '../../driveTime.js';
+import { MyCourse } from '../../myCourse.js';
+import { useNames } from '../../names/NamesProvider.jsx';
 
 const noop = () => {};
 
