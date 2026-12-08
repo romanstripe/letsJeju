@@ -1,0 +1,195 @@
+{
+  "id": "eongalhaean",
+  "name": "엉알해안",
+  "placeId": "CONT_000000000500435",
+  "lat": 33.299570222499305,
+  "lng": 126.16742442618101,
+  "parts": [
+    {
+      "text": "엉알해안의 주인공은 수월봉 아래 해안 절벽이에요. 화산이 분출할 때 쌓인 지층이 바닷물에 깎여 절벽 단면에 그대로 드러난 곳이에요.",
+      "scene": "화산 지층이 드러난 해안 절벽 전경",
+      "audio": {
+        "kr": "/audio/featured/eongalhaean/kr1.mp3",
+        "en": "/audio/featured/eongalhaean/en1.mp3",
+        "jp": "/audio/featured/eongalhaean/jp1.mp3",
+        "cn": "/audio/featured/eongalhaean/cn1.mp3",
+        "zh": "/audio/featured/eongalhaean/zh1.mp3"
+      },
+      "audioHash": {
+        "kr": "b4865188",
+        "en": "9f74f604",
+        "jp": "3a9c867f",
+        "cn": "5a9b25c7",
+        "zh": "6db1c207"
+      },
+      "photo": {
+        "url": "https://t1.daumcdn.net/cafeattach/1YjR4/1f5e212c59d7848dcbd544ce37c1bc02a6f93e5c",
+        "source": "Daum카페",
+        "page": "https://cafe.daum.net/wisejejulife/9mDv/432",
+        "reason": "화산 지층이 선명하게 드러난 절벽과 그 아래 바위 해안, 바다가 한 화면에 담겨 엉알해안의 전경을 잘 보여 줍니다."
+      },
+      "texts": {
+        "en": "The highlight of Eongal Coast is the sea cliff below Suwolbong Peak. The sea has worn away the rock, exposing layers that built up during a volcanic eruption.",
+        "jp": "オンアル海岸の主役は、水月峰のふもとにある海沿いの断崖です。火山の噴火で積もった地層が海水に削られ、崖の断面にそのまま現れています。",
+        "cn": "岳卵海岸最引人注目的，是水月峰下的海岸峭壁。火山喷发时堆积的地层，经海水冲刷，原原本本地显露在峭壁断面上。",
+        "zh": "嶽卵海岸的主角，是水月峰下方的海岸峭壁。火山噴發時堆積的地層，經海水沖刷後，就這樣露在峭壁的剖面上。"
+      },
+      "textsHash": {
+        "en": "38819ea5",
+        "jp": "da3c6636",
+        "cn": "bdf10ce9",
+        "zh": "168f1b21"
+      }
+    },
+    {
+      "text": "제주어로 엉은 벼랑, 알은 아래를 뜻해서 엉알은 벼랑 아래라는 말이에요. 해안 산책로에서 절벽을 보면 층 사이에 박힌 화산암 덩어리도 보여요.",
+      "scene": "산책로에서 본 지층과 층 사이에 박힌 화산암",
+      "audio": {
+        "kr": "/audio/featured/eongalhaean/kr2.mp3",
+        "en": "/audio/featured/eongalhaean/en2.mp3",
+        "jp": "/audio/featured/eongalhaean/jp2.mp3",
+        "cn": "/audio/featured/eongalhaean/cn2.mp3",
+        "zh": "/audio/featured/eongalhaean/zh2.mp3"
+      },
+      "audioHash": {
+        "kr": "3e55bbb1",
+        "en": "e9ad6efe",
+        "jp": "d32186b4",
+        "cn": "61299747",
+        "zh": "064a2978"
+      },
+      "photo": {
+        "url": "https://postfiles.pstatic.net/MjAyMTA2MzBfNzQg/MDAxNjI1MDM5ODk3NTEz.EjgyfpblDU3gJQ8OZ15pg_5TUFPJZK_tgc5DyTww7Vog.MFy4uYtl9PfGgo8hKcmEXL-0_Xwc1vyQzC_crlFPYGwg.JPEG.happyjejudo/img642.jpg?type=w966",
+        "source": "네이버블로그",
+        "page": "http://blog.naver.com/jejudo_official/222417695236",
+        "reason": "해안 산책로 바로 옆으로 절벽의 지층이 드러나 있어 층 사이에 박힌 화산암을 설명하는 장면에 가장 잘 맞습니다."
+      },
+      "texts": {
+        "en": "In the Jeju language, eong means cliff and al means below, so Eongal means below the cliff. From the coastal path, you can see chunks of volcanic rock lodged between the layers.",
+        "jp": "済州の方言でオンは崖、アルは下を指し、オンアルは崖の下という意味です。海沿いの遊歩道から崖を見ると、地層の間に埋まった火山岩のかたまりも見えます。",
+        "cn": "在济州方言里，岳指峭壁，卵指下方，所以岳卵就是峭壁下的意思。沿着海边步道看向峭壁，还能看到嵌在地层之间的火山岩块。",
+        "zh": "在濟州話裡，嶽是峭壁，卵是下方，所以嶽卵就是峭壁下方的意思。從海岸步道望向峭壁，還能看到嵌在地層之間的火山岩塊。"
+      },
+      "textsHash": {
+        "en": "463b434f",
+        "jp": "113b08b3",
+        "cn": "713df4c9",
+        "zh": "9ba5a7cf"
+      }
+    },
+    {
+      "text": "해 질 무렵엔 차귀도 쪽 바다로 해가 내려가요. 해안 산책로에서 바다 건너 차귀도 쪽으로 카메라를 향하면 섬과 노을을 한 화면에 담을 수 있어요.",
+      "scene": "해안 산책로에서 바라본 차귀도와 노을",
+      "audio": {
+        "kr": "/audio/featured/eongalhaean/kr3.mp3",
+        "en": "/audio/featured/eongalhaean/en3.mp3",
+        "jp": "/audio/featured/eongalhaean/jp3.mp3",
+        "cn": "/audio/featured/eongalhaean/cn3.mp3",
+        "zh": "/audio/featured/eongalhaean/zh3.mp3"
+      },
+      "audioHash": {
+        "kr": "8f3a9520",
+        "en": "9fbd91de",
+        "jp": "779d2433",
+        "cn": "4792c2d4",
+        "zh": "151217b8"
+      },
+      "photo": {
+        "url": "https://t1.daumcdn.net/cfile/blog/21717B485587ADEF15",
+        "source": "네이버블로그",
+        "page": "http://blog.naver.com/mintpa54/221997147947",
+        "reason": "바다 너머 차귀도의 실루엣과 수평선으로 내려가는 해, 주황빛 노을이 한 화면에 담겨 있어요."
+      },
+      "texts": {
+        "en": "At sunset, the sun dips toward the sea near Chagwido Island. From the coastal path, aim your camera across the water toward Chagwido Island to capture the island and the sunset in one shot.",
+        "jp": "日暮れどきには、遮帰島の方の海に夕日が沈みます。海沿いの遊歩道から海の向こうの遮帰島にカメラを向けると、島と夕焼けを1枚の写真に収められます。",
+        "cn": "日落时分，太阳会缓缓落向遮归岛方向的海面。站在海边步道上，把镜头对准海对面的遮归岛，就能把小岛和晚霞一起拍进画面里。",
+        "zh": "傍晚時，太陽會往遮歸島那一帶的海面落下。站在海岸步道上，把鏡頭對準海那一頭的遮歸島，就能把島和晚霞一起拍進畫面裡。"
+      },
+      "textsHash": {
+        "en": "dd3597df",
+        "jp": "36075353",
+        "cn": "f63ce5fd",
+        "zh": "e60d5e39"
+      }
+    },
+    {
+      "text": "해안을 둘러본 뒤에는 해발 칠십칠 미터인 수월봉에 들러도 좋아요. 정상 전망 지점에 서면 길게 이어지는 엉알해안 절벽과 바다가 한눈에 들어와요.",
+      "scene": "수월봉 정상 전망 지점에서 내려다본 해안 절벽과 바다",
+      "audio": {
+        "kr": "/audio/featured/eongalhaean/kr4.mp3",
+        "en": "/audio/featured/eongalhaean/en4.mp3",
+        "jp": "/audio/featured/eongalhaean/jp4.mp3",
+        "cn": "/audio/featured/eongalhaean/cn4.mp3",
+        "zh": "/audio/featured/eongalhaean/zh4.mp3"
+      },
+      "audioHash": {
+        "kr": "48ba6a51",
+        "en": "46be4e80",
+        "jp": "91153110",
+        "cn": "838d48ef",
+        "zh": "844f3fca"
+      },
+      "photo": {
+        "url": "https://blog.kakaocdn.net/dn/EtXqK/dJMcagYi1a0/rKoFLViSlga8q2oprJNnK0/img.jpg",
+        "source": "티스토리",
+        "page": "https://rainbowmemories.tistory.com/1536",
+        "reason": "수월봉 정상 전망 지점에서 내려다본 듯한 높은 시야로 길게 이어지는 엉알해안 절벽과 바다가 한눈에 들어옵니다."
+      },
+      "texts": {
+        "en": "After exploring the coast, you can stop by Suwolbong Peak, which rises 77 meters above sea level. From the lookout at the top, you can take in the long stretch of cliffs along Eongal Coast and the sea in one sweeping view.",
+        "jp": "海岸を見て回ったあとは、標高77メートルの水月峰に立ち寄るのもいいですよ。山頂の展望スポットに立つと、長く続くオンアル海岸の断崖と海が一望できます。",
+        "cn": "逛完海岸，还可以去海拔77米的水月峰看看。站在山顶的观景处，绵延的岳卵海岸峭壁和大海尽收眼底。",
+        "zh": "逛完海岸，也可以順道到海拔77公尺的水月峰走走。站在山頂的觀景區，綿延的嶽卵海岸峭壁和大海就能盡收眼底。"
+      },
+      "textsHash": {
+        "en": "8b0236b3",
+        "jp": "d1337a31",
+        "cn": "b44ad35a",
+        "zh": "63102099"
+      }
+    },
+    {
+      "text": "이제 곧 엉알해안이에요.",
+      "scene": "엉알해안 산책로와 바다 전경",
+      "audio": {
+        "kr": "/audio/featured/eongalhaean/kr5.mp3",
+        "en": "/audio/featured/eongalhaean/en5.mp3",
+        "jp": "/audio/featured/eongalhaean/jp5.mp3",
+        "cn": "/audio/featured/eongalhaean/cn5.mp3",
+        "zh": "/audio/featured/eongalhaean/zh5.mp3"
+      },
+      "audioHash": {
+        "kr": "47a3d9da",
+        "en": "fa70e6a8",
+        "jp": "17c6fead",
+        "cn": "172a9acf",
+        "zh": "34690f3d"
+      },
+      "photo": {
+        "url": "https://postfiles.pstatic.net/MjAyNjExMDJfMjE0/MDAxNzkzNTg2OTQ5ODkx.5DFhYjUhiaTsGZ086E0wmawlbMNoHPd5-lvdR1TNW4Ig.C80M2N3nI8avHl3KRI9z2zzCon32z3ECQTucANFGcTsg.JPEG/1.jpg?type=w966",
+        "source": "네이버블로그",
+        "page": "http://blog.naver.com/sty5859/224462050274",
+        "reason": "엉알해안의 층층이 쌓인 절벽을 따라 굽어지는 산책로와 바다가 글자나 광고 없이 가로 화면에 함께 담겨 있습니다."
+      },
+      "texts": {
+        "en": "We’ll be at Eongal Coast in just a moment.",
+        "jp": "まもなくオンアル海岸です。",
+        "cn": "我们马上就到岳卵海岸啦。",
+        "zh": "我們快到嶽卵海岸囉。"
+      },
+      "textsHash": {
+        "en": "d229bf78",
+        "jp": "b7362254",
+        "cn": "43f448b2",
+        "zh": "f80c3e73"
+      }
+    }
+  ],
+  "fallback": {
+    "url": "https://api.cdn.visitjeju.net/photomng/imgpath/201804/30/cb8bd9a4-d0fb-48cb-8083-a43b027dcf97.webp",
+    "source": "비짓제주",
+    "page": "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500435",
+    "title": "엉알해안"
+  }
+}

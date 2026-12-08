@@ -1,0 +1,196 @@
+{
+  "id": "1100goji",
+  "name": "1100고지습지",
+  "placeId": "CNTS_000000000021240",
+  "lat": 33.3456898,
+  "lng": 126.4426587,
+  "parts": [
+    {
+      "text": "1100고지습지의 주인공은 한라산 중턱에 모여 있는 열여섯 곳 이상의 산지습지예요. 이 습지는 2009년에 람사르습지로 등록됐어요.",
+      "scene": "한라산 중턱에 펼쳐진 산지습지 전경",
+      "audio": {
+        "kr": "/audio/featured/1100goji/kr1.mp3",
+        "en": "/audio/featured/1100goji/en1.mp3",
+        "jp": "/audio/featured/1100goji/jp1.mp3",
+        "cn": "/audio/featured/1100goji/cn1.mp3",
+        "zh": "/audio/featured/1100goji/zh1.mp3"
+      },
+      "audioHash": {
+        "kr": "1576ce78",
+        "en": "3382a799",
+        "jp": "671c5a6d",
+        "cn": "edbfc285",
+        "zh": "b00985c8"
+      },
+      "photo": {
+        "url": "https://postfiles.pstatic.net/MjAxOTA4MjJfMjYy/MDAxNTY2NDM2NDA0NzE3.4SN5dC2UiCvSURO3A2BJKbztI_NsBAKF1Y21JGlVr60g.E4jaF7iY0G_amcMX706zTvRqTTK4LKpTdShsSFAfIsMg.JPEG.happyjejudo/SE-23cb6ec8-fa84-46e2-9c92-4786f184a5b1.jpg?type=w966",
+        "source": "네이버블로그",
+        "page": "http://blog.naver.com/jejudo_official/221624839681",
+        "reason": "숲으로 둘러싸인 산지습지의 물웅덩이와 풀밭이 가로 구도에 넓게 담겨 있어 원하는 장면에 가장 잘 맞습니다."
+      },
+      "texts": {
+        "en": "The stars of 1100 Highland Wetland are 16 or more mountain wetlands clustered halfway up Mount Hallasan. The site was designated a Ramsar Wetland in 2009.",
+        "jp": "1100高地湿地の主役は、漢拏山の中腹に点在する16か所以上の山地湿地です。この湿地は2009年にラムサール条約の湿地に登録されました。",
+        "cn": "1100 高地湿地的主角，是分布在汉拿山半山腰的16处以上的山地湿地。这里在2009年被列入拉姆萨尔湿地名录。",
+        "zh": "1100 高地濕地的主角，是聚集在漢拏山半山腰的至少 16 處山地濕地。這片濕地在 2009 年登錄為拉姆薩濕地。"
+      },
+      "textsHash": {
+        "en": "a891b57d",
+        "jp": "8d9d4a65",
+        "cn": "c99f3e38",
+        "zh": "2b1e2e6a"
+      }
+    },
+    {
+      "text": "1100고지는 해발 약 천백 미터라 붙은 이름이에요. 나무 데크를 따라 걸으면 물웅덩이와 습지 식물이 눈에 들어오고 주변에는 숲과 바위가 보여요.",
+      "scene": "나무 데크에서 보이는 물웅덩이와 습지 식물, 주변의 숲과 바위",
+      "audio": {
+        "kr": "/audio/featured/1100goji/kr2.mp3",
+        "en": "/audio/featured/1100goji/en2.mp3",
+        "jp": "/audio/featured/1100goji/jp2.mp3",
+        "cn": "/audio/featured/1100goji/cn2.mp3",
+        "zh": "/audio/featured/1100goji/zh2.mp3"
+      },
+      "audioHash": {
+        "kr": "617d2bbd",
+        "en": "b8623606",
+        "jp": "535b75dc",
+        "cn": "293c8e04",
+        "zh": "68a1c6c8"
+      },
+      "photo": {
+        "url": "https://api.cdn.visitjeju.net/photomng/imgpath/202111/15/ff33ab04-9b68-48c3-ad3d-0cbf95a03520.webp",
+        "source": "비짓제주",
+        "page": "https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_000000000021240",
+        "title": "1100고지습지",
+        "reason": "1100고지습지의 물웅덩이와 습지 식물, 주변의 숲과 바위가 가로 구도에 함께 담겨 있습니다."
+      },
+      "texts": {
+        "en": "The 1100 Highland gets its name from its elevation of about 1100 meters above sea level. As you walk along the boardwalk, you’ll see pools of water and wetland plants, with woods and rocks all around.",
+        "jp": "1100高地は、標高が約1100メートルあることからついた名前です。木の遊歩道を歩くと、水たまりや湿地の植物が目に入り、周りには森や岩が見えます。",
+        "cn": "1100高地海拔约1100米，名字就是这么来的。沿着木栈道走，能看到水洼和湿地植物，四周还有树林和岩石。",
+        "zh": "1100 高地因為海拔約 1100 公尺而得名。沿著木棧道走，眼前是水窪和濕地植物，四周還能看到樹林和岩石。"
+      },
+      "textsHash": {
+        "en": "c634244f",
+        "jp": "831e5c66",
+        "cn": "6877d47d",
+        "zh": "8658be48"
+      }
+    },
+    {
+      "text": "데크 위에서 습지 안쪽을 향하면 물웅덩이와 낮은 식물을 한 장에 담을 수 있어요. 눈이 쌓인 날엔 데크를 따라 눈 덮인 나뭇가지가 이어져요.",
+      "scene": "데크를 따라 이어지는 숲과 눈 쌓인 나뭇가지",
+      "audio": {
+        "kr": "/audio/featured/1100goji/kr3.mp3",
+        "en": "/audio/featured/1100goji/en3.mp3",
+        "jp": "/audio/featured/1100goji/jp3.mp3",
+        "cn": "/audio/featured/1100goji/cn3.mp3",
+        "zh": "/audio/featured/1100goji/zh3.mp3"
+      },
+      "audioHash": {
+        "kr": "b9d05f6a",
+        "en": "dbeba4c8",
+        "jp": "fae0fb54",
+        "cn": "ff6ea766",
+        "zh": "d5484832"
+      },
+      "photo": {
+        "url": "https://postfiles.pstatic.net/MjAyNjAxMjlfNDEg/MDAxNzY5Njk1NDA3MTEy.5rpRCm_Hnqg0NHiYWjvMqwSP_kbtpLtrfMJ0sIT3TGwg.RGWJa4VD1iXi-OwR9vFZB9lvNfhMKwpIhR0Md7A6PLwg.JPEG/IMG_6971.jpg?type=w966",
+        "source": "네이버블로그",
+        "page": "http://blog.naver.com/bjstour/224164683750",
+        "reason": "가로 구도에서 나무 데크를 따라 숲이 이어지고, 눈이 내려앉은 나뭇가지가 데크 위로 뻗어 있어 원하는 장면에 가장 잘 맞아요."
+      },
+      "texts": {
+        "en": "Look into the wetland from the boardwalk, and you can frame pools of water and low plants in a single photo. When snow is on the ground, snow-covered branches line the boardwalk.",
+        "jp": "遊歩道から湿地の奥に目を向けると、水たまりと背の低い植物を1枚の写真に収められます。雪が積もった日には、遊歩道に沿って雪をかぶった木の枝が続きます。",
+        "cn": "站在木栈道上，朝湿地里望，就能把水洼和低矮的植物拍进同一张照片。积雪的日子里，覆着雪的树枝沿着木栈道一路延伸。",
+        "zh": "站在木棧道上，朝濕地裡頭拍，就能把水窪和低矮的植物拍進同一張照片。有積雪的日子，沿著木棧道一路都能看到覆著白雪的樹枝。"
+      },
+      "textsHash": {
+        "en": "23f15d0f",
+        "jp": "17dda5ac",
+        "cn": "193f8940",
+        "zh": "c728c0d3"
+      }
+    },
+    {
+      "text": "습지 관람 뒤엔 1100고지 휴게소 인근의 고상돈기념비에 들러요. 한국인 최초로 에베레스트 정상에 오른 제주 출신 산악인을 기리는 곳이에요.",
+      "scene": "1100고지 휴게소 인근의 고상돈기념비",
+      "audio": {
+        "kr": "/audio/featured/1100goji/kr4.mp3",
+        "en": "/audio/featured/1100goji/en4.mp3",
+        "jp": "/audio/featured/1100goji/jp4.mp3",
+        "cn": "/audio/featured/1100goji/cn4.mp3",
+        "zh": "/audio/featured/1100goji/zh4.mp3"
+      },
+      "audioHash": {
+        "kr": "2aa8a428",
+        "en": "b4c3be81",
+        "jp": "8898177d",
+        "cn": "48e7027b",
+        "zh": "79ec882e"
+      },
+      "photo": {
+        "url": "http://cfile229.uf.daum.net/image/241D60375631FA2F182160",
+        "source": "Daum카페",
+        "page": "https://cafe.daum.net/jejumassage1/a45F/3",
+        "reason": "1100고지 휴게소 인근의 고상돈 동상과 이름이 새겨진 받침대를 주변 풍경과 함께 담은 실제 사진입니다."
+      },
+      "texts": {
+        "en": "After exploring the wetland, stop by the Ko Sang-don Monument near the 1100 Highland Rest Area. It honors a climber from Jeju who was the first Korean to reach the summit of Mount Everest.",
+        "jp": "湿地を見学したあとは、1100高地休憩所の近くにあるコ・サンドン記念碑に立ち寄ります。韓国人で初めてエベレストの頂上に立った、済州出身の登山家をたたえる場所です。",
+        "cn": "看完湿地，我们再去1100高地休息站附近的高相敦纪念碑看看。这座纪念碑是为了纪念来自济州的登山家高相敦，他是首位登上珠穆朗玛峰峰顶的韩国人。",
+        "zh": "逛完濕地，再到 1100 高地休息站附近看看高相敦紀念碑。這座碑紀念的是來自濟州的登山家，他是第 1 位登上聖母峰頂的韓國人。"
+      },
+      "textsHash": {
+        "en": "a9186754",
+        "jp": "0c961f11",
+        "cn": "af3ddc4b",
+        "zh": "32dd5ee2"
+      }
+    },
+    {
+      "text": "이제 곧 1100고지습지예요.",
+      "scene": "습지로 이어지는 나무 데크 탐방로",
+      "audio": {
+        "kr": "/audio/featured/1100goji/kr5.mp3",
+        "en": "/audio/featured/1100goji/en5.mp3",
+        "jp": "/audio/featured/1100goji/jp5.mp3",
+        "cn": "/audio/featured/1100goji/cn5.mp3",
+        "zh": "/audio/featured/1100goji/zh5.mp3"
+      },
+      "audioHash": {
+        "kr": "694903c8",
+        "en": "9f6c4315",
+        "jp": "412eccf3",
+        "cn": "7008c5ce",
+        "zh": "91aa9735"
+      },
+      "photo": {
+        "url": "https://postfiles.pstatic.net/MjAyNjA4MTZfNzYg/MDAxNzg2ODQyNTY3ODU3.K1_t0JvGQV7QlPM_GuUn9POi5JwEXORJhNQi1FkKrVsg.zoFc8ZAXwbfZiWna6pzAud6vRymsUAGOv6Z_Kggc3rQg.JPEG/20260814_125701.jpg?type=w966",
+        "source": "네이버블로그",
+        "page": "http://blog.naver.com/chansung405501/224382182240",
+        "reason": "나무 데크 탐방로가 화면 중앙에서 숲을 지나 습지 쪽으로 이어지는 모습이 가로 구도에 선명하게 담겨 있습니다."
+      },
+      "texts": {
+        "en": "We’re almost at 1100 Highland Wetland.",
+        "jp": "まもなく1100高地湿地に到着します。",
+        "cn": "我们就快到1100 高地湿地啦。",
+        "zh": "我們就快到 1100 高地濕地了。"
+      },
+      "textsHash": {
+        "en": "ebe2bac5",
+        "jp": "d45e31b9",
+        "cn": "396c9ca1",
+        "zh": "8c093874"
+      }
+    }
+  ],
+  "fallback": {
+    "url": "https://api.cdn.visitjeju.net/photomng/imgpath/202111/15/ff33ab04-9b68-48c3-ad3d-0cbf95a03520.webp",
+    "source": "비짓제주",
+    "page": "https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_000000000021240",
+    "title": "1100고지습지"
+  }
+}
