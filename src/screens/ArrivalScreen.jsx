@@ -4,7 +4,7 @@ import Icon from '../components/Icon.jsx';
 import Thumb from '../components/Thumb.jsx';
 import { findSpot, fromPlace, koTitle, meters, sameName, useSpots } from '../destination.js';
 import { driveMinutes } from '../driveTime.js';
-import { featuredPhoto, findFeatured } from '../features/featured/featuredData.js';
+import { featuredPhoto, featuredText, findFeatured } from '../features/featured/featuredData.js';
 import taxiMessages from '../i18n/taxi.js';
 import { useNames } from '../names/NamesProvider.jsx';
 
@@ -14,10 +14,11 @@ const NEAR_COUNT = 3;
 const TIP_PART = 2; // 대본의 세 번째 구간이 사진 포인트
 
 // 가까운 관광지 둘과 식당·카페 하나. 모자라면 남은 곳으로 채운다
-function nearbySpots(spots, destination) {
+// 목적지 자신(own)은 이름 표기가 달라도 뺀다 (시트의 "아베베 베이커리 제주" = 목록의 "아베베베이커리")
+function nearbySpots(spots, destination, own) {
   if (!destination.lat) return [];
   const around = spots
-    .filter((p) => p.photo && !sameName(koTitle(p), destination.name) && meters(p, destination) <= NEAR_M)
+    .filter((p) => p.photo && p !== own && !sameName(koTitle(p), destination.name) && meters(p, destination) <= NEAR_M)
     .sort((a, b) => meters(a, destination) - meters(b, destination));
   const picked = [...around.filter((p) => p.category === 'c1').slice(0, 2), ...around.filter((p) => p.category === 'c4').slice(0, 1)];
   return [...picked, ...around.filter((p) => !picked.includes(p))].slice(0, NEAR_COUNT);
@@ -31,9 +32,10 @@ export default function ArrivalScreen({ lang, destination, onChoose, onReset, on
   const spot = findSpot(spots, destination);
   const own = findFeatured(destination);
   const story = own?.page;
+  const tip = story?.parts[TIP_PART] && featuredText(story.parts[TIP_PART], lang);
   const tipPhoto = story && featuredPhoto(story, TIP_PART);
   const photo = tipPhoto?.url ?? destination.photo ?? spot?.photo;
-  const near = nearbySpots(spots, destination);
+  const near = nearbySpots(spots, destination, spot);
 
   const howFar = (place) => {
     const distance = meters(place, destination);
@@ -67,10 +69,12 @@ export default function ArrivalScreen({ lang, destination, onChoose, onReset, on
           <p className="arrival-about" lang={spot?.introduction ? (spot.introLang ?? lang) : lang}>
             {spot?.introduction || a.noAbout}
           </p>
-          <section className="arrival-tip">
-            <h2>{a.tip}</h2>
-            <p lang={story ? 'ko' : lang}>{story?.parts[TIP_PART]?.text ?? a.noTip}</p>
-          </section>
+          {tip && (
+            <section className="arrival-tip">
+              <h2>{a.tip}</h2>
+              <p lang={tip.lang}>{tip.text}</p>
+            </section>
+          )}
         </div>
         <div className="arrival-actions">
           {onBack && own && (

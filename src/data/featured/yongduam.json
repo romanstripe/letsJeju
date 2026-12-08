@@ -6,7 +6,11 @@
       "text": "용두암의 주인공은 파도와 바람에 깎인 높이 약 십 미터의 화산암이에요. 용연에 살던 용이 하늘로 오르려다 바위로 굳었다는 전설이 있어요.",
       "scene": "바다 위로 솟은 용두암 전경",
       "audio": {
-        "kr": "/audio/featured/yongduam/kr1.mp3"
+        "kr": "/audio/featured/yongduam/kr1.mp3",
+        "en": "/audio/featured/yongduam/en1.mp3",
+        "jp": "/audio/featured/yongduam/jp1.mp3",
+        "cn": "/audio/featured/yongduam/cn1.mp3",
+        "zh": "/audio/featured/yongduam/zh1.mp3"
       },
       "photo": {
         "url": "https://postfiles.pstatic.net/20160618_185/k62mj_14662424911014jbec_JPEG/3.JPG?type=w1",
@@ -15,14 +19,34 @@
         "reason": "파도가 부딪치는 바다 위로 용의 머리를 닮은 용두암이 솟아 있는 모습이 가로 구도에 선명하게 담겨 있습니다."
       },
       "audioHash": {
-        "kr": "832bfadc"
+        "kr": "832bfadc",
+        "en": "cbd7736d",
+        "jp": "a44df662",
+        "cn": "3289ed17",
+        "zh": "ba17f0be"
+      },
+      "texts": {
+        "en": "The star of Yongduam Rock is a volcanic rock about 10 meters tall, shaped by waves and wind. Legend has it that a dragon living in Yongyeon tried to rise into the sky but turned to stone.",
+        "jp": "龍頭岩の主役は、波と風に削られた高さ約10メートルの火山岩です。龍淵にすんでいた龍が、天に昇ろうとして岩になったという伝説があります。",
+        "cn": "龙头岩的主角是一块约10米高的火山岩，被海浪和风雕琢成了现在的模样。相传，住在龙渊的一条龙想飞上天，却在半途变成了岩石。",
+        "zh": "龍頭岩的主角是一塊高約10公尺的火山岩，經海浪和風雕琢而成。傳說住在龍淵的龍想飛上天，卻變成了岩石。"
+      },
+      "textsHash": {
+        "en": "22d84f40",
+        "jp": "5072947c",
+        "cn": "b55877c0",
+        "zh": "f1f26b73"
       }
     },
     {
       "text": "용두암은 용의 머리 모양을 한 바위라는 뜻이에요. 낮에는 바다를 배경으로 솟은 바위의 굴곡과 용의 머리 모양이 또렷하게 보여요.",
       "scene": "낮에 또렷이 드러나는 용 머리 윤곽",
       "audio": {
-        "kr": "/audio/featured/yongduam/kr2.mp3"
+        "kr": "/audio/featured/yongduam/kr2.mp3",
+        "en": "/audio/featured/yongduam/en2.mp3",
+        "jp": "/audio/featured/yongduam/jp2.mp3",
+        "cn": "/audio/featured/yongduam/cn2.mp3",
+        "zh": "/audio/featured/yongduam/zh2.mp3"
       },
       "photo": {
         "url": "https://blog.kakaocdn.net/dn/YbSzC/btq7OwwZRsI/nlHzCMOHvdQ2zcl7GOv6l0/img.jpg",
@@ -31,14 +55,34 @@
         "reason": "낮에 찍은 가로 풍경 사진으로, 바닷가에 솟은 용두암의 용 머리 윤곽이 또렷하게 보입니다."
       },
       "audioHash": {
-        "kr": "7a6c8958"
+        "kr": "7a6c8958",
+        "en": "8ea43109",
+        "jp": "71b8e23a",
+        "cn": "6b899a9b",
+        "zh": "335c8e10"
+      },
+      "texts": {
+        "en": "Yongduam Rock means a rock shaped like a dragon's head. In daylight, you can clearly see the curves of the rock and the shape of the dragon's head against the sea.",
+        "jp": "龍頭岩とは、龍の頭の形をした岩という意味です。昼間は、海を背にそびえる岩の起伏や、龍の頭の形がはっきり見えます。",
+        "cn": "龙头岩的意思是像龙头一样的岩石。白天，岩石在大海的映衬下高高耸立，起伏的轮廓和龙头的形状都看得很清楚。",
+        "zh": "龍頭岩的意思是形狀像龍頭的岩石。白天以大海為背景，能清楚看見岩石高聳的輪廓和龍頭的形狀。"
+      },
+      "textsHash": {
+        "en": "9809be26",
+        "jp": "ba9e8ec7",
+        "cn": "f5d8f623",
+        "zh": "01cfd57c"
       }
     },
     {
       "text": "파도가 치는 날에는 바위에 부딪쳐 튀어 오르는 물보라를 바위와 함께 담기 좋아요. 날이 맑으면 바위와 바다의 색 대비가 선명해요.",
       "scene": "용두암에 파도가 부딪쳐 물보라가 이는 순간",
       "audio": {
-        "kr": "/audio/featured/yongduam/kr3.mp3"
+        "kr": "/audio/featured/yongduam/kr3.mp3",
+        "en": "/audio/featured/yongduam/en3.mp3",
+        "jp": "/audio/featured/yongduam/jp3.mp3",
+        "cn": "/audio/featured/yongduam/cn3.mp3",
+        "zh": "/audio/featured/yongduam/zh3.mp3"
       },
       "photo": {
         "url": "https://postfiles.pstatic.net/MjAyNjAxMjdfMjEg/MDAxNzY5NDYzNDAwMTM2.Bj5ImTLJrdFkcz20gWyDdQ1hZVgHZab9KpqFVRe36yUg._-b1xsyAhhtGZNXqirxCTR5vrJTg8KVFAY_ikiPwxkog.JPEG/900%EF%BC%BF20260121%EF%BC%BF102621.jpg?type=w966",
@@ -47,14 +91,34 @@
         "reason": "용두암의 용머리 모양 바위와 파도가 바위에 부딪쳐 하얀 물보라가 솟는 순간이 가로 구도에 선명하게 담겨 있습니다."
       },
       "audioHash": {
-        "kr": "56b48972"
+        "kr": "56b48972",
+        "en": "f63e1ca7",
+        "jp": "fa8b957b",
+        "cn": "348ea274",
+        "zh": "3156e4f6"
+      },
+      "texts": {
+        "en": "When waves are rolling in, you can get a great photo of the rock with spray leaping up as the waves break against it. On a clear day, the colors of the rock and the sea stand out against each other.",
+        "jp": "波が立つ日は、岩に当たって跳ね上がるしぶきを、岩と一緒に写真に収めるのにぴったりです。よく晴れた日は、岩と海の色の違いがくっきり見えます。",
+        "cn": "有浪的时候，很适合把岩石和海浪撞上岩石时溅起的水花一起拍下来。天气晴朗时，岩石和大海的颜色对比很鲜明。",
+        "zh": "有浪的時候，很適合把岩石和浪花一起拍下來，浪花一撞上岩石就會飛濺起來。天氣晴朗時，岩石和大海的色彩對比很鮮明。"
+      },
+      "textsHash": {
+        "en": "e52c061a",
+        "jp": "001dd2c9",
+        "cn": "36976059",
+        "zh": "84d393d9"
       }
     },
     {
       "text": "용두암에서 걸어서 약 오 분이면 용연계곡이에요. 용연구름다리와 기암절벽, 계곡물이 있고 저녁에는 조명이 켜진 산책길을 걸을 수 있어요.",
       "scene": "용연구름다리와 계곡의 기암절벽",
       "audio": {
-        "kr": "/audio/featured/yongduam/kr4.mp3"
+        "kr": "/audio/featured/yongduam/kr4.mp3",
+        "en": "/audio/featured/yongduam/en4.mp3",
+        "jp": "/audio/featured/yongduam/jp4.mp3",
+        "cn": "/audio/featured/yongduam/cn4.mp3",
+        "zh": "/audio/featured/yongduam/zh4.mp3"
       },
       "photo": {
         "url": "https://postfiles.pstatic.net/MjAxNzAzMDdfMjg1/MDAxNDg4ODc2MjU1Mjk1.cFvqreS6VkclAQf2pLW3dYKlBEYLFQX7inT_P05m0NUg.luZu7HOdlvf8KcGmh-ygNW0bvKBX9fSo8LKKU45LmPIg.JPEG.jejulovetour/PM-1.P-pa/DPP_0021.jpg?type=w966",
@@ -63,14 +127,34 @@
         "reason": "용연구름다리와 계곡 양쪽의 기암절벽, 푸른 계곡물이 한 화면에 선명하게 담겨 있습니다."
       },
       "audioHash": {
-        "kr": "4efbef04"
+        "kr": "4efbef04",
+        "en": "e17051a6",
+        "jp": "d506dbc7",
+        "cn": "041e75cf",
+        "zh": "b4d542f7"
+      },
+      "texts": {
+        "en": "Yongyeon is about a 5 minute walk from Yongduam Rock. There you'll find Yongyeon Cloud Bridge, striking rocky cliffs, and a stream, and in the evening you can stroll along the lit path.",
+        "jp": "龍頭岩から歩いて約5分で、龍淵に着きます。龍淵クルム橋があり、岩の切り立つ崖や渓谷の流れが見られ、夕方には明かりがともる遊歩道を歩けます。",
+        "cn": "从龙头岩步行约5分钟，就到龙渊了。这里有龙渊云大桥、形态奇特的岩石、陡峭的悬崖和山谷里的流水，晚上还可以沿着亮起灯的步道走一走。",
+        "zh": "從龍頭岩走大約5分鐘就到龍淵。這裡有龍淵雲大橋、奇岩峭壁和溪水，傍晚還可以沿著亮起燈光的步道散步。"
+      },
+      "textsHash": {
+        "en": "e0598c71",
+        "jp": "827d9a90",
+        "cn": "8c60483c",
+        "zh": "96b91526"
       }
     },
     {
       "text": "이제 곧 용두암이에요. 입구로 들어가면서 인어공주상과 그 위로 낮게 지나는 착륙 비행기를 한 장에 담아 보세요.",
       "scene": "입구 인어공주상 위로 낮게 지나는 비행기",
       "audio": {
-        "kr": "/audio/featured/yongduam/kr5.mp3"
+        "kr": "/audio/featured/yongduam/kr5.mp3",
+        "en": "/audio/featured/yongduam/en5.mp3",
+        "jp": "/audio/featured/yongduam/jp5.mp3",
+        "cn": "/audio/featured/yongduam/cn5.mp3",
+        "zh": "/audio/featured/yongduam/zh5.mp3"
       },
       "photo": {
         "url": "https://api.cdn.visitjeju.net/photomng/imgpath/201804/30/1ba2e146-ef7a-4281-b27a-2a474b5705d4.webp",
@@ -79,7 +163,23 @@
         "title": "용두암"
       },
       "audioHash": {
-        "kr": "999192d9"
+        "kr": "999192d9",
+        "en": "826fe09e",
+        "jp": "029b4723",
+        "cn": "f7e4245a",
+        "zh": "23cbaaef"
+      },
+      "texts": {
+        "en": "We're almost at Yongduam Rock. As you go through the entrance, try to capture the Little Mermaid statue and a plane flying low above it as it comes in to land, all in one photo.",
+        "jp": "まもなく龍頭岩に着きます。入り口を入るときは、人魚姫の像と、その上を低く飛ぶ着陸間近の飛行機を、1枚の写真に収めてみてください。",
+        "cn": "马上就到龙头岩了。走进入口时，不妨把人鱼公主雕像和从雕像上方低空飞过、正在降落的飞机拍进同一张照片里。",
+        "zh": "我們快到龍頭岩了。走進入口時，不妨把小美人魚雕像和從雕像上方低空飛過、準備降落的飛機，一起拍進同一張照片。"
+      },
+      "textsHash": {
+        "en": "e3a8e186",
+        "jp": "52d0d6f3",
+        "cn": "e415a090",
+        "zh": "be5a6968"
       }
     }
   ],

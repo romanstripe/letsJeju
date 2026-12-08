@@ -8,10 +8,14 @@
 //   이유: 카드에 나올 한 줄. 비우면 지역을 보여준다
 //   이름_en, 이름_ja, 이름_zh: 그 언어 화면의 이름 (zh 는 간체, 번체에 같이). 비우면 공식 이름이나 음역
 //   끝나는날: YYYY-MM-DD. 이 날까지 보여주고 지나면 뺀다 (한국 시간). 비우면 계속 보여준다
-//   장소ID: 비짓제주 contentsid. 적으면 그 장소의 사진과 상세를 쓴다 (비우면 이름으로 찾는다)
+//   장소ID: 비짓제주 contentsid 나 식당·카페 목록의 id (tour:...). 적으면 그 장소의 사진과 상세를 쓴다 (비우면 이름으로 찾는다)
 //   뜨는곳: 아무 글자나 적으면 "뜨는 곳" 표시, 비우면 "요즘 언급"
 //   지난 줄을 뺀 뒤 위에서부터 16줄까지 보여준다.
-import saved from '../public/api-data/ko/places.json' with { type: 'json' };
+import places from '../public/api-data/ko/places.json' with { type: 'json' };
+import gourmet from '../public/api-data/ko/gourmet.json' with { type: 'json' };
+
+// 비짓제주 장소를 먼저, 없으면 식당·카페 목록(TourAPI)에서 찾는다
+const saved = [...places, ...gourmet];
 
 const TAB = '게시';
 const COUNT = 16;

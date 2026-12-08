@@ -41,6 +41,8 @@ async function makeAudio(id, parts) {
       hash,
       previousAudio: existing?.parts?.[i]?.audio,
       previousHash: existing?.parts?.[i]?.audioHash,
+      // 다른 언어 자막 (scripts/translate-featured.mjs). 대본이 바뀌었으면 그쪽에서 다시 번역한다
+      translated: existing?.parts?.[i]?.texts && { texts: existing.parts[i].texts, textsHash: existing.parts[i].textsHash },
     });
   }
   const old = (await readdir(AUDIO)).filter((f) => new RegExp(`^${id}-(?:\\d+-[0-9a-f]{8}|(?:kr|en|jp|cn|zh)\\d+)\\.mp3$`).test(f));
@@ -219,6 +221,7 @@ async function main(id) {
     name: place.이름,
     parts: place.대본.map((part, i) => ({
       text: part.text,
+      ...audio[i].translated,
       scene: part.사진,
       audio: { ...(typeof audio[i].previousAudio === 'object' ? audio[i].previousAudio : {}), kr: audio[i].path },
       audioHash: { ...(audio[i].previousHash ?? {}), kr: audio[i].hash },

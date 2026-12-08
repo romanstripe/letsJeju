@@ -6,7 +6,11 @@
       "text": "함덕해수욕장의 주인공은 흰 모래 너머로 펼쳐지는 얕은 에메랄드빛 바다예요. 그 물빛 덕분에 한국의 몰디브라는 별칭이 붙은 곳이에요.",
       "scene": "흰 백사장과 맞닿은 에메랄드빛 얕은 바다",
       "audio": {
-        "kr": "/audio/featured/hamdeok/kr1.mp3"
+        "kr": "/audio/featured/hamdeok/kr1.mp3",
+        "en": "/audio/featured/hamdeok/en1.mp3",
+        "jp": "/audio/featured/hamdeok/jp1.mp3",
+        "cn": "/audio/featured/hamdeok/cn1.mp3",
+        "zh": "/audio/featured/hamdeok/zh1.mp3"
       },
       "photo": {
         "url": "https://postfiles.pstatic.net/MjAyMzExMjFfNTkg/MDAxNzAwNTU0MjkyNjk1.L7xNoQY3-3UOjsK1iqpfjyxISuhPXrESEatbT2vArDwg.9wLBOku707oO6ucpa-GEGNpgcuFrYecsmzR7y_LOeawg.PNG.dakto/%ED%95%A8%EB%8D%95%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5_(2).png?type=w966",
@@ -15,14 +19,34 @@
         "reason": "흰 백사장에 맞닿은 얕고 투명한 에메랄드빛 바다가 가로 화면에 가득 담겨 있어요."
       },
       "audioHash": {
-        "kr": "5263cf0b"
+        "kr": "5263cf0b",
+        "en": "93c567b4",
+        "jp": "034e49ee",
+        "cn": "6b27e9db",
+        "zh": "5123a746"
+      },
+      "texts": {
+        "en": "The star of Hamdeok Beach is the shallow emerald sea that stretches beyond the white sand. That color earned it the nickname the Maldives of Korea.",
+        "jp": "咸徳海水浴場の主役は、白い砂浜の向こうに広がるエメラルド色の浅い海です。その海の色から、韓国のモルディブとも呼ばれています。",
+        "cn": "咸德海水浴场最抢眼的，是白沙滩外那片翡翠色的浅海。也正因为这片海的颜色，这里被称为韩国的马尔代夫。",
+        "zh": "咸德海水浴場最吸引人的，就是白沙外那片碧綠的淺海。也因為這片海的顏色，這裡有了韓國馬爾地夫的別稱。"
+      },
+      "textsHash": {
+        "en": "fcb34dc9",
+        "jp": "6af3a093",
+        "cn": "32e97266",
+        "zh": "8712d2be"
       }
     },
     {
       "text": "함덕은 함씨가 놓았다는 돌다리 함다리에서 온 이름이라고 해요. 덕은 제주말로 넓고 평평한 바위라는 뜻인데, 해변 곳곳엔 현무암 암초도 보여요.",
       "scene": "모래사장 곳곳에 드러난 현무암 암초",
       "audio": {
-        "kr": "/audio/featured/hamdeok/kr2.mp3"
+        "kr": "/audio/featured/hamdeok/kr2.mp3",
+        "en": "/audio/featured/hamdeok/en2.mp3",
+        "jp": "/audio/featured/hamdeok/jp2.mp3",
+        "cn": "/audio/featured/hamdeok/cn2.mp3",
+        "zh": "/audio/featured/hamdeok/zh2.mp3"
       },
       "photo": {
         "url": "https://postfiles.pstatic.net/MjAyNjA2MjVfMjQ1/MDAxNzgyMzkwNzcyMTIx.2PYUkM1EJXNdVCdsPZX7MCoLAYA4JdTs11oKS4fzklIg.6IZnEKNzXx6eaqGcfSOc6Q1RLeOig4uf_-7wAdfLh-Ug.JPEG/900_20250502_095304.jpg?type=w966",
@@ -31,14 +55,34 @@
         "reason": "함덕해수욕장의 모래와 얕은 바닷물이 맞닿는 곳에 검은 현무암 암초가 선명하게 드러나 있어요."
       },
       "audioHash": {
-        "kr": "964969d0"
+        "kr": "964969d0",
+        "en": "1ac37c4f",
+        "jp": "e92641cd",
+        "cn": "a8a54d3d",
+        "zh": "d68fe990"
+      },
+      "texts": {
+        "en": "The name Hamdeok is said to come from Hamdari, a stone bridge said to have been built by someone with the surname Ham. Deok means a broad, flat rock in the Jeju dialect, and you can also see basalt reefs here and there along the beach.",
+        "jp": "咸徳という地名は、ハムさんが架けたというハムダリという石橋に由来するそうです。徳は済州の言葉で広く平らな岩を意味し、浜辺のあちこちには玄武岩の岩礁も見えます。",
+        "cn": "据说，咸德这个名字源自一座叫咸桥的石桥，相传是姓咸的人修建的。德在济州方言里指宽阔平坦的岩石，海滩各处也能看到玄武岩礁。",
+        "zh": "相傳，咸德這個名字來自一座叫咸橋的石橋，是姓咸的人搭建的。德在濟州話裡是寬闊平坦的岩石，海灘各處也能看到玄武岩礁。"
+      },
+      "textsHash": {
+        "en": "cc4b3866",
+        "jp": "39d0a5dc",
+        "cn": "1e7dda0d",
+        "zh": "4010d830"
       }
     },
     {
       "text": "봄에는 서우봉의 유채꽃이 보이는 자리에서 꽃과 함덕 바다를 한 화면에 담을 수 있어요. 날이 맑으면 그곳에서 한라산과 오름도 보여요.",
       "scene": "서우봉 유채꽃 너머로 펼쳐진 함덕 바다",
       "audio": {
-        "kr": "/audio/featured/hamdeok/kr3.mp3"
+        "kr": "/audio/featured/hamdeok/kr3.mp3",
+        "en": "/audio/featured/hamdeok/en3.mp3",
+        "jp": "/audio/featured/hamdeok/jp3.mp3",
+        "cn": "/audio/featured/hamdeok/cn3.mp3",
+        "zh": "/audio/featured/hamdeok/zh3.mp3"
       },
       "photo": {
         "url": "https://postfiles.pstatic.net/MjAyNTA0MDZfMTcz/MDAxNzQzOTM4MTk0MzUw.O1xBaiUJtLvwAb34RBaCYTB4zhCQxfNThi6wNftLVhcg.TPgSIyrzVF_jktS6TX5KoKLWmNY6DrMB0toYcK0ygJgg.JPEG/900%EF%BC%BF20250403%EF%BC%BF105617.jpg?type=w966",
@@ -47,14 +91,34 @@
         "reason": "서우봉 비탈에 핀 노란 유채꽃 너머로 푸른 함덕 바다가 넓게 펼쳐져 요청한 장면에 가장 잘 맞습니다."
       },
       "audioHash": {
-        "kr": "fc250967"
+        "kr": "fc250967",
+        "en": "fc8ce651",
+        "jp": "0158c7fc",
+        "cn": "0a41e6a8",
+        "zh": "38b9f6c8"
+      },
+      "texts": {
+        "en": "In spring, you can take a photo of the canola blossoms on Seoubong and the sea at Hamdeok Beach in the same frame. On a clear day, you can also see Hallasan and the volcanic hills known as oreum from that spot.",
+        "jp": "春には、犀牛峰の菜の花が見える場所から、花と咸徳の海を1枚の写真に収められます。晴れた日には、そこから漢拏山やオルムも見えます。",
+        "cn": "春天，找个能看到犀牛峰油菜花的地方，就能把油菜花和咸德的海一起拍进画面里。天气晴朗时，从那儿还能看到汉拿山和济州的小火山丘。",
+        "zh": "春天，找個看得到犀牛峰油菜花的地方，就能把花和咸德的海一起拍進畫面裡。天氣晴朗時，從那裡還能看到漢拏山和火山丘。"
+      },
+      "textsHash": {
+        "en": "6ed1ae17",
+        "jp": "782e54d0",
+        "cn": "47784af3",
+        "zh": "d4ad0cc0"
       }
     },
     {
       "text": "해변을 걷고 나서는 해수욕장과 같은 주소에 있는 베이커리 카페 라 플라주에 들를 수 있어요. 실내에서 빵과 음료를 곁들여 쉬어 가기 좋아요.",
       "scene": "라 플라주 실내의 빵과 음료",
       "audio": {
-        "kr": "/audio/featured/hamdeok/kr4.mp3"
+        "kr": "/audio/featured/hamdeok/kr4.mp3",
+        "en": "/audio/featured/hamdeok/en4.mp3",
+        "jp": "/audio/featured/hamdeok/jp4.mp3",
+        "cn": "/audio/featured/hamdeok/cn4.mp3",
+        "zh": "/audio/featured/hamdeok/zh4.mp3"
       },
       "photo": {
         "url": "https://api.cdn.visitjeju.net/photomng/imgpath/202408/20/513120bd-dc32-4f3a-9cf1-64d7561990c3.webp",
@@ -63,14 +127,34 @@
         "title": "함덕해수욕장"
       },
       "audioHash": {
-        "kr": "8437f2a6"
+        "kr": "8437f2a6",
+        "en": "ad37b67a",
+        "jp": "64df303c",
+        "cn": "ba9fb562",
+        "zh": "e345ef95"
+      },
+      "texts": {
+        "en": "After a walk along the beach, you can stop by La Plage, a bakery café at the same address as Hamdeok Beach. It’s a nice place to take a break indoors with some bread and a drink.",
+        "jp": "浜辺を散歩したあとは、海水浴場と同じ住所にあるベーカリーカフェのラプラジュに立ち寄れます。店内でパンと飲み物を楽しみながら、ひと休みするのにぴったりです。",
+        "cn": "在海滩散完步，可以顺道去和咸德海水浴场同一地址的烘焙咖啡馆拉普拉日。坐在店里吃点面包，喝杯饮料，歇歇脚正合适。",
+        "zh": "沿著海灘散完步，可以順道去和海水浴場同一個地址的麵包咖啡館拉普拉日。很適合在店裡吃點麵包，喝杯飲料，休息一下。"
+      },
+      "textsHash": {
+        "en": "fdfdaca3",
+        "jp": "3cf909da",
+        "cn": "3cb9ae6d",
+        "zh": "921b2ee7"
       }
     },
     {
       "text": "이제 곧 함덕해수욕장이에요.",
       "scene": "함덕해수욕장 전경",
       "audio": {
-        "kr": "/audio/featured/hamdeok/kr5.mp3"
+        "kr": "/audio/featured/hamdeok/kr5.mp3",
+        "en": "/audio/featured/hamdeok/en5.mp3",
+        "jp": "/audio/featured/hamdeok/jp5.mp3",
+        "cn": "/audio/featured/hamdeok/cn5.mp3",
+        "zh": "/audio/featured/hamdeok/zh5.mp3"
       },
       "photo": {
         "url": "http://cfile266.uf.daum.net/image/1236343A5080CB9408704B",
@@ -79,7 +163,23 @@
         "reason": "높은 곳에서 함덕해수욕장의 백사장과 푸른 바다, 해안 마을을 한눈에 담은 가로 풍경 사진입니다."
       },
       "audioHash": {
-        "kr": "069d030d"
+        "kr": "069d030d",
+        "en": "8a113063",
+        "jp": "d2dad674",
+        "cn": "8ea1339e",
+        "zh": "5688fb76"
+      },
+      "texts": {
+        "en": "We’re almost at Hamdeok Beach.",
+        "jp": "もうすぐ咸徳海水浴場です。",
+        "cn": "我们马上就到咸德海水浴场了。",
+        "zh": "咸德海水浴場就快到了。"
+      },
+      "textsHash": {
+        "en": "5e1bd67b",
+        "jp": "e824ce84",
+        "cn": "47201395",
+        "zh": "3b718a7e"
       }
     }
   ],

@@ -12,7 +12,8 @@
     "engine": "node engine/generate.mjs",
     "engine:memo": "node engine/memo.mjs",
     "engine:check": "node engine/check.mjs",
-    "featured": "node scripts/build-featured.mjs"
+    "featured": "node scripts/build-featured.mjs",
+    "featured:langs": "node scripts/translate-featured.mjs"
   },
   "dependencies": {
     "@fontsource-variable/noto-sans-sc": "^5.3.1",

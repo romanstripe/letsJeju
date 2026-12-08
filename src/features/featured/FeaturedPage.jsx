@@ -5,11 +5,12 @@ import { useContext, useEffect, useRef, useState } from 'react';
 import Icon from '../../components/Icon.jsx';
 import taxiMessages from '../../i18n/taxi.js';
 import { useNames } from '../../names/NamesProvider.jsx';
-import { featuredAudio, featuredPage, featuredPhoto } from './featuredData.js';
+import { featuredAudio, featuredPage, featuredPhoto, featuredText } from './featuredData.js';
 import { Story } from './storyPlayer.jsx';
 import './featured.css';
 
-const splitSentences = (text) => text.match(/.+?(?:[.!?。！？](?=\s|$)|$)/g).map((s) => s.trim()).filter(Boolean);
+// 일본어·중국어는 마침표(。) 뒤에 띄어쓰기가 없다
+const splitSentences = (text) => text.match(/.+?(?:[.!?](?=\s|$)|[。！？]|$)/g).map((s) => s.trim()).filter(Boolean);
 
 // 음성에는 문장 시각이 없어서 글자 수 비율로 지금 읽는 문장을 어림한다
 function sentenceAt(sentences, progress) {
@@ -52,6 +53,7 @@ function Viewer({ id, page, t, onClose, onFinish }) {
 
   const last = page.parts.length - 1;
   const shown = featuredPhoto(page, layers.at(-1).index, broken);
+  const caption = featuredText(page.parts[index], lang);
 
   // 들어오면 튼다. 이미 듣던 이야기면 그대로
   useEffect(() => {
@@ -138,8 +140,8 @@ function Viewer({ id, page, t, onClose, onFinish }) {
       <div className="featured-bottom">
         <div className="featured-story">
           {t.parts[index] && <p className="featured-label">{t.parts[index]}</p>}
-          <p className="featured-caption" lang="ko">
-            {sentenceAt(splitSentences(page.parts[index].text), progress)}
+          <p className="featured-caption" lang={caption.lang}>
+            {sentenceAt(splitSentences(caption.text), progress)}
           </p>
           {mine && story.failed && <p className="featured-label">{t.error}</p>}
         </div>

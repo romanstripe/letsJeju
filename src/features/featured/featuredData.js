@@ -16,6 +16,12 @@ export const featuredAudio = (part, lang) => {
   return part.audio?.[audioLocale[lang]] ?? part.audio?.kr ?? '';
 };
 
+// 구간의 자막: 그 언어 번역(scripts/translate-featured.mjs)이 있으면 그것, 없으면 한국어 대본
+export const featuredText = (part, lang) => {
+  const text = part.texts?.[audioLocale[lang]];
+  return text ? { text, lang } : { text: part.text, lang: 'ko' };
+};
+
 const squash = (name) => String(name).replace(/\s/g, '');
 // 목적지(또는 이름)에 해당하는 피처드 장소. 없으면 undefined
 export const findFeatured = ({ name, placeId }) =>

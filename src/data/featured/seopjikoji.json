@@ -6,7 +6,11 @@
       "text": "섭지코지는 바다로 뻗은 화산 해안이에요. 해안 산책로에서 절벽 아래 바다를 내려다보면 촛대처럼 가늘게 솟은 선돌바위가 보여요.",
       "scene": "해안 산책로에서 내려다본 선돌바위",
       "audio": {
-        "kr": "/audio/featured/seopjikoji/kr1.mp3"
+        "kr": "/audio/featured/seopjikoji/kr1.mp3",
+        "en": "/audio/featured/seopjikoji/en1.mp3",
+        "jp": "/audio/featured/seopjikoji/jp1.mp3",
+        "cn": "/audio/featured/seopjikoji/cn1.mp3",
+        "zh": "/audio/featured/seopjikoji/zh1.mp3"
       },
       "photo": {
         "url": "https://blog.kakaocdn.net/dn/bzyyzR/dJMb992r1io/scXDKEq8RtfabbX41qFg71/img.jpg",
@@ -15,14 +19,34 @@
         "reason": "섭지코지 해안 산책로에서 내려다본 바다 위로 선돌바위가 촛대처럼 솟아 있는 모습이 선명하게 보입니다."
       },
       "audioHash": {
-        "kr": "2c9ee5f7"
+        "kr": "2c9ee5f7",
+        "en": "4b00589f",
+        "jp": "042bcace",
+        "cn": "636a39cb",
+        "zh": "0e5b152d"
+      },
+      "texts": {
+        "en": "Seopjikoji is a volcanic stretch of coast that reaches out into the sea. From the coastal path, look down at the sea below the cliffs and you will see Seondol Rock rising like a slender candlestick.",
+        "jp": "ソプチコジは、海へと伸びる火山性の海岸です。海沿いの遊歩道から崖の下の海を見下ろすと、ろうそく立てのように細くそびえるソンドル岩が見えます。",
+        "cn": "涉地可支是一片伸向大海的火山海岸。沿着海边步道往悬崖下的海面望去，就能看见像烛台一样细长挺立的仙石岩。",
+        "zh": "涉地可支是一段延伸入海的火山海岸。從海岸步道往下看，會看見崖下的海面上，有一座像燭臺一樣細長高聳的立石岩。"
+      },
+      "textsHash": {
+        "en": "fd46f949",
+        "jp": "c2f356a7",
+        "cn": "260806d8",
+        "zh": "ffdc46af"
       }
     },
     {
       "text": "코지는 바다로 튀어나온 땅을 뜻하는 제주어예요. 곶 끝의 그랜드 스윙을 정면에서 보면 둥근 그네 테두리 안에 바다 건너 성산일출봉이 들어와요.",
       "scene": "그랜드 스윙의 둥근 테두리 안에 들어온 성산일출봉",
       "audio": {
-        "kr": "/audio/featured/seopjikoji/kr2.mp3"
+        "kr": "/audio/featured/seopjikoji/kr2.mp3",
+        "en": "/audio/featured/seopjikoji/en2.mp3",
+        "jp": "/audio/featured/seopjikoji/jp2.mp3",
+        "cn": "/audio/featured/seopjikoji/cn2.mp3",
+        "zh": "/audio/featured/seopjikoji/zh2.mp3"
       },
       "photo": {
         "url": "https://api.cdn.visitjeju.net/photomng/imgpath/202408/16/6efa0dd8-7e17-47b9-8265-caf514b7ccef.webp",
@@ -31,14 +55,34 @@
         "title": "섭지코지"
       },
       "audioHash": {
-        "kr": "0ee62458"
+        "kr": "0ee62458",
+        "en": "a0296ef8",
+        "jp": "e263c040",
+        "cn": "b22b072c",
+        "zh": "02a91ece"
+      },
+      "texts": {
+        "en": "Koji is a Jeju word for a piece of land that juts out into the sea. Look straight at the Grand Swing at the tip of the cape, and its round frame will frame Seongsan Ilchulbong across the water.",
+        "jp": "コジは、海に突き出た陸地を意味する済州の方言です。岬の先にあるグランドスイングを正面から見ると、ブランコの丸い枠の中に、海の向こうの城山日出峰がすっぽり収まります。",
+        "cn": "可支在济州方言里，指的是伸进海里的陆地。从正面看海岬尽头的大秋千，圆圆的秋千框里正好能看见海对面的城山日出峰。",
+        "zh": "可支在濟州話裡，指的是伸入海中的一塊陸地。從正面看岬角盡頭的大鞦韆，海對面的城山日出峰剛好落在鞦韆的圓框裡。"
+      },
+      "textsHash": {
+        "en": "7d11f23c",
+        "jp": "032fbbdb",
+        "cn": "adde9371",
+        "zh": "0f6dcd4b"
       }
     },
     {
       "text": "유민미술관으로 걸어가면 두꺼비 모양 바위를 얹은 돌탑 삼석총이 나와요. 매표소를 지나 전시실로 가는 길엔 벽 틈을 액자 삼아 성산일출봉을 담아 보세요.",
       "scene": "전시실 가는 길의 벽 틈에 담긴 성산일출봉",
       "audio": {
-        "kr": "/audio/featured/seopjikoji/kr3.mp3"
+        "kr": "/audio/featured/seopjikoji/kr3.mp3",
+        "en": "/audio/featured/seopjikoji/en3.mp3",
+        "jp": "/audio/featured/seopjikoji/jp3.mp3",
+        "cn": "/audio/featured/seopjikoji/cn3.mp3",
+        "zh": "/audio/featured/seopjikoji/zh3.mp3"
       },
       "photo": {
         "url": "https://postfiles.pstatic.net/MjAyNDA3MjNfMjY1/MDAxNzIxNzM4NzA1MTI4.O2mJLQGfG3N_sS0dY-nsYaiZqtdeJlhWGXuWGX2zgHsg.obHVFle4ZZK_oL8waAzzGthcqn5p7DDsisXZBGDrnk8g.JPEG/DSC05904.JPG?type=w966",
@@ -47,14 +91,34 @@
         "reason": "벽 틈 너머로 초록 들판과 바다가 펼쳐지고, 그 뒤로 안개에 싸인 성산일출봉이 보입니다."
       },
       "audioHash": {
-        "kr": "ed76506e"
+        "kr": "ed76506e",
+        "en": "e0d781e6",
+        "jp": "7f867528",
+        "cn": "c2f83824",
+        "zh": "219379aa"
+      },
+      "texts": {
+        "en": "On the walk to the Yumin Art Nouveau Collection, you will come to Samseokchong, a stone tower topped with a rock shaped like a toad. Past the ticket booth, on your way to the galleries, try framing Seongsan Ilchulbong through a gap in the wall.",
+        "jp": "ユミン美術館へ歩いていくと、ヒキガエルの形をした岩を載せたサムソクチョンという石塔が見えてきます。チケット売り場を過ぎて展示室へ向かう途中では、壁のすき間を額縁に見立てて、城山日出峰を写真に収めてみてください。",
+        "cn": "往裕民美术馆走，就会看到一座叫三石冢的石塔，顶上摆着一块像蟾蜍的石头。经过售票处，往展厅走的时候，不妨把墙缝当作画框，把城山日出峰框进去。",
+        "zh": "往由敏美術館走，會看到一座叫三石塚的石塔，塔頂放著一塊像蟾蜍的岩石。經過售票處後，在前往展覽室的路上，不妨把牆縫當成畫框，將城山日出峰框進去。"
+      },
+      "textsHash": {
+        "en": "ca1b9453",
+        "jp": "4406f76c",
+        "cn": "bbba61ba",
+        "zh": "485d293f"
       }
     },
     {
       "text": "붉은오름 방두포등대 앞에선 유민미술관과 글라스하우스가 내려다보이고 그 너머로 성산일출봉이 보여요. 곶 안쪽을 돌아보면 코지하우스와 돌로 쌓은 협자연대가 보이니, 연대에도 들러 보세요.",
       "scene": "방두포등대에서 곶 안쪽으로 본 협자연대와 코지하우스",
       "audio": {
-        "kr": "/audio/featured/seopjikoji/kr4.mp3"
+        "kr": "/audio/featured/seopjikoji/kr4.mp3",
+        "en": "/audio/featured/seopjikoji/en4.mp3",
+        "jp": "/audio/featured/seopjikoji/jp4.mp3",
+        "cn": "/audio/featured/seopjikoji/cn4.mp3",
+        "zh": "/audio/featured/seopjikoji/zh4.mp3"
       },
       "photo": {
         "url": "http://cfile267.uf.daum.net/image/175F2041515E671C11160C",
@@ -63,14 +127,34 @@
         "reason": "붉은 지붕의 코지하우스와 오른쪽의 돌로 쌓은 협자연대가 한 화면에 담겨 있습니다."
       },
       "audioHash": {
-        "kr": "1ca6cfa9"
+        "kr": "1ca6cfa9",
+        "en": "96277c18",
+        "jp": "b66980ce",
+        "cn": "0e703b3f",
+        "zh": "c94385a5"
+      },
+      "texts": {
+        "en": "From in front of Bangdupo Lighthouse on Bulgeun Oreum, you can look down on the Yumin Art Nouveau Collection and the Glass House, with Seongsan Ilchulbong beyond them. Turn to look back inland for Koji House and the Hyeopja Signaling Site, built of stone, and do stop by the signaling site too.",
+        "jp": "プルグンオルムのパンドゥポ灯台の前からは、ユミン美術館とグラスハウスを見下ろせて、その向こうに城山日出峰が見えます。岬の内側に目を向けると、コジハウスと石を積んで造った俠子烽火台が見えるので、烽火台にも立ち寄ってみてください。",
+        "cn": "站在红岳的方斗浦灯塔前，往下能看到裕民美术馆和玻璃屋，再往远处望就是城山日出峰。回头朝海岬内侧看，就能看到可支小屋和用石头砌成的侠子古烽火台，也别忘了去烽火台看看。",
+        "zh": "站在紅岳的方斗浦燈塔前，可以俯瞰由敏美術館和玻璃屋，再往遠處看，就能看到城山日出峰。回頭朝岬角內側看，可以看到可支屋和用石頭堆砌的俠子古烽火臺，也別忘了到烽火臺看看喔。"
+      },
+      "textsHash": {
+        "en": "491a8e05",
+        "jp": "ba81bfa0",
+        "cn": "ab4f73fa",
+        "zh": "c486a4f8"
       }
     },
     {
       "text": "이제 곧 섭지코지예요.",
       "scene": "바다로 뻗은 섭지코지 전경",
       "audio": {
-        "kr": "/audio/featured/seopjikoji/kr5.mp3"
+        "kr": "/audio/featured/seopjikoji/kr5.mp3",
+        "en": "/audio/featured/seopjikoji/en5.mp3",
+        "jp": "/audio/featured/seopjikoji/jp5.mp3",
+        "cn": "/audio/featured/seopjikoji/cn5.mp3",
+        "zh": "/audio/featured/seopjikoji/zh5.mp3"
       },
       "photo": {
         "url": "https://blog.kakaocdn.net/dn/bb17yJ/dJMcab5J0jf/Elxwz0f4kKja2J7CLl4Ej1/tfile.jpg",
@@ -79,7 +163,23 @@
         "reason": "바다로 뻗은 섭지코지의 초록 곶과 검은 바위 해안선이 글자나 광고 없이 한눈에 들어오는 가로 사진입니다."
       },
       "audioHash": {
-        "kr": "a0096f41"
+        "kr": "a0096f41",
+        "en": "fd93d502",
+        "jp": "ff7dd8dc",
+        "cn": "1e30b64d",
+        "zh": "e611e4be"
+      },
+      "texts": {
+        "en": "We are almost at Seopjikoji.",
+        "jp": "まもなくソプチコジです。",
+        "cn": "马上就到涉地可支啦。",
+        "zh": "我們快到涉地可支囉。"
+      },
+      "textsHash": {
+        "en": "8bd27f82",
+        "jp": "020f9e5a",
+        "cn": "bcc7cfc9",
+        "zh": "2f651416"
       }
     }
   ],

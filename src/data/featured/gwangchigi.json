@@ -6,7 +6,11 @@
       "text": "바다 너머로 성산일출봉이 한눈에 들어오는 곳이에요. 썰물 때는 검은 바위 위로 초록 이끼가 드러나서, 성산일출봉과 함께 제일 예쁜 사진이 나와요.",
       "scene": "썰물 이끼와 일출봉",
       "audio": {
-        "kr": "/audio/featured/gwangchigi/kr1.mp3"
+        "kr": "/audio/featured/gwangchigi/kr1.mp3",
+        "en": "/audio/featured/gwangchigi/en1.mp3",
+        "jp": "/audio/featured/gwangchigi/jp1.mp3",
+        "cn": "/audio/featured/gwangchigi/cn1.mp3",
+        "zh": "/audio/featured/gwangchigi/zh1.mp3"
       },
       "photo": {
         "url": "https://postfiles.pstatic.net/MjAyNjEwMzFfOTYg/MDAxNzkzNDE2MTA0ODg1.bb2mFewqA-iobF6v2wJfaIDJ1vIf76AhQZB1N8Ookl8g.PTj9wyh-pUDfe4klgPReaXaJ6aYgUiJDJAytBt490IYg.JPEG/%EC%A0%9C%EC%A3%BC_%EA%B4%91%EC%B9%98%EA%B8%B0%ED%95%B4%EB%B3%80_(5).jpg?type=w966",
@@ -15,14 +19,34 @@
         "reason": "썰물에 드러난 검은 바위와 초록 이끼가 전경을 채우고, 바다 너머 성산일출봉이 넓은 가로 구도에 함께 담겨 있어요."
       },
       "audioHash": {
-        "kr": "80a16bb1"
+        "kr": "80a16bb1",
+        "en": "8953a83c",
+        "jp": "a443ad94",
+        "cn": "99cff783",
+        "zh": "d003abda"
+      },
+      "texts": {
+        "en": "From here, you get a clear view of Seongsan Ilchulbong across the sea. At low tide, green moss shows on the black rocks, giving you the prettiest photos with Seongsan Ilchulbong in the frame.",
+        "jp": "海の向こうに城山日出峰が一望できます。潮が引くと黒い岩の上に緑の苔が顔を出し、城山日出峰と一緒に撮るといちばんきれいな写真になります。",
+        "cn": "隔着大海，整座城山日出峰尽收眼底。退潮时，黑色礁石上的绿苔露出来，和城山日出峰一起入镜，拍出来的照片最美。",
+        "zh": "從這裡望過海面，城山日出峰一覽無遺。退潮時，黑色岩石上的綠色苔蘚會露出來，和城山日出峰一起入鏡，拍起來最漂亮。"
+      },
+      "textsHash": {
+        "en": "fee2f591",
+        "jp": "b56863df",
+        "cn": "ec92816f",
+        "zh": "8ccffed8"
       }
     },
     {
       "text": "광치기는 제주어로 너럭바위가 넓게 펼쳐진 곳이라는 뜻이에요. 짙은 흑모래 위로 검은 현무암 바위가 광야처럼 넓게 깔려 있어요.",
       "scene": "흑모래와 현무암",
       "audio": {
-        "kr": "/audio/featured/gwangchigi/kr2.mp3"
+        "kr": "/audio/featured/gwangchigi/kr2.mp3",
+        "en": "/audio/featured/gwangchigi/en2.mp3",
+        "jp": "/audio/featured/gwangchigi/jp2.mp3",
+        "cn": "/audio/featured/gwangchigi/cn2.mp3",
+        "zh": "/audio/featured/gwangchigi/zh2.mp3"
       },
       "photo": {
         "url": "https://postfiles.pstatic.net/MjAyNTA0MDhfMjUw/MDAxNzQ0MDc3Njg5NjQw.RUgqF9H1rTCbJTuPq1lw48XdMsz4lza0WUuO9u7WHfcg.TldgBYBdv6nU6Z2UYiuQdS_0AG9XzGj6RhY6tVXsSE0g.JPEG/3.jpg?type=w966",
@@ -31,14 +55,34 @@
         "reason": "사진 아래쪽의 짙은 흑모래와 얕은 바닷물 사이로 넓게 펼쳐진 현무암 너럭바위가 한눈에 들어와요."
       },
       "audioHash": {
-        "kr": "cf2e84cc"
+        "kr": "cf2e84cc",
+        "en": "f2cfc292",
+        "jp": "3ab1c7fe",
+        "cn": "010b9371",
+        "zh": "c2925fab"
+      },
+      "texts": {
+        "en": "In the Jeju language, Gwangchigi means a place where broad, flat rocks stretch out. Black basalt rocks spread across the dark sand like a vast plain.",
+        "jp": "クァンチギは済州の言葉で、平たい岩が広がる場所という意味です。色の濃い黒砂の上には、荒野のように黒い玄武岩が広がっています。",
+        "cn": "广峙其在济州方言里，指的是大片平坦岩石铺开的地方。深黑色的沙滩上，黑色玄武岩像旷野一样向四周铺展开来。",
+        "zh": "廣峙其在濟州話裡，指的是大片平坦岩石鋪展開來的地方。深黑色的沙灘上，黑色玄武岩像原野一樣鋪展開來。"
+      },
+      "textsHash": {
+        "en": "fd5f2538",
+        "jp": "24a6f67b",
+        "cn": "9f1aa02f",
+        "zh": "2cff6032"
       }
     },
     {
       "text": "올레길 2코스 시작점인 스탬프 팻말 앞에 서서 왼쪽을 보면 성산일출봉이 바로 보여요. 해 뜰 무렵에 맞추면 하늘까지 주황빛으로 물들어요.",
       "scene": "스탬프 팻말과 일출",
       "audio": {
-        "kr": "/audio/featured/gwangchigi/kr3.mp3"
+        "kr": "/audio/featured/gwangchigi/kr3.mp3",
+        "en": "/audio/featured/gwangchigi/en3.mp3",
+        "jp": "/audio/featured/gwangchigi/jp3.mp3",
+        "cn": "/audio/featured/gwangchigi/cn3.mp3",
+        "zh": "/audio/featured/gwangchigi/zh3.mp3"
       },
       "photo": {
         "url": "https://api.cdn.visitjeju.net/photomng/imgpath/201804/30/315ce1af-1c6c-4977-8668-4710321df6a1.webp",
@@ -47,14 +91,34 @@
         "title": "광치기해변"
       },
       "audioHash": {
-        "kr": "ccc3ee7d"
+        "kr": "ccc3ee7d",
+        "en": "34857935",
+        "jp": "678c3441",
+        "cn": "a8fb7cb1",
+        "zh": "3b69079d"
+      },
+      "texts": {
+        "en": "Stand in front of the stamp sign at the start of Jeju Olle Trail Route 2 and look left for a clear view of Seongsan Ilchulbong. If you time it for sunrise, even the sky turns orange.",
+        "jp": "オルレの2コースの出発点にあるスタンプの看板の前に立って左を見ると、城山日出峰がすぐに見えます。日の出に合わせて行くと、空までオレンジ色に染まります。",
+        "cn": "站在偶来小路2号路线起点的盖章指示牌前，往左一看，就能看到城山日出峰。要是赶上日出，连天空都会染成橙色。",
+        "zh": "站在偶來小路第2段起點的蓋章指示牌前，往左看就能看到城山日出峰。如果剛好是日出時分，連天空也會染成橘色。"
+      },
+      "textsHash": {
+        "en": "2d27a5db",
+        "jp": "7baec250",
+        "cn": "8b701aca",
+        "zh": "7cbaa923"
       }
     },
     {
       "text": "바로 옆이 성산일출봉이라, 사진을 찍고 나서 차로 몇 분이면 올라가는 입구에 닿아요.",
       "scene": "일출봉 입구",
       "audio": {
-        "kr": "/audio/featured/gwangchigi/kr4.mp3"
+        "kr": "/audio/featured/gwangchigi/kr4.mp3",
+        "en": "/audio/featured/gwangchigi/en4.mp3",
+        "jp": "/audio/featured/gwangchigi/jp4.mp3",
+        "cn": "/audio/featured/gwangchigi/cn4.mp3",
+        "zh": "/audio/featured/gwangchigi/zh4.mp3"
       },
       "photo": {
         "url": "https://api.cdn.visitjeju.net/photomng/imgpath/202409/20/b2087c57-7cb6-420d-a840-c6e7e581072e.webp",
@@ -63,14 +127,34 @@
         "title": "성산일출봉"
       },
       "audioHash": {
-        "kr": "39a7e307"
+        "kr": "39a7e307",
+        "en": "ed800105",
+        "jp": "f42c86bf",
+        "cn": "eb9083d3",
+        "zh": "728e586c"
+      },
+      "texts": {
+        "en": "Seongsan Ilchulbong is right next door, so after taking photos, it is just a few minutes by car to the start of the trail up.",
+        "jp": "城山日出峰はすぐ隣なので、写真を撮ったあと、車で数分もあれば登り口に着きます。",
+        "cn": "城山日出峰就在旁边，拍完照，坐车几分钟就能到登山入口。",
+        "zh": "城山日出峰就在旁邊，拍完照後，搭車幾分鐘就能到登山入口。"
+      },
+      "textsHash": {
+        "en": "fb64f161",
+        "jp": "c0eb6604",
+        "cn": "fa35ff60",
+        "zh": "e9a9c217"
       }
     },
     {
       "text": "이제 곧 광치기해변이에요. 검은 모래와 용암 바위가 만든 독특한 해안 풍경이 기다리고 있어요.",
       "scene": "해변 전경",
       "audio": {
-        "kr": "/audio/featured/gwangchigi/kr5.mp3"
+        "kr": "/audio/featured/gwangchigi/kr5.mp3",
+        "en": "/audio/featured/gwangchigi/en5.mp3",
+        "jp": "/audio/featured/gwangchigi/jp5.mp3",
+        "cn": "/audio/featured/gwangchigi/cn5.mp3",
+        "zh": "/audio/featured/gwangchigi/zh5.mp3"
       },
       "photo": {
         "url": "https://postfiles.pstatic.net/MjAyNjA5MTJfMTA1/MDAxNzg5MjEzMDQ3Mzky.rfMskdHq6kmCQ_fmGSw7FN2ZLjDD6ddrs8lLx3jWDRIg.wFuPd8th4Y6K9LZfczsWQf6n-VHBu198CNtwSOAxdi8g.JPEG/9%EC%9B%94_%EC%A0%9C%EC%A3%BC%EC%84%9C_%EA%BC%AD_%EB%B4%90%EC%95%BC_%ED%95%A0_%27%EC%97%AD%EB%8C%80%EA%B8%89%27_%ED%95%B4%EC%95%88_%EC%A0%88%EA%B2%BD_%EC%A0%9C%EC%A3%BC_%EA%B4%91%EC%B9%98%EA%B8%B0%ED%95%B4%EB%B3%80_(1).jpg?type=w966",
@@ -79,7 +163,23 @@
         "reason": "광치기해변의 용암 바위가 드러난 해안과 성산일출봉을 한눈에 담은 가로 풍경 사진입니다."
       },
       "audioHash": {
-        "kr": "c540465e"
+        "kr": "c540465e",
+        "en": "b7a46176",
+        "jp": "462091c0",
+        "cn": "27de15c6",
+        "zh": "350614cb"
+      },
+      "texts": {
+        "en": "We are almost at Gwangchigi Beach. A unique stretch of coast shaped by black sand and lava rocks is waiting for you.",
+        "jp": "まもなくクァンチギ海岸です。黒い砂と溶岩がつくり出した独特の海岸の景色が待っています。",
+        "cn": "马上就到广峙其海边了。黑色沙滩和火山熔岩构成的独特海岸风光，正等着您呢。",
+        "zh": "我們快到廣峙其海邊了。黑色沙灘和熔岩岩石交織成的獨特海岸風景，正等著您。"
+      },
+      "textsHash": {
+        "en": "9f865304",
+        "jp": "b1f91f1e",
+        "cn": "81eee2aa",
+        "zh": "d82cf426"
       }
     }
   ],

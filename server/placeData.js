@@ -12,7 +12,9 @@ export function toPlace(item) {
     tags: String(item.alltag ?? '').split(',').map((t) => t.trim()).filter(Boolean),
     lat: Number(item.latitude) || null,
     lng: Number(item.longitude) || null,
-    photo: item.repPhoto?.photoid?.thumbnailpath ?? null,
+    // 원본(가로 1280). 썸네일(가로 480)은 큰 사진 자리에서 흐리다.
+    // 썸네일이 없는 항목은 전처럼 사진 없음으로 둔다 (원본만 있는 55건을 넣으면 목록이 달라진다)
+    photo: item.repPhoto?.photoid?.thumbnailpath ? (item.repPhoto.photoid.imgpath ?? item.repPhoto.photoid.thumbnailpath) : null,
   };
 }
 
