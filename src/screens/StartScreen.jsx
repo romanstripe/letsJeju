@@ -4,7 +4,8 @@
 import { useEffect, useRef, useState } from 'react';
 import Icon from '../components/Icon.jsx';
 import Thumb from '../components/Thumb.jsx';
-import { destinationFromName, fromPlace, fromTrend, koTitle, nameMatches, sameName, useSpots, useTrendList } from '../destination.js';
+import { destinationFromName, fromPlace, fromTrend, koTitle, useSpots, useTrendList } from '../destination.js';
+import { nameMatches, sameName } from '../placeName.js';
 import taxiMessages from '../i18n/taxi.js';
 import { featured, findFeatured } from '../features/featured/featuredData.js';
 import { useNames } from '../names/NamesProvider.jsx';

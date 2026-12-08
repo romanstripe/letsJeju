@@ -50,7 +50,7 @@ text #0F2A3A, sub #46606F, faint #5B7483, accent #0A6EAD, teal #0E7C86, on-accen
 현재 위치는 src/location.js 하나. 실제 GPS 는 config.js REAL_GPS(기본 꺼짐), 시험할 때는 지도를 눌러 옮긴다(VIRTUAL_ARRIVAL, 기본 제주공항).
 피처드 다른 언어 음성·자막: npm run featured:langs (scripts/translate-featured.mjs, OpenAI 번역 + Google TTS).
 앱 화면에 이모지 쓰지 마. 아이콘은 components/Icon.jsx 의 선 아이콘.
-예전 설명 나레이션(public/audio/01~10)은 예전 "지금 여기"(TAXI_SCREENS false)에서만.
+예전 "지금 여기" 화면(HereScreen)은 지웠다. 예전 설명 나레이션(public/audio/01~10, data/narrations.js)과 재생기(narrationPlayer.jsx, components/MiniPlayer.jsx)는 남겨 둠: 근처에 가면 자동 재생 + 화면 아래 막대 기능으로 고쳐서 다시 쓸 예정. 지금은 어느 화면에서도 틀지 않는다.
 
 ## API 메모
 

@@ -14,7 +14,7 @@ import { useNames } from '../names/NamesProvider.jsx';
 
 const noop = () => {};
 
-// place: 피처드 장소 { id, name, lat, lng, placeId, reason, photo }
+// place: 피처드 장소 { id, name, lat, lng, placeId, photo }
 export default function PreviewScreen({ lang, t, theme, place, onClose, onStory, onLearn }) {
   const text = taxiMessages[lang];
   const trip = text.trip;
@@ -33,10 +33,8 @@ export default function PreviewScreen({ lang, t, theme, place, onClose, onStory,
   }, [legs, points]);
   const pins = useMemo(() => [{ id: 'place', lat, lng, photo, active: true }], [lat, lng, photo]);
 
-  // 뜨는 이유가 적혀 있으면 그것, 없으면 비짓제주 소개
-  const line = place.reason
-    ? { label: trip.why, text: place.reason, lang: 'ko' }
-    : { label: trip.about, text: spot?.introduction?.replace(/\s+/g, ' ').trim() || text.arrival.noAbout, lang: spot?.introduction ? (spot.introLang ?? lang) : lang };
+  // 비짓제주 소개
+  const line = { label: trip.about, text: spot?.introduction?.replace(/\s+/g, ' ').trim() || text.arrival.noAbout, lang: spot?.introduction ? (spot.introLang ?? lang) : lang };
 
   return (
     <div className="trip">

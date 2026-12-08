@@ -19,7 +19,6 @@ export default {
       listen: "이야기 듣기",
       testHint: "지도를 누르면 현재 위치가 바뀌어요 (테스트)",
       minutes: "{n}분",
-      why: "요즘 여기가 뜨는 이유",
       about: "이런 곳이에요",
     },
     arrival: {
@@ -69,7 +68,6 @@ export default {
       listen: "Listen to the story",
       testHint: "Tap the map to move your location (test)",
       minutes: "{n} min",
-      why: "Why it is trending",
       about: "About this place",
     },
     arrival: {
@@ -119,7 +117,6 @@ export default {
       listen: "物語を聞く",
       testHint: "地図を押すと現在地が変わります (テスト)",
       minutes: "{n}分",
-      why: "今ここが話題の理由",
       about: "こんな場所です",
     },
     arrival: {
@@ -169,7 +166,6 @@ export default {
       listen: "听故事",
       testHint: "点击地图可更改当前位置 (测试)",
       minutes: "{n}分钟",
-      why: "最近这里为什么热门",
       about: "这是个这样的地方",
     },
     arrival: {
@@ -219,7 +215,6 @@ export default {
       listen: "聽故事",
       testHint: "點地圖可更改目前位置 (測試)",
       minutes: "{n}分鐘",
-      why: "最近這裡為什麼熱門",
       about: "這是個這樣的地方",
     },
     arrival: {

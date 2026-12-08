@@ -3,7 +3,8 @@
 import { useContext } from 'react';
 import Icon from '../components/Icon.jsx';
 import Thumb from '../components/Thumb.jsx';
-import { findSpot, fromPlace, koTitle, meters, sameName, useSpots } from '../destination.js';
+import { findSpot, fromPlace, koTitle, meters, useSpots } from '../destination.js';
+import { sameName } from '../placeName.js';
 import { driveMinutes } from '../driveTime.js';
 import { featuredPhoto, featuredText, findFeatured } from '../features/featured/featuredData.js';
 import { messages } from '../i18n/index.js';

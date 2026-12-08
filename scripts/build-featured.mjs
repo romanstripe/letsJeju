@@ -1,7 +1,8 @@
 // 피처드 페이지(/featured/<id>)의 구간 음성과 사진을 만든다.
 // 실행: npm run featured -- yongduam
 // 입력: content/places/<id>.json (content/ 는 git 제외라서, 화면이 읽는 값은 아래 결과에 옮겨 적는다)
-// 결과: public/audio/featured/*.mp3, src/data/featured/<id>.json (웹 사진 포함, 커밋한다)
+// 결과: public/audio/featured/*.mp3, src/data/featured/<id>.json (이름, 좌표, 비짓제주 번호, 웹 사진 포함, 커밋한다)
+// 앱에 내보내려면 src/data/featuredPlaces.js 에 id 를 적는다
 // 사진 파일은 저장하지 않고 주소와 출처 페이지만 적는다.
 // 키: .env.local 의 GOOGLE_TTS_KEY, OPENAI_API_KEY, KAKAO_REST_KEY (web 일 때)
 import { createHash } from 'node:crypto';
@@ -219,6 +220,9 @@ async function main(id) {
   await save(DATA, id, {
     id,
     name: place.이름,
+    placeId: place.visitjeju_id,
+    lat: place.좌표[0],
+    lng: place.좌표[1],
     parts: place.대본.map((part, i) => ({
       text: part.text,
       ...audio[i].translated,

@@ -9,7 +9,6 @@ import { load, save } from '../storage.js';
 import { useWakeLock } from '../useWakeLock.js';
 import { NamesProvider } from '../names/NamesProvider.jsx';
 import LanguageScreen from '../screens/LanguageScreen.jsx';
-import HereScreen from '../screens/HereScreen.jsx';
 import CourseScreen from '../features/course/CourseScreen.jsx';
 import BrowseScreen from '../screens/BrowseScreen.jsx';
 import LogScreen from '../features/trip-log/LogScreen.jsx';
@@ -134,8 +133,6 @@ export default function App() {
                 <StartScreen lang={current} onChoose={view} onBrowse={() => select('browse')} />
               ) : tab === 'myCourse' ? (
                 <MyCourseScreen t={t} theme={theme} onOpen={view} onSearch={() => select('search')} />
-              ) : tab === 'here' && !TAXI_SCREENS ? (
-                <HereScreen t={t} theme={theme} />
               ) : tab === 'here' && viewed ? (
                 <ArrivalScreen
                   key={viewed.name}
@@ -158,7 +155,7 @@ export default function App() {
               )}
               {/* 피처드를 내리거나 근처에 가서 자동으로 틀어도 이야기는 계속 나오고, 어느 화면에서나 아래 막대로 끈다 */}
               {tab !== 'featured' && <StoryBar lang={current} t={t} onOpen={openFeatured} />}
-              {/* 예전 설명의 재생 막대는 예전 "지금 여기"를 켰을 때만 */}
+              {/* 예전 설명의 재생 막대. 지금은 꺼 둠: 근처 자동 재생 + 아래 막대로 고쳐 쓸 예정 */}
               {!TAXI_SCREENS && tab !== 'here' && <MiniPlayer t={t} onOpen={() => select('here')} />}
             </main>
             <CourseNotice course={myCourse} t={t} onGo={tab === 'myCourse' ? undefined : () => select('myCourse')} />

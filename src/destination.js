@@ -1,14 +1,11 @@
-// 장소 하나 { name(한국어), lat, lng, photo, placeId?, reason? } 를 만들고 찾는 곳
+// 장소 하나 { name(한국어), lat, lng, photo, placeId?, reason? } 를 만들고 찾는 곳. 이름 비교는 src/placeName.js
 import { useEffect, useState } from 'react';
 import { loadGourmet, loadPlaces, loadTrends } from './data/loadPlaces.js';
 import { narrations } from './data/narrations.js';
 import { findFeatured } from './features/featured/featuredData.js';
+import { sameName } from './placeName.js';
 
 export const meters = (a, b) => Math.hypot((a.lat - b.lat) * 111_000, (a.lng - b.lng) * 93_000);
-
-const squash = (name) => String(name).replace(/\s/g, '').toLowerCase();
-export const sameName = (a, b) => squash(a) === squash(b);
-export const nameMatches = (name, query) => squash(name ?? '').includes(squash(query));
 
 export const koTitle = (place) => place.koTitle ?? place.title;
 
