@@ -1,4 +1,5 @@
-// 처음 화면 (design/navi 0): 목적지를 입력하거나 말하고, 이야기가 있는 곳이나 이번 주 뜨는 곳을 누른다.
+// 처음 화면 (design/navi 0): 목적지를 입력하거나 말하고, 이야기가 있는 곳이나 이번 주 뜨는 곳을 누르면
+// 더 알아보기에서 그 장소의 "이런 곳이에요"가 열린다. 누르는 것만으로 목적지가 되지는 않는다.
 // 시안 위쪽의 시계, 번역, 언어는 왼쪽 메뉴에 있다.
 import { useEffect, useRef, useState } from 'react';
 import Icon from '../components/Icon.jsx';
@@ -16,7 +17,7 @@ const OTHER_COUNT = 3; // 카카오에서 찾은 곳
 // 검색 아래의 바로 가기: 가는 동안 들을 이야기(피처드)가 있는 곳. 목록은 src/data/featuredPlaces.js
 const SHORTCUTS = featured.map((place) => destinationFromName(place.name));
 
-export default function StartScreen({ lang, onChoose }) {
+export default function StartScreen({ lang, onChoose, onBrowse }) {
   const s = taxiMessages[lang].start;
   const { nameOf, koLine } = useNames();
   const spots = useSpots(lang) ?? [];
@@ -38,7 +39,7 @@ export default function StartScreen({ lang, onChoose }) {
     setHearing(Boolean(recognition.current));
   }
 
-  // 시트에 이유가 있는 곳이면 목적지 카드에도 보여준다
+  // 시트에 뜨는 이유가 있는 곳이면 함께 넘긴다
   const choose = (destination) => {
     const trend = trends.find((item) => item.name === destination.name);
     onChoose(trend?.reason ? { ...destination, reason: trend.reason } : destination);
@@ -123,6 +124,9 @@ export default function StartScreen({ lang, onChoose }) {
       <header className="hot-head">
         <h2>{s.hot}</h2>
         <p>{s.hotHint}</p>
+        <button type="button" className="row-more" onClick={onBrowse}>
+          {s.browse} ›
+        </button>
       </header>
       <ol className="hot-list">
         {hot.map((trend, i) => {

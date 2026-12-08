@@ -24,6 +24,7 @@ export default {
   nav: {
     search: '搜尋',
     here: '目前位置',
+    learn: '了解更多',
     myCourse: '我的路線',
     course: '推薦路線',
     browse: '逛一逛',
@@ -76,8 +77,6 @@ export default {
     addDest: '加入我的路線',
     today: '今天的路線',
     empty: '尚未加入地點',
-    destAdded: '已加入目的地！',
-    seeInCourse: '在我的路線中查看',
     mine: '自訂路線',
     own: '自行加入',
     ownCount: '自行加入 {n}處',
@@ -220,7 +219,6 @@ export default {
     loadError: '無法載入地點',
     mapError: '無法載入地圖',
     addToCourse: '加入路線',
-    sendToPhone: '傳送到手機 (QR)',
     noPhoto: '[照片]',
     categories: {
       c1: '景點',

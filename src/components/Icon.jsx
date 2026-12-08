@@ -54,12 +54,22 @@ const PATHS = {
   prev: <path d="M15 5l-7 7 7 7" />,
   next: <path d="M9 5l7 7-7 7" />,
   close: <path d="M6 6l12 12M18 6L6 18" />,
+  // 크게 보기: 왼쪽 위를 가리키는 화살표
+  expand: <path d="M18 18L6 6M6 15V6h9" />,
   brightness: (
     <>
       <circle cx="12" cy="12" r="8" />
       <path d="M12 4a8 8 0 010 16z" fill="currentColor" />
     </>
   ),
+  // 해돋이, 해넘이 명소 표시
+  sun: (
+    <>
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M4.900 4.900l1.800 1.800M17.300 17.300l1.800 1.800M4.900 19.100l1.800-1.800M17.300 6.700l1.800-1.800" />
+    </>
+  ),
+  moon: <path d="M20 14.500A8 8 0 019.500 4a8 8 0 1010.500 10.500z" />,
   globe: (
     <>
       <circle cx="12" cy="12" r="9" />

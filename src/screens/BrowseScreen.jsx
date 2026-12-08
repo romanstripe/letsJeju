@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { arrange, NOW_COUNT, useBrowseItems } from '../browseItems.js';
 import EventDetail from '../components/EventDetail.jsx';
+import Icon from '../components/Icon.jsx';
 import PlacePanel from '../components/PlacePanel.jsx';
 import Thumb from '../components/Thumb.jsx';
 import { browseTabs } from '../data/browseButtons.js';
@@ -47,7 +48,9 @@ function Row({ id, lang, t, here, onMore, onOpen }) {
                 <Thumb photo={item.photo} className="row-photo">
                   {item.sun && (
                     <span className="browse-sun" role="img" aria-label={t.tags.sunriseSunset}>
-                      {item.sun}
+                      {item.sun.map((name) => (
+                        <Icon key={name} name={name} size={20} />
+                      ))}
                     </span>
                   )}
                   {item.badge && <span className="browse-badge">{item.badge}</span>}
@@ -70,7 +73,7 @@ function Row({ id, lang, t, here, onMore, onOpen }) {
   );
 }
 
-export default function BrowseScreen({ lang, t, theme }) {
+export default function BrowseScreen({ lang, t, theme, onLearn }) {
   const here = useCurrentLocation();
   const [tabId, setTabId] = useState(browseTabs[0].id);
   const [map, setMap] = useState(null); // 지도 화면: { button, initialPage?, initialOlleId? }
@@ -85,6 +88,7 @@ export default function BrowseScreen({ lang, t, theme }) {
         title={rowTitle(map.button, t)}
         backLabel={t.browse.groups[tabId]}
         onBack={() => setMap(null)}
+        onLearn={onLearn}
         lang={lang}
         t={t}
         theme={theme}
@@ -130,7 +134,7 @@ export default function BrowseScreen({ lang, t, theme }) {
             {selected.open.type === 'event' ? (
               <EventDetail event={selected.open.data} lang={lang} t={t} onClose={close} />
             ) : (
-              <PlacePanel place={selected.open.data} t={t} onClose={close} />
+              <PlacePanel place={selected.open.data} t={t} onClose={close} onLearn={onLearn} />
             )}
           </div>
         </>

@@ -1,4 +1,7 @@
 import { useContext, useState } from 'react';
+import { sunMarks } from '../browseItems.js';
+import { fromPlace } from '../destination.js';
+import Icon from './Icon.jsx';
 import { MyCourse } from '../myCourse.js';
 import { useNames } from '../names/NamesProvider.jsx';
 import { useLeaveAfterAdd } from './useLeaveAfterAdd.js';
@@ -30,11 +33,12 @@ function sunLine(place, t) {
   const today = todayInKorea();
   const times = sunMinutes(today, place.lat, place.lng);
   const line = rise && set ? t.browse.sunBoth : rise ? t.browse.sunrise : t.browse.sunset;
-  const icon = (rise ? '☀️' : '') + (set ? '🌙' : '');
-  return `${icon} ${line.replace('{rise}', sunClock(today, times.rise, document.documentElement.lang)).replace('{set}', sunClock(today, times.set, document.documentElement.lang))}`;
+  const clock = (minutes) => sunClock(today, minutes, document.documentElement.lang);
+  return line.replace('{rise}', clock(times.rise)).replace('{set}', clock(times.set));
 }
 
-export default function PlacePanel({ place, t, onClose }) {
+// onLearn 을 주면 "더 알아보기" 버튼이 나온다: 그 장소의 "이런 곳이에요"를 연다
+export default function PlacePanel({ place, t, onClose, onLearn }) {
   const sun = sunLine(place, t);
   const m = t.map;
   const course = useContext(MyCourse);
@@ -72,7 +76,14 @@ export default function PlacePanel({ place, t, onClose }) {
         {marketDays[place.id] && (
           <p className="panel-meta">{t.browse.marketDays.replace('{days}', marketDaysText(place.id))}</p>
         )}
-        {sun && <p className="panel-sun">{sun}</p>}
+        {sun && (
+          <p className="panel-sun">
+            {sunMarks(place.tags)?.map((name) => (
+              <Icon key={name} name={name} size={20} />
+            ))}
+            {sun}
+          </p>
+        )}
         <p className="panel-intro" lang={place.introLang ?? 'ko'}>
           {place.introduction}
         </p>
@@ -84,14 +95,15 @@ export default function PlacePanel({ place, t, onClose }) {
           ))}
         </ul>
       </div>
-      {/* QR 은 나중 단계 */}
       <div className="panel-actions">
         <button type="button" className="primary-button" disabled={added} onClick={addPlace}>
           {added ? t.myCourse.inCourse : m.addToCourse}
         </button>
-        <button type="button" className="secondary-button" disabled>
-          {m.sendToPhone}
-        </button>
+        {onLearn && (
+          <button type="button" className="secondary-button" onClick={() => onLearn(fromPlace(place))}>
+            {t.nav.learn}
+          </button>
+        )}
       </div>
     </aside>
   );

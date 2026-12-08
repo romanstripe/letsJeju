@@ -43,10 +43,11 @@ const fromTrend = (trend) => ({
   photo: trend.photo,
 });
 
-// 해돋이, 해넘이 명소 표시. 태그에 둘 다 있으면 둘 다
-const sunMarks = (tags) => {
+// 해돋이, 해넘이 명소 표시: 아이콘 이름 목록(components/Icon.jsx). 태그에 둘 다 있으면 둘 다, 없으면 null
+export const sunMarks = (tags) => {
   const { rise, set } = sunSpot(tags);
-  return (rise ? '☀️' : '') + (set ? '🌙' : '');
+  const icons = [rise && 'sun', set && 'moon'].filter(Boolean);
+  return icons.length ? icons : null;
 };
 
 // 요즘 뜨는 곳의 이름: 시트의 이름_en, 이름_ja, 이름_zh → 공식 이름 → 음역

@@ -24,6 +24,7 @@ export default {
   nav: {
     search: "검색하기",
     here: "지금 여기",
+    learn: "더 알아보기",
     myCourse: "나의 코스",
     course: "추천 코스",
     browse: "둘러보기",
@@ -77,8 +78,6 @@ export default {
     addDest: "나의 코스에 추가하기",
     today: "오늘의 코스",
     empty: "아직 담은 곳이 없어요",
-    destAdded: "목적지를 추가했어요!",
-    seeInCourse: "나의 코스에서 보기",
     mine: "직접 만든 코스",
     own: "직접 담음",
     ownCount: "직접 담은 곳 {n}곳",
@@ -230,7 +229,6 @@ export default {
     loadError: "장소를 불러오지 못했어요",
     mapError: "지도를 불러오지 못했어요",
     addToCourse: "코스에 담기",
-    sendToPhone: "폰으로 보내기 (QR)",
     noPhoto: "[사진]",
     categories: {
       c1: "관광지",

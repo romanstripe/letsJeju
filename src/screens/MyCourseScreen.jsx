@@ -1,5 +1,5 @@
 // 나의 코스: 왼쪽 반은 지도, 오른쪽 반은 오늘의 코스.
-// 장소를 누르면 "지금 여기"에서 그 장소 설명을 본다. 지도나 핀을 누르면 그곳이 가상 위치.
+// 장소를 누르면 더 알아보기에서 그 장소의 "이런 곳이에요"를 본다. 지도나 핀을 누르면 그곳이 가상 위치.
 import { useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import BrowseMap from '../components/BrowseMap.jsx';
 import Icon from '../components/Icon.jsx';

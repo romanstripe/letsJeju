@@ -36,14 +36,21 @@ text #0F2A3A, sub #46606F, faint #5B7483, accent #0A6EAD, teal #0E7C86, on-accen
 
 ## 화면 구성
 
-왼쪽 메뉴 (design/navi 35~41 시안): 위에 시계, 지금 여기, 추천 코스, 둘러보기.
+왼쪽 메뉴 (design/navi 35~41 시안): 위에 시계, 검색하기, 나의 코스, 둘러보기, 더 알아보기.
 아래에 지도 켬/끔, 밝기, 언어, 번역. 설정 화면 없이 모두 밖에 둔다.
 둘러보기 탭: 요즘 제주, 보러 가기, 놀러 가기, 먹으러 가기. "전체 보기"를 누르면 지도 화면.
 글자 크기: 상단 탭 24, 줄 제목과 카드 이름 22, 카드 설명 17, 왼쪽 메뉴 15, 지금 여기 장소 이름 36.
 그 밖의 글씨는 16 아래로 내리지 않는다.
 처음 켜면 언어 고르기 화면.
+장소를 누르는 것만으로 목적지가 정해지지 않는다. 코스는 "나의 코스에 추가"로만 바뀐다.
+어디서든 장소를 열면 더 알아보기의 "이런 곳이에요"(ArrivalScreen). 아래 버튼은 항상 (있으면) 이야기 보기, 나의 코스에 추가, 둘러보기.
+더 알아보기 첫 화면: 큰 지도 + 이야기(피처드)가 있는 곳 카드(가까운 순) → 미리보기(PreviewScreen, 여기서만 씀).
 택시 화면(config.js TAXI_SCREENS)의 소리는 피처드 이야기 하나다. 닫아도 계속 나오고 아래 막대에서 끈다.
-예전 설명 나레이션(장소를 누르면 "가상 도착"으로 재생)은 예전 "지금 여기"에서만. 실제 GPS 감지는 요청 전까지 만들지 마.
+이야기가 있는 곳 500m(STORY_RADIUS_M) 안에 들어오면 어느 화면이든 바로 튼다. 같은 곳은 한 번만 (features/featured/NearbyStory.jsx).
+현재 위치는 src/location.js 하나. 실제 GPS 는 config.js REAL_GPS(기본 꺼짐), 시험할 때는 지도를 눌러 옮긴다(VIRTUAL_ARRIVAL, 기본 제주공항).
+피처드 다른 언어 음성·자막: npm run featured:langs (scripts/translate-featured.mjs, OpenAI 번역 + Google TTS).
+앱 화면에 이모지 쓰지 마. 아이콘은 components/Icon.jsx 의 선 아이콘.
+예전 설명 나레이션(public/audio/01~10)은 예전 "지금 여기"(TAXI_SCREENS false)에서만.
 
 ## API 메모
 

@@ -1,11 +1,14 @@
 // "이런 곳이에요" (design/navi 3): 사진, 소개, 사진 찍는 팁, 근처에서 같이 하기 좋은 곳.
-// 목적지에 도착했을 때, 이야기를 끝까지 봤을 때, 나의 코스에서 장소를 눌렀을 때 나온다 (onBack 이 있으면 설명만 보기).
+// 더 알아보기에서 장소를 열면 나온다: 검색·둘러보기·나의 코스에서 장소를 눌렀을 때, 이야기를 끝까지 봤을 때.
+import { useContext } from 'react';
 import Icon from '../components/Icon.jsx';
 import Thumb from '../components/Thumb.jsx';
 import { findSpot, fromPlace, koTitle, meters, sameName, useSpots } from '../destination.js';
 import { driveMinutes } from '../driveTime.js';
 import { featuredPhoto, featuredText, findFeatured } from '../features/featured/featuredData.js';
+import { messages } from '../i18n/index.js';
 import taxiMessages from '../i18n/taxi.js';
+import { MyCourse } from '../myCourse.js';
 import { useNames } from '../names/NamesProvider.jsx';
 
 const NEAR_M = 3000;
@@ -24,8 +27,10 @@ function nearbySpots(spots, destination, own) {
   return [...picked, ...around.filter((p) => !picked.includes(p))].slice(0, NEAR_COUNT);
 }
 
-export default function ArrivalScreen({ lang, destination, onChoose, onReset, onBack, backText, onFeatured }) {
+// 아래 버튼은 어디서 열었든 같다: (이야기가 있으면) 이야기 보기, 나의 코스에 추가, 둘러보기
+export default function ArrivalScreen({ lang, destination, onChoose, onBrowse, onFeatured }) {
   const t = taxiMessages[lang];
+  const main = messages[lang];
   const a = t.arrival;
   const { nameOf, koLine } = useNames();
   const spots = useSpots(lang) ?? [];
@@ -36,6 +41,11 @@ export default function ArrivalScreen({ lang, destination, onChoose, onReset, on
   const tipPhoto = story && featuredPhoto(story, TIP_PART);
   const photo = tipPhoto?.url ?? destination.photo ?? spot?.photo;
   const near = nearbySpots(spots, destination, spot);
+  const course = useContext(MyCourse);
+  const stopId = destination.placeId ?? `dest:${destination.name}`;
+  const added = course.has(destination.name) || course.stops.some((stop) => stop.id === stopId);
+  const add = () =>
+    course.add({ id: stopId, name: destination.name, lat: destination.lat, lng: destination.lng, photo: destination.photo ?? spot?.photo ?? photo });
 
   const howFar = (place) => {
     const distance = meters(place, destination);
@@ -77,14 +87,17 @@ export default function ArrivalScreen({ lang, destination, onChoose, onReset, on
           )}
         </div>
         <div className="arrival-actions">
-          {onBack && own && (
+          {own && (
             <button type="button" className="arrival-story" onClick={() => onFeatured(own.id)}>
               <Icon name="play" size={20} />
-              {t.trip.story}
+              {a.story}
             </button>
           )}
-          <button type="button" className="taxi-button" onClick={onBack ?? onReset}>
-            {backText ?? a.again}
+          <button type="button" className="taxi-button" onClick={add} disabled={added}>
+            {added ? main.myCourse.inCourse : main.myCourse.addDest}
+          </button>
+          <button type="button" className="taxi-button" onClick={onBrowse}>
+            {main.nav.browse}
           </button>
         </div>
       </div>

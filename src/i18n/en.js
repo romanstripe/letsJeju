@@ -24,6 +24,7 @@ export default {
   nav: {
     search: 'Search',
     here: 'Here now',
+    learn: 'Learn more',
     myCourse: 'My course',
     course: 'Courses',
     browse: 'Explore',
@@ -76,8 +77,6 @@ export default {
     addDest: 'Add to My course',
     today: "Today's course",
     empty: 'Nothing in your course yet',
-    destAdded: 'Destination added!',
-    seeInCourse: 'See in My course',
     mine: 'Your own course',
     own: 'Added by you',
     ownCount: '{n} added by you',
@@ -220,7 +219,6 @@ export default {
     loadError: 'Could not load places',
     mapError: 'Could not load the map',
     addToCourse: 'Add to course',
-    sendToPhone: 'Send to phone (QR)',
     noPhoto: '[Photo]',
     categories: {
       c1: 'Sights',

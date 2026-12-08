@@ -21,7 +21,9 @@ function Card({ item, number, framed, active, onOpen, driveLabel, sunLabel }) {
         {number && <span className="browse-number">{number}</span>}
         {item.sun && (
           <span className="browse-sun" role="img" aria-label={sunLabel}>
-            {item.sun}
+            {item.sun.map((name) => (
+              <Icon key={name} name={name} size={20} />
+            ))}
           </span>
         )}
         {item.badge && <span className="browse-badge">{item.badge}</span>}
@@ -52,7 +54,7 @@ function Card({ item, number, framed, active, onOpen, driveLabel, sunLabel }) {
 }
 
 // "전체 보기"를 누르면 나오는 지도와 카드 4장. button 은 보여줄 분류.
-export default function BrowseMapScreen({ button, title, backLabel, onBack, initialPage = 0, initialOlleId = null, lang, t, theme }) {
+export default function BrowseMapScreen({ button, title, backLabel, onBack, onLearn, initialPage = 0, initialOlleId = null, lang, t, theme }) {
   const b = t.browse;
   const here = useCurrentLocation();
   const [view, setView] = useState(null);
@@ -187,7 +189,7 @@ export default function BrowseMapScreen({ button, title, backLabel, onBack, init
       </section>
 
       {selected?.open.type === 'place' ? (
-        <PlacePanel place={selected.open.data} t={t} onClose={close} />
+        <PlacePanel place={selected.open.data} t={t} onClose={close} onLearn={onLearn} />
       ) : selected?.open.type === 'event' ? (
         <EventDetail event={selected.open.data} lang={lang} t={t} onClose={close} />
       ) : (

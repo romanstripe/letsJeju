@@ -3,10 +3,12 @@ import { SHOW_COURSE, TAXI_SCREENS } from '../app/config.js';
 import Icon from './Icon.jsx';
 
 // 왼쪽 메뉴: 시계, 화면들, 아래에 지도 켬/끔, 밝기, 언어, 번역. 모든 화면 공통.
-const TABS = ['search', 'here', 'myCourse', 'course', 'browse'].filter(
-  (id) => (SHOW_COURSE || id !== 'course') && (TAXI_SCREENS || id !== 'search'),
+const TABS = (TAXI_SCREENS ? ['search', 'myCourse', 'course', 'browse', 'here'] : ['here', 'myCourse', 'course', 'browse']).filter(
+  (id) => SHOW_COURSE || id !== 'course',
 );
 const ICONS = { search: 'browse', here: 'here', myCourse: 'course', course: 'course', browse: 'map' };
+// 택시 버전에서는 'here' 자리가 "더 알아보기"
+const labelKey = (id) => (TAXI_SCREENS && id === 'here' ? 'learn' : id);
 
 const timeInKorea = () =>
   new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date());
@@ -35,7 +37,7 @@ export default function SideNav({ t, tab, onSelect, mapOn, onToggleMap, onToggle
     <nav className="side-nav">
       <Clock />
       {TABS.map((id) => (
-        <Item key={id} icon={ICONS[id]} label={t.nav[id]} active={tab === id} onClick={() => onSelect(id)} />
+        <Item key={id} icon={ICONS[id]} label={t.nav[labelKey(id)]} active={tab === id} onClick={() => onSelect(id)} />
       ))}
       <span className="side-space" />
       <Item icon="map" label={mapOn ? h.mapOn : h.mapOff} aria-pressed={mapOn} onClick={onToggleMap} />

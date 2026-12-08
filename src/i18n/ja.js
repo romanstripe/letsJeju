@@ -24,6 +24,7 @@ export default {
   nav: {
     search: '検索する',
     here: '今ここ',
+    learn: 'もっと知る',
     myCourse: 'マイコース',
     course: 'おすすめコース',
     browse: '周辺を見る',
@@ -76,8 +77,6 @@ export default {
     addDest: 'マイコースに追加',
     today: '今日のコース',
     empty: 'まだ追加した場所がありません',
-    destAdded: '目的地を追加しました！',
-    seeInCourse: 'マイコースで見る',
     mine: '自分で作ったコース',
     own: '自分で追加',
     ownCount: '自分で追加 {n}か所',
@@ -220,7 +219,6 @@ export default {
     loadError: 'スポットを読み込めませんでした',
     mapError: '地図を読み込めませんでした',
     addToCourse: 'コースに追加',
-    sendToPhone: 'スマホに送る (QR)',
     noPhoto: '[写真]',
     categories: {
       c1: '観光地',

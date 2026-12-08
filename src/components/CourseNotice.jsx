@@ -17,20 +17,6 @@ export default function CourseNotice({ course, t, onGo }) {
     </button>
   );
 
-  if (notice.type === 'destination') {
-    return (
-      <div className="course-toast is-destination" role="status">
-        <p>{m.destAdded}</p>
-        {onGo && (
-          <button type="button" className="course-toast-link" onClick={go}>
-            {m.seeInCourse}
-          </button>
-        )}
-        {closeButton}
-      </div>
-    );
-  }
-
   let message = m.started;
   if (notice.type === 'added') {
     const index = stops.findIndex((stop) => stop.id === notice.id);

@@ -7,7 +7,6 @@ import { createContext, useCallback, useEffect, useMemo, useState } from 'react'
 export const MyCourse = createContext({ stops: [], name: null, has: () => false, add: () => {}, start: () => {}, remove: () => {}, move: () => {} });
 
 const NOTICE_MS = 8000;
-const DESTINATION_NOTICE_MS = 5000;
 const located = (stop) => Boolean(stop?.lat && stop?.lng);
 const distance = (a, b) => Math.hypot((a.lat - b.lat) * 111, (a.lng - b.lng) * 93); // km 어림
 // 같은 곳이 다른 출처(추천 코스, 비짓제주)로 두 번 들어가지 않게 이름으로 비교
@@ -38,12 +37,12 @@ export function insertIndex(origin, stops, stop) {
 export function useMyCourse(origin) {
   const [stops, setStops] = useState([]);
   const [name, setName] = useState(null); // 출발한 추천 코스 이름. 직접 담아 만든 코스는 null
-  // { type: 'added', id } | { type: 'destination' } | { type: 'started' }
+  // { type: 'added', id } | { type: 'started' }
   const [notice, setNotice] = useState(null);
 
   useEffect(() => {
     if (!notice) return undefined;
-    const timer = setTimeout(() => setNotice(null), notice.type === 'destination' ? DESTINATION_NOTICE_MS : NOTICE_MS);
+    const timer = setTimeout(() => setNotice(null), NOTICE_MS);
     return () => clearTimeout(timer);
   }, [notice]);
 
@@ -54,17 +53,6 @@ export function useMyCourse(origin) {
       if (has(koOf(stop))) return;
       setStops(stops.toSpliced(insertIndex(origin, stops, stop), 0, stop));
       setNotice({ type: 'added', id: stop.id });
-    },
-    [origin, stops, has],
-  );
-
-  // 오늘의 목적지의 "나의 코스에 추가하기". 이미 담은 곳이면 두 번 넣지 않는다
-  const addDestination = useCallback(
-    (stop) => {
-      if (!has(koOf(stop)) && !stops.some((s) => s.id === stop.id)) {
-        setStops(stops.toSpliced(insertIndex(origin, stops, stop), 0, stop));
-      }
-      setNotice({ type: 'destination' });
     },
     [origin, stops, has],
   );
@@ -108,5 +96,5 @@ export function useMyCourse(origin) {
     () => ({ stops, name, has, add, start, remove, move }),
     [stops, name, has, add, start, remove, move],
   );
-  return { stops, notice, actions, addDestination, close: () => setNotice(null) };
+  return { stops, notice, actions, close: () => setNotice(null) };
 }

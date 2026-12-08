@@ -1,20 +1,31 @@
 import { useSyncExternalStore } from 'react';
-import { DEV_LOCATION, VIRTUAL_ARRIVAL } from './app/config.js';
+import { DEV_LOCATION, REAL_GPS, VIRTUAL_ARRIVAL } from './app/config.js';
 
 // 현재 위치를 얻는 곳은 여기 하나.
-// 지금은 "가상 도착"으로 정한 위치(지금 여기에서 장소·지도를 누른 곳)를 쓰고,
-// 아직 누른 적이 없으면 개발용 가짜 위치(DEV_LOCATION)를 돌려준다.
-// 실제 GPS 를 붙일 때: config.js 의 VIRTUAL_ARRIVAL 을 false 로 하고,
-// 이 파일에서 navigator.geolocation.watchPosition 값으로 current 를 갱신한다.
+// 처음에는 개발용 가짜 위치(DEV_LOCATION, 제주공항)이고, 두 가지로 바뀐다 (config.js):
+// REAL_GPS 실제 GPS 값, VIRTUAL_ARRIVAL 지도를 눌러 정한 가상 위치(테스트용).
 let current = DEV_LOCATION;
 const listeners = new Set();
 
-// 가상 도착: 눌러서 만든 위치를 현재 위치로 삼는다. VIRTUAL_ARRIVAL 이 꺼져 있으면 아무 일도 하지 않는다.
-export function setVirtualLocation(point) {
-  if (!VIRTUAL_ARRIVAL || !point?.lat || !point?.lng) return;
+function move(point) {
   if (point.lat === current.lat && point.lng === current.lng) return;
   current = { lat: point.lat, lng: point.lng };
   listeners.forEach((fn) => fn());
+}
+
+// 지도를 눌러 만든 위치를 현재 위치로 삼는다
+export const canMoveLocation = VIRTUAL_ARRIVAL;
+export function setVirtualLocation(point) {
+  if (!VIRTUAL_ARRIVAL || !point?.lat || !point?.lng) return;
+  move(point);
+}
+
+if (REAL_GPS && typeof navigator !== 'undefined' && navigator.geolocation) {
+  navigator.geolocation.watchPosition(
+    ({ coords }) => move({ lat: coords.latitude, lng: coords.longitude }),
+    (err) => console.warn(`현재 위치를 읽지 못했습니다: ${err.message}`),
+    { enableHighAccuracy: true, maximumAge: 5000 },
+  );
 }
 
 const subscribe = (fn) => {

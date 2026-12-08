@@ -24,6 +24,7 @@ export default {
   nav: {
     search: '搜索',
     here: '当前位置',
+    learn: '了解更多',
     myCourse: '我的路线',
     course: '推荐路线',
     browse: '逛一逛',
@@ -76,8 +77,6 @@ export default {
     addDest: '添加到我的路线',
     today: '今天的路线',
     empty: '还没有添加地点',
-    destAdded: '已添加目的地！',
-    seeInCourse: '在我的路线中查看',
     mine: '自定义路线',
     own: '自己添加',
     ownCount: '自己添加 {n}处',
@@ -220,7 +219,6 @@ export default {
     loadError: '无法加载地点',
     mapError: '无法加载地图',
     addToCourse: '加入路线',
-    sendToPhone: '发送到手机 (QR)',
     noPhoto: '[照片]',
     categories: {
       c1: '景点',
