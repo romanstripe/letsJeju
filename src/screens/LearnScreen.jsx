@@ -3,7 +3,6 @@
 // 지도를 누르면 그곳이 가상 위치가 된다 (테스트용).
 import { useMemo } from 'react';
 import BrowseMap from '../components/BrowseMap.jsx';
-import { VIRTUAL_SNAP_M } from '../app/config.js';
 import { meters } from '../destination.js';
 import { driveText } from '../driveTime.js';
 import { featured, featuredPhoto } from '../features/featured/featuredData.js';
@@ -13,14 +12,6 @@ import { useNames } from '../names/NamesProvider.jsx';
 import PreviewScreen from './PreviewScreen.jsx';
 
 const noop = () => {};
-
-// 지도를 누른 곳이 이야기가 있는 곳 근처면 그곳으로 간 것으로 친다 (핀 둘레를 넉넉하게)
-function moveTo(point) {
-  const near = featured
-    .filter((place) => meters(point, place) <= VIRTUAL_SNAP_M)
-    .sort((a, b) => meters(point, a) - meters(point, b))[0];
-  setVirtualLocation(near ?? point);
-}
 
 // previewId, onPreview: 미리보기로 연 장소 (useTrip 이 들고 있다)
 export default function LearnScreen({ lang, t, theme, previewId, onPreview, onStory, onLearn }) {
@@ -60,7 +51,7 @@ export default function LearnScreen({ lang, t, theme, previewId, onPreview, onSt
           pins={pins}
           fit={fit}
           me={here}
-          onMapClick={moveTo}
+          onMapClick={setVirtualLocation}
           onPick={onPreview}
           onView={noop}
           theme={theme}

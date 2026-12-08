@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react';
-import { DEV_LOCATION, REAL_GPS, VIRTUAL_ARRIVAL } from './app/config.js';
+import { DEV_LOCATION, REAL_GPS, VIRTUAL_ARRIVAL, VIRTUAL_SNAP_M } from './app/config.js';
+import { featured } from './features/featured/featuredData.js';
 
 // 현재 위치를 얻는 곳은 여기 하나.
 // 처음에는 개발용 가짜 위치(DEV_LOCATION, 제주공항)이고, 두 가지로 바뀐다 (config.js):
@@ -13,11 +14,17 @@ function move(point) {
   listeners.forEach((fn) => fn());
 }
 
-// 지도를 눌러 만든 위치를 현재 위치로 삼는다
+const meters = (a, b) => Math.hypot((a.lat - b.lat) * 111_000, (a.lng - b.lng) * 93_000);
+
+// 지도를 눌러 만든 위치를 현재 위치로 삼는다.
+// 누른 곳이 이야기가 있는 곳 근처(VIRTUAL_SNAP_M)면 그곳으로 간 것으로 친다 (핀 둘레를 넉넉하게)
 export const canMoveLocation = VIRTUAL_ARRIVAL;
 export function setVirtualLocation(point) {
   if (!VIRTUAL_ARRIVAL || !point?.lat || !point?.lng) return;
-  move(point);
+  const near = featured
+    .filter((place) => meters(point, place) <= VIRTUAL_SNAP_M)
+    .sort((a, b) => meters(point, a) - meters(point, b))[0];
+  move(near ?? point);
 }
 
 if (REAL_GPS && typeof navigator !== 'undefined' && navigator.geolocation) {

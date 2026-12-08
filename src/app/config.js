@@ -20,9 +20,9 @@ export const VIRTUAL_ARRIVAL = true;
 export const REAL_GPS = false;
 // 현재 위치가 이야기(피처드)가 있는 곳에서 이 거리 안으로 들어오면 그 이야기를 바로 튼다 (m)
 export const STORY_RADIUS_M = 500;
-// 더 알아보기의 큰 지도는 섬 전체가 보여서 500m 가 손가락보다 작다. 지도를 눌러 위치를 옮길 때(테스트용)
+// 지도에서는 500m 가 손가락보다 작다. 지도를 눌러 위치를 옮길 때(테스트용, 모든 지도)
 // 이야기가 있는 곳에서 이 거리 안을 누르면 그곳에 간 것으로 친다 (m). 실제 GPS 에는 쓰지 않는다
-export const VIRTUAL_SNAP_M = 3000;
+export const VIRTUAL_SNAP_M = 7000;
 
 // 차로 걸리는 시간 어림 (src/driveTime.js). 직선 거리에 도로 굽은 정도를 곱해 평균 속도로 나눈다.
 export const DRIVE_ROAD_FACTOR = 1.4;

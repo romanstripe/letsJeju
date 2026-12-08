@@ -46,7 +46,7 @@ text #0F2A3A, sub #46606F, faint #5B7483, accent #0A6EAD, teal #0E7C86, on-accen
 어디서든 장소를 열면 더 알아보기의 "이런 곳이에요"(ArrivalScreen). 아래 버튼은 항상 (있으면) 이야기 보기, 나의 코스에 추가, 둘러보기.
 더 알아보기 첫 화면: 큰 지도 + 이야기(피처드)가 있는 곳 카드(가까운 순) → 미리보기(PreviewScreen, 여기서만 씀).
 택시 화면(config.js TAXI_SCREENS)의 소리는 피처드 이야기 하나다. 닫아도 계속 나오고 아래 막대에서 끈다.
-이야기가 있는 곳 500m(STORY_RADIUS_M) 안에 들어오면 어느 화면이든 바로 튼다. 같은 곳은 한 번만 (features/featured/NearbyStory.jsx).
+이야기가 있는 곳 500m(STORY_RADIUS_M) 안에 들어오면 어느 화면이든 바로 튼다. 자동으로 튼 곳은 한 번만 (features/featured/NearbyStory.jsx).
 현재 위치는 src/location.js 하나. 실제 GPS 는 config.js REAL_GPS(기본 꺼짐), 시험할 때는 지도를 눌러 옮긴다(VIRTUAL_ARRIVAL, 기본 제주공항).
 피처드 다른 언어 음성·자막: npm run featured:langs (scripts/translate-featured.mjs, OpenAI 번역 + Google TTS).
 앱 화면에 이모지 쓰지 마. 아이콘은 components/Icon.jsx 의 선 아이콘.
