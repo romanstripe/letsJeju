@@ -1,0 +1,192 @@
+{
+  "id": "jusangjeolli",
+  "name": "주상절리대",
+  "parts": [
+    {
+      "text": "제주 대포해안 주상절리대는 검붉은 현무암 기둥이 바다를 향해 병풍처럼 늘어선 곳이에요. 용암이 식으면서 만든 규칙적인 모양이 특별해요.",
+      "scene": "바다를 따라 병풍처럼 늘어선 검붉은 현무암 기둥",
+      "audio": {
+        "kr": "/audio/featured/jusangjeolli/kr1.mp3",
+        "en": "/audio/featured/jusangjeolli/en1.mp3",
+        "jp": "/audio/featured/jusangjeolli/jp1.mp3",
+        "cn": "/audio/featured/jusangjeolli/cn1.mp3",
+        "zh": "/audio/featured/jusangjeolli/zh1.mp3"
+      },
+      "audioHash": {
+        "kr": "1e882f4d",
+        "en": "c05709b3",
+        "jp": "906ba6a8",
+        "cn": "e101ace3",
+        "zh": "448fd3a8"
+      },
+      "photo": {
+        "url": "https://t1.daumcdn.net/cfile/blog/1662B9374E8E725031",
+        "source": "티스토리",
+        "page": "https://inksarang.tistory.com/16878403",
+        "reason": "검붉은 현무암 기둥이 파도와 맞닿은 해안을 따라 병풍처럼 늘어선 모습이 선명하게 보입니다."
+      },
+      "texts": {
+        "en": "At the Daepo Coast Columnar Joints in Jeju, dark red basalt columns line the shore like a folding screen facing the sea. What makes them special is the regular pattern that formed as the lava cooled.",
+        "jp": "済州の大浦海岸柱状節理帯は、黒みがかった赤い玄武岩の柱が、海に面して屏風のように並ぶ場所です。溶岩が冷えるときにできた、規則正しい形が独特です。",
+        "cn": "济州大浦海岸的柱状节理带上，暗红色的玄武岩石柱面朝大海，像屏风一样排开。熔岩冷却后形成了这样规整的形状，很特别。",
+        "zh": "濟州大浦海岸的柱狀節理帶，有一根根黑中帶紅的玄武岩石柱，朝著大海排開，像一道屏風。熔岩冷卻後形成這麼規則的形狀，十分特別。"
+      },
+      "textsHash": {
+        "en": "3ef546e9",
+        "jp": "04ef04dd",
+        "cn": "32c515be",
+        "zh": "220c4ebb"
+      }
+    },
+    {
+      "text": "주상절리는 기둥 모양으로 갈라진 암석 구조를 뜻해요. 전망대에서 아래 암벽을 내려다보면 네모부터 육각형까지 여러 모양의 기둥이 보여요.",
+      "scene": "전망대에서 내려다본 다각형 바위기둥",
+      "audio": {
+        "kr": "/audio/featured/jusangjeolli/kr2.mp3",
+        "en": "/audio/featured/jusangjeolli/en2.mp3",
+        "jp": "/audio/featured/jusangjeolli/jp2.mp3",
+        "cn": "/audio/featured/jusangjeolli/cn2.mp3",
+        "zh": "/audio/featured/jusangjeolli/zh2.mp3"
+      },
+      "audioHash": {
+        "kr": "d02b0ad0",
+        "en": "50b282b7",
+        "jp": "9f960044",
+        "cn": "802176a9",
+        "zh": "a7dca2a3"
+      },
+      "photo": {
+        "url": "https://postfiles.pstatic.net/MjAyNjA4MTlfNjIg/MDAxNzg3MTQ0MDU5NzYz.Rq1Br2gXFru8OWkNKbqBe9e0GxGwbUPfC0qcTFa6-zgg.R_GUr3dgDFB6JHQUtGBw95GeguF7Dw_XZ_S5W9KCPwsg.JPEG/Columnar_Joint_Along_Jungmun_and_Daepo_Coasts,_Jeju-do_(1).jpg?type=w966",
+        "source": "네이버블로그",
+        "page": "http://blog.naver.com/richplacefestival/224383764559",
+        "reason": "바다 쪽으로 내려다본 구도에서 주상절리 바위기둥의 다각형 윗면과 수직 옆면이 선명하게 보입니다."
+      },
+      "texts": {
+        "en": "Columnar joints form when rock cracks into columns. Look down at the cliff from the lookout, and you’ll see columns in different shapes, from squares to hexagons.",
+        "jp": "柱状節理とは、岩が柱の形に割れた構造のことです。展望台から下の岩壁を見下ろすと、4角形から6角形まで、いろいろな形の柱が見えます。",
+        "cn": "柱状节理是指岩石裂开后形成的柱状结构。从观景台往下看，岩壁上的石柱形状各异，从四边形到六边形都有。",
+        "zh": "柱狀節理是指岩石裂開後形成柱狀的構造。從觀景台往下看岩壁，可以看到從4邊形到6邊形的各種石柱。"
+      },
+      "textsHash": {
+        "en": "c066424a",
+        "jp": "fde1248a",
+        "cn": "855cd460",
+        "zh": "daec46a8"
+      }
+    },
+    {
+      "text": "전망대 난간 앞에서 바다 쪽을 보면 절벽과 바다가 한 화면에 들어와요. 파도가 바위에 부딪히는 순간을 연속으로 찍으면 물보라가 잡혀요.",
+      "scene": "절벽 아래 바위에 파도가 부딪혀 물보라가 이는 순간",
+      "audio": {
+        "kr": "/audio/featured/jusangjeolli/kr3.mp3",
+        "en": "/audio/featured/jusangjeolli/en3.mp3",
+        "jp": "/audio/featured/jusangjeolli/jp3.mp3",
+        "cn": "/audio/featured/jusangjeolli/cn3.mp3",
+        "zh": "/audio/featured/jusangjeolli/zh3.mp3"
+      },
+      "audioHash": {
+        "kr": "fce5a7ba",
+        "en": "019afaf3",
+        "jp": "fa5975e5",
+        "cn": "d36ee60a",
+        "zh": "5be50913"
+      },
+      "photo": {
+        "url": "https://t1.daumcdn.net/cfile/blog/173573334E8D7BC115",
+        "source": "티스토리",
+        "page": "https://inksarang.tistory.com/16878403",
+        "reason": "주상절리 절벽 아래의 검은 바위에 파도가 부딪혀 하얀 물보라가 튀는 순간이 선명하게 보입니다."
+      },
+      "texts": {
+        "en": "From the lookout railing, face the sea to get both the cliff and the water in one shot. Take a quick series of photos as the waves hit the rocks to catch the spray.",
+        "jp": "展望台の手すりの前から海の方を見ると、崖と海がひとつの画面に収まります。波が岩に打ちつける瞬間を連写すると、飛び散るしぶきが写ります。",
+        "cn": "站在观景台的栏杆前朝海上望去，悬崖和大海尽收眼底。海浪拍上岩石时连拍，就能捕捉到飞溅的浪花。",
+        "zh": "站在觀景台的欄杆前往海上看，懸崖和大海就能一起入鏡。海浪打上岩石的瞬間，用連拍就能捕捉到飛濺的水花。"
+      },
+      "textsHash": {
+        "en": "093bde9a",
+        "jp": "20c76425",
+        "cn": "956d5ac6",
+        "zh": "f13b7c59"
+      }
+    },
+    {
+      "text": "이어서 들를 곳은 중문관광단지 인근의 천제연폭포예요. 이곳에서 해안 풍경을 본 뒤 천제연폭포에선 숲과 세 단으로 이어지는 폭포를 만나요.",
+      "scene": "숲 사이로 보이는 천제연폭포",
+      "audio": {
+        "kr": "/audio/featured/jusangjeolli/kr4.mp3",
+        "en": "/audio/featured/jusangjeolli/en4.mp3",
+        "jp": "/audio/featured/jusangjeolli/jp4.mp3",
+        "cn": "/audio/featured/jusangjeolli/cn4.mp3",
+        "zh": "/audio/featured/jusangjeolli/zh4.mp3"
+      },
+      "audioHash": {
+        "kr": "c8eaa41b",
+        "en": "c5a57afc",
+        "jp": "1fce9a17",
+        "cn": "cd06e3fe",
+        "zh": "b74b9aea"
+      },
+      "photo": {
+        "url": "https://api.cdn.visitjeju.net/photomng/imgpath/202410/21/3d9d8a40-9986-4870-9818-dd98456c44e1.webp",
+        "source": "비짓제주",
+        "page": "https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_000000000020476",
+        "title": "제주중문 대포해안 주상절리대"
+      },
+      "texts": {
+        "en": "Our next stop is Cheonjeyeon Falls near the Jungmun Tourist Complex. After taking in the coastal scenery here, you’ll find a forest and a waterfall that cascades down 3 tiers at Cheonjeyeon Falls.",
+        "jp": "次に立ち寄るのは、中文観光団地の近くにある天帝淵瀑布です。ここで海岸の景色を眺めたあとは、天帝淵瀑布で森と3段に連なる滝が待っています。",
+        "cn": "接下来要去的是中文旅游园区附近的天帝渊瀑布。在这里看过海岸风光后，到了天帝渊瀑布，您就能看到树林和分3级倾泻而下的瀑布。",
+        "zh": "接下來要去的是中文觀光園區附近的天帝淵瀑布。在這裡看完海岸風景，到了天帝淵瀑布，就能看到森林和分成3段的瀑布。"
+      },
+      "textsHash": {
+        "en": "662a189c",
+        "jp": "2ddb923c",
+        "cn": "ca19a64d",
+        "zh": "424fd3c3"
+      }
+    },
+    {
+      "text": "이제 곧 주상절리대예요.",
+      "scene": "제주 대포해안 주상절리대 전경",
+      "audio": {
+        "kr": "/audio/featured/jusangjeolli/kr5.mp3",
+        "en": "/audio/featured/jusangjeolli/en5.mp3",
+        "jp": "/audio/featured/jusangjeolli/jp5.mp3",
+        "cn": "/audio/featured/jusangjeolli/cn5.mp3",
+        "zh": "/audio/featured/jusangjeolli/zh5.mp3"
+      },
+      "audioHash": {
+        "kr": "a5935a29",
+        "en": "c68b36b9",
+        "jp": "9cf31354",
+        "cn": "75f11ea3",
+        "zh": "e3a46134"
+      },
+      "photo": {
+        "url": "https://postfiles.pstatic.net/MjAxOTA0MTVfMjA3/MDAxNTU1MzAyNzI1NjQ0.PnKYpe0UX32vpjhN05OgUA3_OLCT0T2t775wUtqQUKAg.3HKsAV_5jCuJoHNGC74e6nTG8RRMhp5B5UgujliZ3Z8g.PNG.junz102/20190415_115044.png?type=w966",
+        "source": "네이버블로그",
+        "page": "http://blog.naver.com/junz102/221514832633",
+        "reason": "제주 대포해안의 기둥 모양 주상절리와 푸른 바다가 글자 없이 넓은 가로 구도에 담겨 있습니다."
+      },
+      "texts": {
+        "en": "We’re almost at the Daepo Coast Columnar Joints.",
+        "jp": "まもなく柱状節理帯に着きます。",
+        "cn": "马上就到柱状节理带了。",
+        "zh": "我們快到柱狀節理帶囉。"
+      },
+      "textsHash": {
+        "en": "8fcdb003",
+        "jp": "ed0e7b20",
+        "cn": "d30238fe",
+        "zh": "9c07cdc6"
+      }
+    }
+  ],
+  "fallback": {
+    "url": "https://api.cdn.visitjeju.net/photomng/imgpath/202410/21/3d9d8a40-9986-4870-9818-dd98456c44e1.webp",
+    "source": "비짓제주",
+    "page": "https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_000000000020476",
+    "title": "제주중문 대포해안 주상절리대"
+  }
+}

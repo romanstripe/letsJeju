@@ -8,4 +8,5 @@ export const featuredPlaces = [
   { id: 'gwangchigi', name: '광치기해변', placeId: 'CNTS_000000000018413', lat: 33.452452755358465, lng: 126.92458139419557, reason: '' },
   { id: 'seopjikoji', name: '섭지코지', placeId: 'CONT_000000000500343', lat: 33.4236948, lng: 126.9296022, reason: '' },
   { id: 'hamdeok', name: '함덕해수욕장', placeId: 'CONT_000000000500693', lat: 33.5427261, lng: 126.6690893, reason: '' },
+  { id: 'jusangjeolli', name: '주상절리대', placeId: 'CNTS_000000000020476', lat: 33.23834, lng: 126.42586, reason: '' },
 ];
