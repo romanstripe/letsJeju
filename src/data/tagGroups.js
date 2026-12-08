@@ -37,7 +37,7 @@ export const amenityGroups = [
 ];
 
 // 상세 화면에서만 보여주는 태그
-export const detailOnlyTags = ['쉬움', '어려움', '아주 어려움', '영어', '중국어'];
+export const detailOnlyTags = ['영어', '중국어'];
 
 // 어디에도 쓰지 않는 태그
 export const excludedTags = [

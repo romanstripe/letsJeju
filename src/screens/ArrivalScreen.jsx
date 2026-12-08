@@ -28,8 +28,8 @@ function nearbySpots(spots, destination, own) {
   return [...picked, ...around.filter((p) => !picked.includes(p))].slice(0, NEAR_COUNT);
 }
 
-// 아래 버튼은 어디서 열었든 같다: (이야기가 있으면) 이야기 보기, 나의 코스에 추가, 둘러보기
-export default function ArrivalScreen({ lang, destination, onChoose, onBrowse, onFeatured }) {
+// 아래 버튼은 어디서 열었든 같다: (이야기가 있으면) 이야기 보기, 나의 코스에 추가(담은 뒤에는 나의 코스 보기), 둘러보기
+export default function ArrivalScreen({ lang, destination, onChoose, onBrowse, onFeatured, onMyCourse }) {
   const t = taxiMessages[lang];
   const main = messages[lang];
   const a = t.arrival;
@@ -94,8 +94,9 @@ export default function ArrivalScreen({ lang, destination, onChoose, onBrowse, o
               {a.story}
             </button>
           )}
-          <button type="button" className="taxi-button" onClick={add} disabled={added}>
-            {added ? main.myCourse.inCourse : main.myCourse.addDest}
+          {/* 담은 뒤에는 같은 자리에서 나의 코스로 간다 */}
+          <button type="button" className="taxi-button" onClick={added ? onMyCourse : add}>
+            {added ? main.myCourse.viewCourse : main.myCourse.addDest}
           </button>
           <button type="button" className="taxi-button" onClick={onBrowse}>
             {main.nav.browse}

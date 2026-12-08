@@ -222,30 +222,3 @@
   filter: drop-shadow(0 1px 4px var(--scrim));
 }
 
-.featured-qr {
-  flex: none;
-  width: 13rem;
-  padding: 1rem;
-  border-radius: 1.25rem;
-  background: var(--qr-bg);
-  color: var(--qr-ink);
-  text-align: center;
-}
-
-.featured-qr div {
-  display: grid;
-  place-items: center;
-  width: 8rem;
-  height: 8rem;
-  margin: 0 auto 0.625rem;
-  border: 2px dashed currentColor;
-  border-radius: 0.5rem;
-  font-size: 1.25rem;
-}
-
-.featured-qr p {
-  font-size: 1rem;
-  font-weight: 700;
-  line-height: 1.4;
-  white-space: pre-line;
-}

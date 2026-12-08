@@ -77,11 +77,10 @@ export default {
     addDest: '添加到我的路线',
     today: '今天的路线',
     empty: '还没有添加地点',
-    mine: '自定义路线',
     own: '自己添加',
-    ownCount: '自己添加 {n}处',
     edit: '编辑',
     done: '完成',
+    openHint: '点击地点即可查看介绍',
     dragHint: '长按地点并拖动即可调整顺序',
     remove: '移除',
     inCourse: '已添加',
@@ -91,6 +90,7 @@ export default {
     started: '路线已添加',
     count: '路线 {n}处',
     goCourse: '前往我的路线',
+    viewCourse: '查看我的路线',
   },
   course: {
     filters: {
@@ -180,8 +180,6 @@ export default {
   },
   here: {
     play: '播放讲解',
-    nextTitle: '下一站',
-    minutes: '{n}分钟',
     voice: '韩语语音',
     pause: '暂停',
     status: {
@@ -255,9 +253,6 @@ export default {
     barrierFree: '无障碍',
   },
   detailTags: {
-    '쉬움': '难度低',
-    '어려움': '难度高',
-    '아주 어려움': '难度很高',
     '영어': '英语',
     '중국어': '中文',
   },
@@ -270,8 +265,6 @@ export default {
     ongoing: '进行中',
     upcoming: '即将举行',
     close: '关闭',
-    photoCredit: '照片：韩国观光公社',
-    visitCredit: '图片：VISIT JEJU',
     allPhotoCredit: '照片：VISIT JEJU、韩国旅游发展局',
   },
   themes: {

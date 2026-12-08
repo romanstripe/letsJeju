@@ -77,11 +77,10 @@ export default {
     addDest: 'マイコースに追加',
     today: '今日のコース',
     empty: 'まだ追加した場所がありません',
-    mine: '自分で作ったコース',
     own: '自分で追加',
-    ownCount: '自分で追加 {n}か所',
     edit: '編集',
     done: '完了',
+    openHint: 'スポットを押すと説明を見られます',
     dragHint: 'スポットを長押ししてドラッグすると順番を変えられます',
     remove: '削除',
     inCourse: '追加済み',
@@ -91,6 +90,7 @@ export default {
     started: 'コースを追加しました',
     count: 'コース {n}か所',
     goCourse: 'マイコースへ',
+    viewCourse: 'マイコースを見る',
   },
   course: {
     filters: {
@@ -180,8 +180,6 @@ export default {
   },
   here: {
     play: '解説を再生',
-    nextTitle: '次のスポット',
-    minutes: '{n}分',
     voice: '音声は韓国語です',
     pause: '一時停止',
     status: {
@@ -255,9 +253,6 @@ export default {
     barrierFree: 'バリアフリー',
   },
   detailTags: {
-    '쉬움': '難易度：易',
-    '어려움': '難易度：難',
-    '아주 어려움': '難易度：とても難しい',
     '영어': '英語',
     '중국어': '中国語',
   },
@@ -270,8 +265,6 @@ export default {
     ongoing: '開催中',
     upcoming: '開催予定',
     close: '閉じる',
-    photoCredit: '写真：韓国観光公社',
-    visitCredit: '写真：VISIT JEJU',
     allPhotoCredit: '写真：VISIT JEJU、韓国観光公社',
   },
   themes: {

@@ -77,11 +77,10 @@ export default {
     addDest: 'Add to My course',
     today: "Today's course",
     empty: 'Nothing in your course yet',
-    mine: 'Your own course',
     own: 'Added by you',
-    ownCount: '{n} added by you',
     edit: 'Edit',
     done: 'Done',
+    openHint: 'Tap a place to see what it is like',
     dragHint: 'Press and hold a place, then drag to reorder',
     remove: 'Remove',
     inCourse: 'Added',
@@ -91,6 +90,7 @@ export default {
     started: 'Course added',
     count: '{n} stops in course',
     goCourse: 'Go to my course',
+    viewCourse: 'View my course',
   },
   course: {
     filters: {
@@ -180,8 +180,6 @@ export default {
   },
   here: {
     play: 'Play story',
-    nextTitle: 'Next stops',
-    minutes: '{n} min',
     voice: 'Audio in Korean',
     pause: 'Pause',
     status: {
@@ -255,9 +253,6 @@ export default {
     barrierFree: 'Barrier-free',
   },
   detailTags: {
-    '쉬움': 'Difficulty: easy',
-    '어려움': 'Difficulty: hard',
-    '아주 어려움': 'Difficulty: very hard',
     '영어': 'English',
     '중국어': 'Chinese',
   },
@@ -270,8 +265,6 @@ export default {
     ongoing: 'On now',
     upcoming: 'Upcoming',
     close: 'Close',
-    photoCredit: 'Photo: Korea Tourism Organization',
-    visitCredit: 'Photo: VisitJeju',
     allPhotoCredit: 'Photos: Visit Jeju, Korea Tourism Organization',
   },
   themes: {

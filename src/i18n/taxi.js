@@ -40,7 +40,6 @@ export default {
     photo: "사진",
     error: "음성을 재생하지 못했어요",
     missing: "준비된 이야기가 없어요",
-    takeToPhone: "내리기 전에\n폰으로 가져가기",
     parts: [
       "여기가 특별한 이유",
       "무엇이 보이나요",
@@ -89,7 +88,6 @@ export default {
     photo: "Photo",
     error: "Could not play the audio",
     missing: "No story is ready",
-    takeToPhone: "Before you get off,\ntake it on your phone",
     parts: [
       "Why it is special",
       "What you see",
@@ -138,7 +136,6 @@ export default {
     photo: "写真",
     error: "音声を再生できませんでした",
     missing: "物語はまだありません",
-    takeToPhone: "降りる前に\nスマホに保存",
     parts: [
       "ここが特別な理由",
       "何が見えるか",
@@ -187,7 +184,6 @@ export default {
     photo: "图片",
     error: "无法播放语音",
     missing: "故事尚未准备好",
-    takeToPhone: "下车前\n带到手机上",
     parts: [
       "这里为何特别",
       "能看到什么",
@@ -236,7 +232,6 @@ export default {
     photo: "圖片",
     error: "無法播放語音",
     missing: "故事尚未準備好",
-    takeToPhone: "下車前\n帶到手機上",
     parts: [
       "這裡為何特別",
       "能看到什麼",

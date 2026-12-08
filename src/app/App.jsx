@@ -141,6 +141,7 @@ export default function App() {
                   onChoose={view}
                   onBrowse={() => select('browse')}
                   onFeatured={openFeatured}
+                  onMyCourse={() => select('myCourse')}
                 />
               ) : tab === 'here' ? (
                 <LearnScreen lang={current} t={t} theme={theme} previewId={previewId} onPreview={setPreviewId} onStory={openFeatured} onLearn={view} />

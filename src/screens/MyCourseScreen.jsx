@@ -122,7 +122,7 @@ export default function MyCourseScreen({ t, theme, onOpen, onSearch }) {
             </button>
           </div>
         )}
-        {hasCourse && editing && <p className="next-status next-hint">{m.dragHint}</p>}
+        {hasCourse && <p className="next-status next-hint">{editing ? m.dragHint : m.openHint}</p>}
         <ul ref={sort.listRef} className={editing && hasCourse ? 'next-list is-sorting' : 'next-list'}>
           {stops.map((item, i) => (
             <li key={item.id} data-id={item.id} className={sort.dragId === item.id ? 'next-item is-dragging' : 'next-item'}>

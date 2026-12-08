@@ -78,12 +78,11 @@ export default {
     addDest: "나의 코스에 추가하기",
     today: "오늘의 코스",
     empty: "아직 담은 곳이 없어요",
-    mine: "직접 만든 코스",
     own: "직접 담음",
-    ownCount: "직접 담은 곳 {n}곳",
     edit: "편집",
     done: "완료",
-    dragHint: "장소를 꾹 눌러 끌면 순서가 바뀌어요",
+    openHint: "코스를 누르면 설명을 볼 수 있어요",
+    dragHint: "장소를 꾹 눌러 끌면 순서를 변경할 수 있어요",
     remove: "빼기",
     inCourse: "담았어요",
     created: "코스에 담았어요",
@@ -92,6 +91,7 @@ export default {
     started: "코스를 담았어요",
     count: "코스 {n}곳",
     goCourse: "나의 코스 가기",
+    viewCourse: "나의 코스 보기",
   },
   course: {
     filters: {
@@ -190,8 +190,6 @@ export default {
   },
   here: {
     play: "설명 재생",
-    nextTitle: "다음 장소",
-    minutes: "[N]분",
     voice: "한국어 음성",
     pause: "일시정지",
     status: {
@@ -265,9 +263,6 @@ export default {
     barrierFree: "무장애",
   },
   detailTags: {
-    쉬움: "난이도 쉬움",
-    어려움: "난이도 어려움",
-    "아주 어려움": "난이도 아주 어려움",
     영어: "영어",
     중국어: "중국어",
   },
@@ -280,8 +275,6 @@ export default {
     ongoing: "진행 중",
     upcoming: "예정",
     close: "닫기",
-    photoCredit: "사진: 한국관광공사",
-    visitCredit: "사진: 비짓제주",
     allPhotoCredit: "사진: 비짓제주, 한국관광공사",
   },
   themes: {

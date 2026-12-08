@@ -145,11 +145,6 @@ function Viewer({ id, page, t, onClose, onFinish }) {
           </p>
           {mine && story.failed && <p className="featured-label">{t.error}</p>}
         </div>
-        {/* QR 은 아직 만들지 않는다 */}
-        <aside className="featured-qr">
-          <div>[QR]</div>
-          <p>{t.takeToPhone}</p>
-        </aside>
       </div>
     </div>
   );
