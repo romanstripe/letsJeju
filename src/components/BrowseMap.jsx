@@ -54,6 +54,8 @@ function pinElement(pin) {
 // me 를 주면 현재 위치를 표시하고 그곳을 중심으로 연다. 사용자가 지도를 직접 움직이면 moved 가 true.
 // fit([{ lat, lng }])을 주면 그곳들이 모두 보이게 지도를 맞춘다.
 // locateLabel 을 주면 오른쪽 위에 현재 위치 버튼을 둔다. 누르면 처음 확대 정도로 돌아가고 moved 가 풀린다.
+// center({ lat, lng })를 주면 현재 위치 대신 그곳을 중심으로 열고, 현재 위치를 따라가지 않는다.
+// panTo({ lat, lng })를 주면 바뀔 때마다 지도를 그곳으로 옮긴다 (직접 움직인 것으로 치지 않는다).
 // onMapClick 을 주면 핀이 아닌 지도를 누른 좌표({ lat, lng })를 알린다.
 // 지도를 꺼 두면 안쪽 컴포넌트를 만들지 않아서 카카오를 부르지 않는다
 export default function BrowseMap(props) {
@@ -61,11 +63,11 @@ export default function BrowseMap(props) {
   return on ? <KakaoMap {...props} /> : <p className="map-message map-off">{offText}</p>;
 }
 
-function KakaoMap({ pins, fit, path = false, lines, routeLines, others, sections, me, level = LEVEL, onMapClick, onPick, onView, theme, errorText, locateLabel }) {
+function KakaoMap({ pins, fit, path = false, lines, routeLines, others, sections, me, level = LEVEL, center, panTo, onMapClick, onPick, onView, theme, errorText, locateLabel }) {
   const container = useRef(null);
   const [kakaoMap, setKakaoMap] = useState(null);
   const [failed, setFailed] = useState(false);
-  const initial = useRef({ center: me ?? CENTER, level });
+  const initial = useRef({ center: center ?? me ?? CENTER, level, follow: !center });
   const moved = useRef(false);
   const reportView = useRef(null);
   const [resized, setResized] = useState(0);
@@ -150,7 +152,7 @@ function KakaoMap({ pins, fit, path = false, lines, routeLines, others, sections
     const { maps, map } = kakaoMap;
     const position = new maps.LatLng(me.lat, me.lng);
     const overlay = new maps.CustomOverlay({ map, position, content: element('div', 'me-dot'), zIndex: 1 });
-    if (!moved.current) map.setCenter(position);
+    if (!moved.current && initial.current.follow) map.setCenter(position);
     return () => overlay.setMap(null);
   }, [kakaoMap, me]);
 
@@ -305,6 +307,13 @@ function KakaoMap({ pins, fit, path = false, lines, routeLines, others, sections
     points.forEach(([lat, lng]) => bounds.extend(new maps.LatLng(lat, lng)));
     map.setBounds(bounds, 90, 50, 40, 50);
   }, [kakaoMap, fitKey, resized]);
+
+  const panLat = panTo?.lat;
+  const panLng = panTo?.lng;
+  useEffect(() => {
+    if (!kakaoMap || !panLat || !panLng) return;
+    kakaoMap.map.panTo(new kakaoMap.maps.LatLng(panLat, panLng));
+  }, [kakaoMap, panLat, panLng]);
 
   const locate = () => {
     const { maps, map } = kakaoMap;

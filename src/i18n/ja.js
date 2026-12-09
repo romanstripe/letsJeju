@@ -157,6 +157,10 @@ export default {
     drive: '{n}分',
     order: '地図の中心から近い順 {from}–{to} / {total}',
     orderHere: '現在地から近い順 {from}–{to} / {total}',
+
+    farther: 'もっと遠くまで',
+
+    within: '{d}以内、近い順 {from}–{to} / {total}',
     noneInView: '地図内に該当する場所がありません',
     noLocation: '位置情報なし',
     prev: '前へ',

@@ -112,9 +112,10 @@ export function useBrowseItems(button, { lang, t, here, indoor = false }) {
   const { nameOf, koLine, official } = useNames();
   const isFood = button in FOOD;
   const group = themeGroups.find((g) => g.id === button);
-  const places = useLoaded(loadPlaces, Boolean(group) || button === 'experience', lang);
+  const around = button === 'around'; // 한 장소 주변: 관광지, 쇼핑, 식당·카페를 모두
+  const places = useLoaded(loadPlaces, Boolean(group) || button === 'experience' || around, lang);
   const trendList = useLoaded(loadTrends, button === 'now');
-  const food = useLoaded(loadGourmet, isFood, lang);
+  const food = useLoaded(loadGourmet, isFood || around, lang);
   const { events, failed: eventsFailed } = useCurrentEvents(button === 'now', lang);
 
   const today = todayInKorea();
@@ -225,6 +226,16 @@ export function useBrowseItems(button, { lang, t, here, indoor = false }) {
         })),
         notice: null,
       };
+    }
+
+    if (button === 'around') {
+      if (places.failed || food.failed) return { items: [], notice: t.map.loadError };
+      if (!places.list || !food.list) return { items: [], notice: t.map.loading };
+      const seen = new Set();
+      const all = [...places.list.filter((p) => CATEGORIES.has(p.category)), ...food.list].filter(
+        (p) => p.photo && !seen.has(p.id) && seen.add(p.id),
+      );
+      return { items: all.map(placeItem), notice: all.length === 0 ? t.themes.empty : null };
     }
 
     const source = button in FOOD ? food : places;

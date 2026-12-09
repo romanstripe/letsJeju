@@ -670,6 +670,24 @@ img.is-whole,
   border-color: var(--accent);
 }
 
+/* 목록에서 고르거나 넘겨서 지도가 가 있는 곳 */
+.browse-card.is-active:not(.is-framed) {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+}
+
+/* 목록 범위를 한 단계 넓힌다 */
+.farther-button {
+  flex: none;
+  min-height: 2.75rem;
+  padding: 0 1.125rem;
+  border-radius: 1.375rem;
+  background: var(--chip);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
 .thumb.browse-photo {
   flex: 1;
   min-height: 0;

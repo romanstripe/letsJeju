@@ -20,6 +20,8 @@ export function useTrip() {
   });
   // 더 알아보기 첫 화면에서 미리보기로 연 피처드 장소 id. 이야기를 듣다 닫으면 미리보기로 돌아오게 여기 둔다
   const [previewId, setPreviewId] = useState(null);
+  // 근처 보기 지도의 기준점으로 삼은 장소. "이런 곳이에요"의 "근처 보기 ›"로 들어왔을 때만 있다
+  const [anchor, setAnchor] = useState(null);
   const back = useRef('here'); // 피처드를 닫으면 돌아갈 화면
 
   useEffect(() => {
@@ -40,17 +42,25 @@ export function useTrip() {
   // 왼쪽 메뉴로 옮기면 열어 본 장소와 미리보기는 닫는다
   const select = useCallback((id) => {
     setViewed(null);
+    setAnchor(null);
     setPreviewId(null);
     setTab(id);
   }, []);
   // 그 장소의 "이런 곳이에요"를 더 알아보기에서 연다
   const view = useCallback((place) => {
+    setAnchor(null);
     setViewed(place);
     setTab('here');
+  }, []);
+  // 그 장소 주변을 근처 보기 지도로
+  const openNearby = useCallback((place) => {
+    setAnchor(place);
+    setTab('browse');
   }, []);
   // 다음 승객: 처음 화면으로
   const reset = useCallback(() => {
     setViewed(null);
+    setAnchor(null);
     setPreviewId(null);
     setTab(HOME);
   }, []);
@@ -70,5 +80,5 @@ export function useTrip() {
     setTab('here');
   }, [featuredId]);
 
-  return { tab, select, viewed, previewId, setPreviewId, featuredId, view, openFeatured, closeFeatured, finishFeatured, reset };
+  return { tab, select, viewed, anchor, openNearby, previewId, setPreviewId, featuredId, view, openFeatured, closeFeatured, finishFeatured, reset };
 }

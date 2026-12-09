@@ -6,6 +6,7 @@ import PlacePanel from '../components/PlacePanel.jsx';
 import Thumb from '../components/Thumb.jsx';
 import { browseTabs } from '../data/browseButtons.js';
 import { useCurrentLocation } from '../location.js';
+import { useNames } from '../names/NamesProvider.jsx';
 import BrowseMapScreen from './BrowseMapScreen.jsx';
 
 const ROW_COUNT = 12; // 옆으로 넘겨 보는 카드 수. 나머지는 "전체 보기"
@@ -73,13 +74,32 @@ function Row({ id, lang, t, here, onMore, onOpen }) {
   );
 }
 
-export default function BrowseScreen({ lang, t, theme, onLearn }) {
+export default function BrowseScreen({ lang, t, theme, onLearn, anchor }) {
   const here = useCurrentLocation();
+  const { nameOf } = useNames();
   const [tabId, setTabId] = useState(browseTabs[0].id);
   const [map, setMap] = useState(null); // 지도 화면: { button, initialPage?, initialOlleId? }
   const [selected, setSelected] = useState(null); // 상세를 연 카드
   const tab = browseTabs.find((item) => item.id === tabId);
   const close = () => setSelected(null);
+
+  // "이런 곳이에요"의 "근처 보기 ›": 그 장소를 기준점으로, 관광지와 식당·카페를 섞어 거리순으로
+  if (anchor) {
+    return (
+      <BrowseMapScreen
+        key={anchor.name}
+        button="around"
+        anchor={anchor}
+        title={t.nav.browse}
+        backLabel={nameOf(anchor.name)}
+        onBack={() => onLearn(anchor)}
+        onLearn={onLearn}
+        lang={lang}
+        t={t}
+        theme={theme}
+      />
+    );
+  }
 
   if (map) {
     return (

@@ -37,7 +37,7 @@ export default function App() {
     return LANGS.includes(saved) ? saved : null;
   });
   const [theme, setTheme] = useState(() => (load('themeChoice') === 'dark' ? 'dark' : 'light'));
-  const { tab, select, viewed, previewId, setPreviewId, featuredId, view, openFeatured, closeFeatured, finishFeatured, reset } = useTrip();
+  const { tab, select, viewed, anchor, openNearby, previewId, setPreviewId, featuredId, view, openFeatured, closeFeatured, finishFeatured, reset } = useTrip();
   const [choosing, setChoosing] = useState(false);
   const [mapOn, setMapOn] = useState(() => load('mapChoice') !== 'off');
   const [passengerChoice, setPassengerChoice] = useState(null);
@@ -139,7 +139,7 @@ export default function App() {
                   lang={current}
                   destination={viewed}
                   onChoose={view}
-                  onBrowse={() => select('browse')}
+                  onNearby={openNearby}
                   onFeatured={openFeatured}
                   onMyCourse={() => select('myCourse')}
                 />
@@ -148,7 +148,7 @@ export default function App() {
               ) : tab === 'course' ? (
                 <CourseScreen lang={lang} t={t} theme={theme} />
               ) : tab === 'browse' ? (
-                <BrowseScreen lang={lang} t={t} theme={theme} onLearn={view} />
+                <BrowseScreen lang={lang} t={t} theme={theme} onLearn={view} anchor={anchor} />
               ) : tab === 'log' ? (
                 <LogScreen t={t} theme={theme} />
               ) : (
