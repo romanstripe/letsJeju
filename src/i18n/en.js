@@ -23,30 +23,13 @@ export default {
   },
   nav: {
     search: 'Search',
-    here: 'Here now',
     learn: 'Learn more',
     myCourse: 'My course',
     course: 'Courses',
     browse: 'Nearby',
-    log: "Today's log",
     translate: 'Translate',
     theme: 'Theme',
     language: 'Language',
-  },
-  log: {
-    demo: 'Sample',
-    summary: 'Today: {n} places, [N] km',
-    notes: {
-      stayHeard: 'Stayed 40 min and heard the story',
-      stay: 'Stayed 1 hour',
-      passed: 'Heard the story passing by',
-      here: 'Here now',
-      offRoad: '[N] km off the route',
-      ferry: '[N] min by ferry from Seongsan Port',
-    },
-    takeTitle: 'Take today’s log with you',
-    takeText: 'Scan with your camera to open the map and your stops. No app needed.',
-    missedTitle: 'Passed but missed',
   },
   translate: {
     title: 'Conversation',
@@ -181,9 +164,6 @@ export default {
     terminal: 'Terminal',
   },
   here: {
-    play: 'Play story',
-    voice: 'Audio in Korean',
-    pause: 'Pause',
     status: {
       ready: 'Story ready',
       playing: 'Now playing',

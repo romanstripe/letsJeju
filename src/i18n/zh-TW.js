@@ -23,30 +23,13 @@ export default {
   },
   nav: {
     search: '搜尋',
-    here: '目前位置',
     learn: '了解更多',
     myCourse: '我的路線',
     course: '推薦路線',
     browse: '看附近',
-    log: '今日紀錄',
     translate: '翻譯',
     theme: '亮度',
     language: '語言',
-  },
-  log: {
-    demo: '範例',
-    summary: '今天 {n}處，[N]公里',
-    notes: {
-      stayHeard: '停留40分鐘，已聽解說',
-      stay: '停留1小時',
-      passed: '路過時聽了解說',
-      here: '目前位置',
-      offRoad: '距路線[N]公里',
-      ferry: '從城山港搭船[N]分鐘',
-    },
-    takeTitle: '把今天的紀錄帶到手機上',
-    takeText: '用相機掃描即可開啟地圖與造訪地點，不需安裝應用程式。',
-    missedTitle: '路過但沒去的地方',
   },
   translate: {
     title: '對話翻譯',
@@ -181,9 +164,6 @@ export default {
     terminal: '客運站',
   },
   here: {
-    play: '播放解說',
-    voice: '韓語語音',
-    pause: '暫停',
     status: {
       ready: '導覽已就緒',
       playing: '正在播放',

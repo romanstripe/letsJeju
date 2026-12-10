@@ -1,3 +1,6 @@
+// 근처 보기(화면 id: browse) 첫 화면. 위에 탭(요즘 제주, 보러 가기, 놀러 가기, 먹으러 가기), 탭마다 옆으로 넘기는 카드 줄.
+// 줄의 "전체 보기"를 누르거나 기준 장소(anchor)를 받으면 이 화면 대신 지도 화면(BrowseMapScreen)을 그린다.
+// 탭과 줄의 구성은 src/data/browseButtons.js, 카드에 들어갈 목록은 src/browseItems.js
 import { useState } from 'react';
 import { arrange, NOW_COUNT, useBrowseItems } from '../browseItems.js';
 import EventDetail from '../components/EventDetail.jsx';

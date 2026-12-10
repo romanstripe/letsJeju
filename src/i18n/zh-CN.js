@@ -23,30 +23,13 @@ export default {
   },
   nav: {
     search: '搜索',
-    here: '当前位置',
     learn: '了解更多',
     myCourse: '我的路线',
     course: '推荐路线',
     browse: '看附近',
-    log: '今日记录',
     translate: '翻译',
     theme: '亮度',
     language: '语言',
-  },
-  log: {
-    demo: '示例',
-    summary: '今天 {n}处，[N]公里',
-    notes: {
-      stayHeard: '停留40分钟，已听讲解',
-      stay: '停留1小时',
-      passed: '路过时听了讲解',
-      here: '当前位置',
-      offRoad: '距路线[N]公里',
-      ferry: '从城山港乘船[N]分钟',
-    },
-    takeTitle: '把今天的记录带到手机上',
-    takeText: '用相机扫码即可打开地图和到访地点，无需安装应用。',
-    missedTitle: '路过但没去的地方',
   },
   translate: {
     title: '对话翻译',
@@ -181,9 +164,6 @@ export default {
     terminal: '客运站',
   },
   here: {
-    play: '播放讲解',
-    voice: '韩语语音',
-    pause: '暂停',
     status: {
       ready: '讲解已就绪',
       playing: '正在播放',

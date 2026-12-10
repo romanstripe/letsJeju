@@ -1,7 +1,6 @@
 // 장소 하나 { name(한국어), lat, lng, photo, placeId?, reason? } 를 만들고 찾는 곳. 이름 비교는 src/placeName.js
 import { useEffect, useState } from 'react';
 import { loadGourmet, loadPlaces, loadTrends } from './data/loadPlaces.js';
-import { narrations } from './data/narrations.js';
 import { findFeatured } from './features/featured/featuredData.js';
 import { sameName } from './placeName.js';
 
@@ -20,8 +19,9 @@ export const fromTrend = (trend) => ({
   reason: trend.reason || undefined,
 });
 
+// 이야기(피처드)가 있는 곳이면 좌표와 사진까지, 아니면 이름만
 export function destinationFromName(name) {
-  const found = findFeatured({ name }) ?? narrations.find((place) => sameName(place.name, name));
+  const found = findFeatured({ name });
   return found
     ? { name: found.name, lat: found.lat, lng: found.lng, photo: found.photo ?? null, placeId: found.placeId }
     : { name, lat: null, lng: null, photo: null };

@@ -23,31 +23,13 @@ export default {
   },
   nav: {
     search: "검색하기",
-    here: "지금 여기",
     learn: "더 알아보기",
     myCourse: "나의 코스",
     course: "추천 코스",
     browse: "근처 보기",
-    log: "오늘 기록",
     translate: "번역",
     theme: "밝기",
     language: "언어",
-  },
-  log: {
-    demo: "예시",
-    summary: "오늘 {n}곳, [N]km",
-    notes: {
-      stayHeard: "40분 머물며 설명 들음",
-      stay: "1시간 머묾",
-      passed: "지나가며 설명 들음",
-      here: "지금 여기",
-      offRoad: "길에서 [N]km",
-      ferry: "성산항에서 배로 [N]분",
-    },
-    takeTitle: "오늘 기록, 폰으로 가져가기",
-    takeText:
-      "카메라로 찍으면 지도와 들른 곳이 열려요. 앱은 설치하지 않아도 돼요.",
-    missedTitle: "지나쳤지만 못 간 곳",
   },
   translate: {
     title: "대화 번역",
@@ -191,9 +173,6 @@ export default {
     terminal: "터미널",
   },
   here: {
-    play: "설명 재생",
-    voice: "한국어 음성",
-    pause: "일시정지",
     status: {
       ready: "설명 준비됨",
       playing: "지금 듣는 중",

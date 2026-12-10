@@ -1,4 +1,4 @@
-// "지금 여기" 목록에 쓰는 장소 종류. 저장 데이터의 분류와 태그를 먼저 보고, 없으면 이름의 낱말로 본다.
+// 나의 코스 목록에 쓰는 장소 종류. 저장 데이터의 분류와 태그를 먼저 보고, 없으면 이름의 낱말로 본다.
 // 돌려주는 값은 src/i18n 의 kinds 아래 키. 알 수 없으면 null.
 import { cafeNames, gourmetList } from './gourmet.js';
 import { sunSpot } from './sunTimes.js';

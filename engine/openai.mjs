@@ -1,7 +1,6 @@
-// memo.mjs 와 generate.mjs 가 같이 쓰는 OpenAI 요청
-import { existsSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-import { ROOT } from './place.mjs';
+// OpenAI 요청은 모두 여기를 거친다 (메모, 대본, 피처드 사진 고르기, 대본 번역).
+// 모델을 바꾸려면 .env.local 의 OPENAI_MODEL 을 적거나 아래 DEFAULT_MODEL 을 고친다
+import { env } from '../scripts/env.mjs';
 
 const API = 'https://api.openai.com/v1/responses';
 const DEFAULT_MODEL = 'gpt-6.2-sol';
@@ -14,11 +13,9 @@ export const list = (items) => ({ type: 'array', items });
 export const text = { type: 'string' };
 export const integer = { type: 'integer' };
 
+// .env.local 도 여기서 읽는다
 export function openaiConfig() {
-  const env = new URL('.env.local', ROOT);
-  if (existsSync(env)) process.loadEnvFile(fileURLToPath(env));
-  const key = process.env.OPENAI_API_KEY;
-  if (!key) throw new Stop('.env.local 에 OPENAI_API_KEY 가 없습니다.');
+  const { OPENAI_API_KEY: key } = env('OPENAI_API_KEY');
   return { key, model: process.env.OPENAI_MODEL || DEFAULT_MODEL };
 }
 

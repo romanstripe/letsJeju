@@ -3,20 +3,15 @@
 //       node scripts/fetch-visitjeju-locales.mjs jp         → 하나만
 // 받은 뒤 npm run data 로 화면용 파일을 만든다. 한국어(kr)는 check-visitjeju.mjs 로 받는다.
 import { writeFile } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
 import { setTimeout as sleep } from 'node:timers/promises';
+import { env } from './env.mjs';
 
 const ROOT = new URL('../', import.meta.url);
 const API = 'https://api.visitjeju.net/vsjApi/contents/searchList';
 const DELAY_MS = 300;
 const TRIES = 3;
 
-process.loadEnvFile(fileURLToPath(new URL('.env.local', ROOT)));
-const KEY = process.env.VISITJEJU_API_KEY;
-if (!KEY) {
-  console.error('.env.local 에 VISITJEJU_API_KEY 가 없습니다.');
-  process.exit(1);
-}
+const { VISITJEJU_API_KEY: KEY } = env('VISITJEJU_API_KEY');
 const mask = (text) => String(text).replaceAll(KEY, '***');
 
 async function fetchPage(locale, page) {

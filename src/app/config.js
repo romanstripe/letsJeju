@@ -9,10 +9,6 @@ export const DEV_LOCATION = { lat: 33.5066, lng: 126.493 };
 // "근처 보기" 지도의 처음 확대 정도 (숫자가 작을수록 확대). 카카오 지도 축척: 5=250m, 6=500m, 7=1km, 8=2km, 9=4km
 export const NEARBY_MAP_LEVEL = 6;
 
-// 지도를 눌러 만든 가상 위치가 이 거리 안이면 그 장소의 설명을 튼다 (m).
-// 처음 지도에서 손가락으로 누르기 쉽도록 넉넉하게 잡았다. 실제 GPS 를 붙일 때 다시 정한다.
-export const NARRATION_RADIUS_M = 1500;
-
 // true 면 지도를 눌렀을 때 그곳을 "현재 위치"로 삼는다 (테스트용 가상 위치). 읽는 곳은 src/location.js
 export const VIRTUAL_ARRIVAL = true;
 // true 면 실제 GPS(navigator.geolocation)로 현재 위치를 갱신한다. 제주 밖에서 시험할 때는 false 로 두고 지도를 눌러 옮긴다.
@@ -28,8 +24,9 @@ export const VIRTUAL_SNAP_M = 7000;
 export const DRIVE_ROAD_FACTOR = 1.4;
 export const DRIVE_SPEED_KMH = 40;
 
-// ── 택시 버전
-// true 면 검색하기 / 나의 코스 / 둘러보기 / 더 알아보기. false 는 예전 "지금 여기" 화면용이었는데 그 화면은 지웠다 (false 로 두면 메뉴 순서만 예전 것)
-export const TAXI_SCREENS = true;
+// 주소 뒤에 ?debug 를 붙여 열었을 때만 true (예: http://localhost:5173/?debug). 시험용 버튼을 보여 준다.
+// 화면을 옮기면 주소에서 ?debug 가 사라지므로 처음 열 때 한 번만 읽는다. 끄려면 ?debug 없이 새로 연다
+export const DEBUG = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('debug');
+
 // 왼쪽 메뉴의 "추천 코스". 화면 코드는 그대로 두고 메뉴에서만 숨긴다
 export const SHOW_COURSE = false;

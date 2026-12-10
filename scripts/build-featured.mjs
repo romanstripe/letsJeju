@@ -3,14 +3,14 @@
 // 입력: content/places/<id>.json (content/ 는 git 제외라서, 화면이 읽는 값은 아래 결과에 옮겨 적는다)
 // 결과: public/audio/featured/*.mp3, src/data/featured/<id>.json (이름, 좌표, 비짓제주 번호, 웹 사진 포함, 커밋한다)
 // 앱에 내보내려면 src/data/featuredPlaces.js 에 id 를 적는다
-// 사진 파일은 저장하지 않고 주소와 출처 페이지만 적는다.
-// 키: .env.local 의 GOOGLE_TTS_KEY, OPENAI_API_KEY, KAKAO_REST_KEY (web 일 때)
+// 사진 파일은 저장하지 않고 주소와 출처 페이지만 적는다. 사진만 다시 고르고 싶을 때도 이 명령을 다시 돌린다 (대본이 그대로면 음성은 다시 만들지 않는다).
+// 키: .env.local 의 GOOGLE_TTS_KEY, OPENAI_API_KEY, KAKAO_REST_KEY
 import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { mkdir, readdir, unlink, writeFile } from 'node:fs/promises';
 import { ask, integer, list, object, openaiConfig, Stop, text } from '../engine/openai.mjs';
 import { PLACES, ROOT, readJson } from '../engine/place.mjs';
-import { SPEAKING_RATE, synthesize, VOICE } from './tts-narration.mjs';
+import { SPEAKING_RATE, synthesize, VOICE } from './tts.mjs';
 
 const AUDIO = new URL('public/audio/featured/', ROOT);
 const DATA = new URL('src/data/featured/', ROOT);

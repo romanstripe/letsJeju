@@ -39,14 +39,3 @@ export const amenityGroups = [
 // 상세 화면에서만 보여주는 태그
 export const detailOnlyTags = ['영어', '중국어'];
 
-// 어디에도 쓰지 않는 태그
-export const excludedTags = [
-  '비짓제주',
-  'visitjeju',
-  '제주',
-  '제주여행',
-  '맑음',
-  '가능',
-  '불가능',
-  '없음',
-];

@@ -3,7 +3,7 @@
 // 유튜브는 YouTube Data API v3 (.env.local 의 GOOGLE_YOUTUBE_KEY)
 // 실행: node scripts/trend-candidates.mjs
 import { mkdir, writeFile } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
+import { env } from './env.mjs';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { writeTrendCsv } from './trend-csv.mjs';
 
@@ -33,12 +33,7 @@ const WEEKS = 8;
 const RISE = 1.1; // 최근 4주 평균이 이전 4주의 1.1배 이상이면 '증가'
 const FALL = 0.9;
 
-process.loadEnvFile(fileURLToPath(new URL('.env.local', ROOT)));
-const { NAVER_CLIENT_ID, NAVER_CLIENT_SECRET, GOOGLE_YOUTUBE_KEY } = process.env;
-if (!NAVER_CLIENT_ID || !NAVER_CLIENT_SECRET || !GOOGLE_YOUTUBE_KEY) {
-  console.error('.env.local 에 NAVER_CLIENT_ID, NAVER_CLIENT_SECRET, GOOGLE_YOUTUBE_KEY 가 필요합니다.');
-  process.exit(1);
-}
+const { NAVER_CLIENT_ID, NAVER_CLIENT_SECRET, GOOGLE_YOUTUBE_KEY } = env('NAVER_CLIENT_ID', 'NAVER_CLIENT_SECRET', 'GOOGLE_YOUTUBE_KEY');
 
 // 키는 주소가 아니라 헤더로 보낸다 (에러 출력에 키가 섞이지 않게)
 async function youtube(resource, params) {

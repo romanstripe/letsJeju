@@ -1,3 +1,5 @@
+// 번역(화면 id: translate): 승객과 기사님(한국어)이 번갈아 마이크를 누르고 말하는 화면.
+// 말 듣기와 읽어 주기는 브라우저 기능(src/speech.js), 번역은 /api/translate. 승객 언어는 App.jsx 의 버튼으로 바꾼다.
 import { useEffect, useRef, useState } from 'react';
 import Icon from '../components/Icon.jsx';
 import { messages } from '../i18n/index.js';

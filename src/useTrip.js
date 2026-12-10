@@ -1,12 +1,11 @@
-// 택시 한 번의 흐름: 어느 화면인지, "더 알아보기"에서 열어 본 장소.
+// 택시 한 번의 흐름: 어느 화면인지(tab, 화면 id 는 App.jsx 맨 위의 표), "더 알아보기"에서 열어 본 장소.
 // 장소를 누르는 것만으로 목적지가 정해지지 않는다. 코스는 "나의 코스에 추가"로만 바뀐다.
 // 피처드는 주소(/featured/<id>)도 같이 바꾼다.
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { TAXI_SCREENS } from './app/config.js';
 import { destinationFromName } from './destination.js';
 import { featuredPage, findFeatured } from './features/featured/featuredData.js';
 
-const HOME = TAXI_SCREENS ? 'search' : 'here'; // 처음 화면
+const HOME = 'search'; // 처음 화면 (검색하기)
 
 const featuredInPath = () => window.location.pathname.match(/^\/featured\/([a-z0-9-]+)\/?$/)?.[1] ?? null;
 
@@ -22,7 +21,7 @@ export function useTrip() {
   const [previewId, setPreviewId] = useState(null);
   // 근처 보기 지도의 기준점으로 삼은 장소. "이런 곳이에요"의 "근처 보기 ›"로 들어왔을 때만 있다
   const [anchor, setAnchor] = useState(null);
-  const back = useRef('here'); // 피처드를 닫으면 돌아갈 화면
+  const back = useRef('learn'); // 피처드를 닫으면 돌아갈 화면
 
   useEffect(() => {
     const path = tab === 'featured' ? `/featured/${featuredId}` : '/';
@@ -50,7 +49,7 @@ export function useTrip() {
   const view = useCallback((place) => {
     setAnchor(null);
     setViewed(place);
-    setTab('here');
+    setTab('learn');
   }, []);
   // 그 장소 주변을 근처 보기 지도로
   const openNearby = useCallback((place) => {
@@ -77,7 +76,7 @@ export function useTrip() {
   const finishFeatured = useCallback(() => {
     const name = featuredPage(featuredId).name;
     setViewed((old) => (old && findFeatured(old)?.id === featuredId ? old : destinationFromName(name)));
-    setTab('here');
+    setTab('learn');
   }, [featuredId]);
 
   return { tab, select, viewed, anchor, openNearby, previewId, setPreviewId, featuredId, view, openFeatured, closeFeatured, finishFeatured, reset };

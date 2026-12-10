@@ -1,8 +1,9 @@
-// 관광공사 TourAPI 점검 스크립트 (제주 한정)
-// 실행: node scripts/check-tourapi.mjs
+// 관광공사 TourAPI 의 제주 장소와 행사(한국어)를 받아 data/tourapi_jeju_ko.json, data/tourapi_jeju_festivals_ko.json 에 저장하고 점검해 보여 준다.
+// 이름은 check 지만 npm run data 가 읽는 원본을 받는 곳이다. 다른 언어는 fetch-tourapi-langs.mjs
+// 실행: node scripts/check-tourapi.mjs   키: .env.local 의 TOURAPI_KEY
 import { mkdir, writeFile } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
 import { setTimeout as sleep } from 'node:timers/promises';
+import { env } from './env.mjs';
 
 const ROOT = new URL('../', import.meta.url);
 const BASE = 'https://apis.data.go.kr/B551011';
@@ -10,12 +11,7 @@ const DELAY_MS = 300;
 const ROWS = 100;
 const OTHER_LANGS = ['EngService2', 'JpnService2', 'ChsService2', 'ChtService2'];
 
-process.loadEnvFile(fileURLToPath(new URL('.env.local', ROOT)));
-const RAW_KEY = process.env.TOURAPI_KEY;
-if (!RAW_KEY) {
-  console.error('.env.local 에 TOURAPI_KEY 가 없습니다.');
-  process.exit(1);
-}
+const { TOURAPI_KEY: RAW_KEY } = env('TOURAPI_KEY');
 // 포털의 Encoding 키와 Decoding 키 둘 다 받는다
 const KEY = RAW_KEY.includes('%') ? decodeURIComponent(RAW_KEY) : RAW_KEY;
 const mask = (text) =>

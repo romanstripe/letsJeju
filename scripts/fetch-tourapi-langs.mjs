@@ -1,8 +1,8 @@
 // 관광공사 TourAPI 다국어 서비스에서 제주 장소를 받아 data/tourapi_jeju_<언어>.json 으로 저장한다.
 // 장소의 공식 외국어 이름에 쓴다. 실행: node scripts/fetch-tourapi-langs.mjs
 import { writeFile } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
 import { setTimeout as sleep } from 'node:timers/promises';
+import { env } from './env.mjs';
 
 const ROOT = new URL('../', import.meta.url);
 const BASE = 'https://apis.data.go.kr/B551011';
@@ -10,12 +10,7 @@ const SERVICES = { en: 'EngService2', ja: 'JpnService2', 'zh-CN': 'ChsService2',
 const ROWS = 100;
 const DELAY_MS = 300;
 
-process.loadEnvFile(fileURLToPath(new URL('.env.local', ROOT)));
-const RAW_KEY = process.env.TOURAPI_KEY;
-if (!RAW_KEY) {
-  console.error('.env.local 에 TOURAPI_KEY 가 없습니다.');
-  process.exit(1);
-}
+const { TOURAPI_KEY: RAW_KEY } = env('TOURAPI_KEY');
 const KEY = RAW_KEY.includes('%') ? decodeURIComponent(RAW_KEY) : RAW_KEY;
 const mask = (text) => [RAW_KEY, KEY, encodeURIComponent(KEY)].reduce((t, k) => t.replaceAll(k, '***'), String(text));
 

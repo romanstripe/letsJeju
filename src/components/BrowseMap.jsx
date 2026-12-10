@@ -1,3 +1,5 @@
+// 카카오 지도 하나. 지도가 나오는 모든 화면이 이 컴포넌트를 쓴다 (받는 값은 아래 BrowseMap 위의 설명).
+// 핀과 선은 카카오 SDK 로 직접 그리고(React 밖), 색은 CSS 변수에서 읽는다.
 import { useContext, useEffect, useRef, useState } from 'react';
 import { MapSwitch } from '../mapSwitch.js';
 import { loadKakao } from '../map/kakao.js';
@@ -19,24 +21,20 @@ function element(tag, className, text) {
   return node;
 }
 
-// 사진 핀. kind 'passed' 지나간 곳, 'missed' 못 간 곳은 작은 고리.
+// 사진 핀
 function pinElement(pin) {
-  const ring = pin.kind === 'passed' || pin.kind === 'missed';
-  const button = element('button', ring ? `map-ring is-${pin.kind}` : 'photo-pin');
+  const button = element('button', 'photo-pin');
   button.type = 'button';
   if (pin.active) button.classList.add('is-active');
-  if (pin.kind === 'visited') button.classList.add('is-visited');
-  if (!ring) {
-    const face = element('span', 'photo-pin-face');
-    if (pin.photo) {
-      const image = element('img', isWholePhoto(pin.photo) ? 'is-whole' : '');
-      image.src = pin.photo;
-      image.alt = '';
-      face.append(image);
-    }
-    button.append(face);
-    if (pin.number) button.append(element('b', 'photo-pin-number', pin.number));
+  const face = element('span', 'photo-pin-face');
+  if (pin.photo) {
+    const image = element('img', isWholePhoto(pin.photo) ? 'is-whole' : '');
+    image.src = pin.photo;
+    image.alt = '';
+    face.append(image);
   }
+  button.append(face);
+  if (pin.number) button.append(element('b', 'photo-pin-number', pin.number));
   if (pin.label) {
     const label = element('span', 'map-name', pin.label);
     label.lang = 'ko';
@@ -46,8 +44,8 @@ function pinElement(pin) {
   return button;
 }
 
-// pins: [{ id, number, lat, lng, active, photo, kind, label }]. 지도를 움직일 때마다 onView 로 보이는 범위를 알린다.
-// path 를 주면 핀 순서대로 잇는다. 'solid' 는 기록용(청록, kind 'missed' 는 잇지 않음).
+// pins: [{ id, number, lat, lng, active, photo, label }]. 지도를 움직일 때마다 onView 로 보이는 범위를 알린다.
+// path 를 주면 핀 순서대로 잇는다.
 // lines([[[lat, lng], ...], ...])를 주면 그 선을 그리고 거기에 맞춰 보여준다.
 // others([{ lat, lng }])는 누를 수 없는 작은 점으로 보여준다.
 // sections([{ id, number, points, active, dashed }])는 짧은 선과 번호를 그리고, active 인 선에 지도를 맞춘다. dashed 는 대략의 선(점선).
@@ -163,13 +161,12 @@ function KakaoMap({ pins, fit, path = false, lines, routeLines, others, sections
       const node = pinElement(pin);
       node.addEventListener('click', () => onPick(pin.id));
       const position = new maps.LatLng(pin.lat, pin.lng);
-      const ring = pin.kind === 'passed' || pin.kind === 'missed';
       const overlay = new maps.CustomOverlay({
         map,
         position,
         content: node,
         clickable: true,
-        yAnchor: ring ? 0.5 : 1,
+        yAnchor: 1,
         zIndex: pin.active ? 20 : 12 - (pin.number ?? 8),
       });
       return { node, overlay, position };
@@ -190,7 +187,7 @@ function KakaoMap({ pins, fit, path = false, lines, routeLines, others, sections
         node.style.transform = `translate(${dx}px, ${-dy}px)`;
       }
     };
-    const spreading = Boolean(path || lines) && pins.every((pin) => !pin.kind);
+    const spreading = Boolean(path || lines);
     if (spreading) {
       maps.event.addListener(map, 'idle', spread);
       spread();
@@ -271,10 +268,7 @@ function KakaoMap({ pins, fit, path = false, lines, routeLines, others, sections
       // 길찾기로 받은 길 모양을 그대로 잇는다
       drawn = routeLines.map((line) => draw(line, '--accent'));
     } else if (path) {
-      const stops = pins.filter((pin) => pin.kind !== 'missed');
-      if (stops.length > 1) {
-        drawn = [draw(stops.map((pin) => [pin.lat, pin.lng]), path === 'solid' ? '--teal' : '--accent')];
-      }
+      if (pins.length > 1) drawn = [draw(pins.map((pin) => [pin.lat, pin.lng]), '--accent')];
     }
     return () => drawn.forEach((line) => line.setMap(null));
   }, [kakaoMap, path, lines, routeLines, pins, theme]);
@@ -287,8 +281,7 @@ function KakaoMap({ pins, fit, path = false, lines, routeLines, others, sections
     const bounds = new maps.LatLngBounds();
     const points = lines ? lines.flat() : route.split(' ').map((point) => point.split(',').map(Number));
     points.forEach(([lat, lng]) => bounds.extend(new maps.LatLng(lat, lng)));
-    // 기록 화면은 아래에 QR 판이 있어 아래 여백을 크게
-    map.setBounds(bounds, 90, 50, path === 'solid' ? 190 : 40, 50);
+    map.setBounds(bounds, 90, 50, 40, 50);
     if (map.getLevel() < 6) map.setLevel(6);
   }, [kakaoMap, route, lines, path, resized]);
 

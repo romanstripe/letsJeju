@@ -1,8 +1,9 @@
-// 비짓제주 데이터 점검 스크립트
-// 실행: node scripts/check-visitjeju.mjs
+// 비짓제주 한국어 원본을 전부 받아 data/visitjeju_kr.json 에 저장하고, 건수와 빠진 값을 점검해 보여 준다.
+// 이름은 check 지만 npm run data 와 npm run featured 가 읽는 원본을 받는 곳이다. 다른 언어는 fetch-visitjeju-locales.mjs
+// 실행: node scripts/check-visitjeju.mjs   키: .env.local 의 VISITJEJU_API_KEY
 import { mkdir, writeFile } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
 import { setTimeout as sleep } from 'node:timers/promises';
+import { env } from './env.mjs';
 
 const ROOT = new URL('../', import.meta.url);
 // http 는 응답 없이 연결이 끊겨서 https 를 쓴다 (2026-11-26 확인)
@@ -10,12 +11,7 @@ const API = 'https://api.visitjeju.net/vsjApi/contents/searchList';
 const OUT = new URL('data/visitjeju_kr.json', ROOT);
 const DELAY_MS = 300;
 
-process.loadEnvFile(fileURLToPath(new URL('.env.local', ROOT)));
-const KEY = process.env.VISITJEJU_API_KEY;
-if (!KEY) {
-  console.error('.env.local 에 VISITJEJU_API_KEY 가 없습니다.');
-  process.exit(1);
-}
+const { VISITJEJU_API_KEY: KEY } = env('VISITJEJU_API_KEY');
 
 // 에러 응답은 그대로 보여주되, 키가 섞여 있으면 가린다
 const mask = (text) => text.replaceAll(KEY, '***');

@@ -1,3 +1,6 @@
+// 근처 보기의 지도 화면: 지도와 카드 4장씩. BrowseScreen 이 "전체 보기"나 기준 장소(anchor)로 연다.
+// 목록은 기준점(내 위치나 anchor)에서 거리순이고 RANGES_M 단계로 넓힌다. 지도를 움직여도 목록은 그대로.
+// 올레, 요즘 제주, 시장은 거리 단계를 쓰지 않는다.
 import { useCallback, useMemo, useState } from 'react';
 import { arrange, NOW_COUNT, useBrowseItems } from '../browseItems.js';
 import BrowseMap from '../components/BrowseMap.jsx';

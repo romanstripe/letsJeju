@@ -23,30 +23,13 @@ export default {
   },
   nav: {
     search: '検索する',
-    here: '今ここ',
     learn: 'もっと知る',
     myCourse: 'マイコース',
     course: 'おすすめコース',
     browse: '周辺を見る',
-    log: '今日の記録',
     translate: '翻訳',
     theme: '明るさ',
     language: '言語',
-  },
-  log: {
-    demo: 'サンプル',
-    summary: '今日 {n}か所、[N]km',
-    notes: {
-      stayHeard: '40分滞在、解説を聞いた',
-      stay: '1時間滞在',
-      passed: '通過しながら解説を聞いた',
-      here: '今ここ',
-      offRoad: '道から[N]km',
-      ferry: '城山港から船で[N]分',
-    },
-    takeTitle: '今日の記録をスマホへ',
-    takeText: 'カメラで読み取ると地図と立ち寄り先が開きます。アプリは不要です。',
-    missedTitle: '通り過ぎた所',
   },
   translate: {
     title: '会話翻訳',
@@ -183,9 +166,6 @@ export default {
     terminal: 'ターミナル',
   },
   here: {
-    play: '解説を再生',
-    voice: '音声は韓国語です',
-    pause: '一時停止',
     status: {
       ready: '解説の準備完了',
       playing: '再生中',

@@ -52,7 +52,7 @@ export default defineConfig(({ mode }) => {
           cleanupOutdatedCaches: true,
           runtimeCaching: [
             {
-              // 설명 음성. 파일은 src/offline.js 가 미리 넣어 둔다
+              // 이야기 음성. 한 번 들은 것만 저장한다 (미리 받지 않는다)
               urlPattern: ({ url, sameOrigin }) =>
                 sameOrigin && url.pathname.startsWith("/audio/"),
               handler: "CacheFirst",

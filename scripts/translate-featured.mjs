@@ -12,7 +12,7 @@ import { existsSync } from 'node:fs';
 import { mkdir, readdir, writeFile } from 'node:fs/promises';
 import { ask, list, object, openaiConfig, Stop, text } from '../engine/openai.mjs';
 import { ROOT, readJson } from '../engine/place.mjs';
-import { SPEAKING_RATE, synthesize, VOICES } from './tts-narration.mjs';
+import { SPEAKING_RATE, synthesize, VOICES } from './tts.mjs';
 
 const AUDIO = new URL('public/audio/featured/', ROOT);
 const DATA = new URL('src/data/featured/', ROOT);

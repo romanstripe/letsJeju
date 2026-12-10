@@ -1,7 +1,7 @@
 // 구글 Text-to-Speech 목소리 시험용. 실행: node scripts/tts-test.mjs
 // .env.local 의 GOOGLE_TTS_KEY 를 읽어 audio-test/<female|male>/ 에 mp3 를 저장한다.
 import { mkdir, writeFile } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
+import { env } from './env.mjs';
 
 const ROOT = new URL('../', import.meta.url);
 const OUT = new URL('audio-test/', ROOT);
@@ -17,12 +17,7 @@ const TEXTS = {
     '성산일출봉이에요. 약 5천 년 전, 바닷속에서 화산이 터지면서 생겼어요. 그래서 2007년에 유네스코 세계자연유산이 됐죠. 정상까지는 걸어서 20분쯤인데, 이름처럼 해 뜰 때가 제일 예뻐요.',
 };
 
-process.loadEnvFile(fileURLToPath(new URL('.env.local', ROOT)));
-const KEY = process.env.GOOGLE_TTS_KEY;
-if (!KEY) {
-  console.error('.env.local 에 GOOGLE_TTS_KEY 가 없어요.');
-  process.exit(1);
-}
+const { GOOGLE_TTS_KEY: KEY } = env('GOOGLE_TTS_KEY');
 
 // 키는 URL 이 아니라 헤더로 보낸다. 실패하면 응답을 그대로 담아 던진다.
 async function call(path, body) {
