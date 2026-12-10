@@ -234,6 +234,8 @@ async function main(id) {
     fallback: candidates[0],
   });
   console.log(`저장: src/data/featured/${id}.json`);
+  console.log(`
+다음: npm run featured:langs -- ${id}`);
 }
 
 try {

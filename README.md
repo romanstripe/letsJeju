@@ -52,7 +52,6 @@ npm run preview   # 빌드본 확인 (오프라인 저장은 빌드본에서만 
 | `GOOGLE_YOUTUBE_KEY` | YouTube Data API v3 | 트렌드 검색 (`npm run trends`) |
 
 - `GOOGLE_TRANSLATE_KEY` 가 없으면 번역 화면은 `GOOGLE_TTS_KEY` 를 대신 쓴다. 지금은 이 방식이라, `GOOGLE_TTS_KEY` 로 쓰는 키에 Cloud Translation API 도 허용되어 있어야 번역이 된다.
-- 키를 나눌 때의 기준: 앱(Vercel)에 올라가는 키와 이 PC 에서만 쓰는 키를 따로 두면, 하나가 새도 나머지는 그대로 쓸 수 있다.
 - `TRENDS_SHEET_ID` 는 키가 아니라 시트 주소의 `/d/` 와 `/edit` 사이 글자다. 시트는 "링크가 있는 모든 사용자: 뷰어"로 공유되어 있어야 하고, 앱은 "게시" 탭만 읽는다. 열 이름은 `api/trends.js` 맨 위에 적혀 있다.
 
 ### 네이버
@@ -112,25 +111,49 @@ npm run preview   # 빌드본 확인 (오프라인 저장은 빌드본에서만 
 
 ## 3. 이야기(피처드) 만들기
 
-메모 → 대본 → 검사 → 음성·사진 → 다른 언어 → 앱에 내보내기 순서.
-`content/` 와 `engine/raw/` 는 git 제외라서, 앱이 읽는 값은 `src/data/featured/<id>.json` 에 옮겨 적힌다.
+장소 하나의 이야기(가는 동안 듣는 음성 + 사진)를 새로 만들어 앱에 내보내는 순서. 백록담을 예로 든다.
+저장소만 받은 상태에서 시작해도 되고, `content/` 폴더가 없어도 된다.
 
-1. **메모**: `npm run engine:memo -- <id 또는 장소 이름> [--force]`
-   비짓제주 기본 사실과 웹 검색으로 `engine/memos/<id>.md` 를 만든다. `content/places` 에 없는 장소면 지점 파일도 만든다.
-   이미 있는 메모는 `--force` 일 때만 다시 만든다 (이전 메모는 `engine/raw/` 에).
-   웹 검색으로 만든 것이라 틀릴 수 있으니 읽고 고친다. "현장 디테일 후보"는 쓸 것만 `[x]` 로 체크한다. 체크한 것만 대본에 들어간다.
-   손으로 쓸 때는 `engine/memos/_template.md` 를 복사한다.
-2. **대본**: `npm run engine -- <id>`
-   메모, `engine/prompts/script.txt`, `engine/examples/*.json` 으로 대본을 만들어 `content/places/<id>.json` 에 저장하고 바로 검사한다.
-   덮어쓰기 전 파일과 AI 응답은 `engine/raw/` 에 남는다. "합치거나 바꾼 기존 항목"이 나오면 빠진 것이 없는지 확인한다.
-3. **검사**: `npm run engine:check` (전부) 또는 `npm run engine:check -- <id>`
-   길이(약 60초), 구간 수, 문장 수 같은 규칙을 본다. 대본을 손으로 고친 뒤 다시 돌린다.
-4. **음성·사진**: `npm run featured -- <id>`
-   구간별 한국어 음성(`public/audio/featured/`)과 `src/data/featured/<id>.json` 을 만든다. 사진은 파일을 저장하지 않고 주소와 출처만 적는다.
-   사진만 다시 고르고 싶을 때도 같은 명령을 다시 돌린다. 대본이 그대로면 음성은 다시 만들지 않는다.
-5. **다른 언어**: `npm run featured:langs` (전부) 또는 `npm run featured:langs -- <id>`
-   en, jp, cn, zh 자막과 음성을 더한다. 한국어 대본이 바뀐 구간만 다시 번역하고, 번역이 바뀐 음성만 다시 만든다.
-6. **앱에 내보내기**: `src/data/featuredPlaces.js` 에 id 를 적고, 바뀐 파일을 커밋한다.
+### 준비 (한 번만)
+
+1. `npm install`
+2. `.env.local` 에 `VISITJEJU_API_KEY`, `OPENAI_API_KEY`, `GOOGLE_TTS_KEY`, `KAKAO_REST_KEY` 를 채운다 (위의 "키").
+3. `node scripts/check-visitjeju.mjs` 로 비짓제주 원본(`data/visitjeju_kr.json`)을 받는다. 60쪽을 받느라 조금 걸린다.
+   이 파일이 없으면 메모는 만들어지지만(주소 없이) 4단계에서 멈춘다.
+
+### 만들기
+
+1. **메모 만들기**: `npm run engine:memo -- 백록담`
+   - 비짓제주에서 이름으로 장소를 찾아 이름, 좌표, 비짓제주 번호를 가져온다. id 는 이름을 영어로 음역해서 정한다 (백록담 → `baengnokdam`).
+   - 웹 검색을 여러 번 해서 `engine/memos/baengnokdam.md` 를 만든다. 몇 분 걸린다.
+   - 처음 만드는 장소면 `content/places/baengnokdam.json` 과 `content/groups.json` 도 만든다.
+   - 이름이 여러 곳과 겹쳐 엉뚱한 곳이 잡히면 이름 대신 비짓제주 번호를 적는다: `npm run engine:memo -- CNTS_000000000019970`
+   - 이미 메모가 있으면 덮어쓰지 않는다. 다시 만들려면 `--force` (체크해 둔 것은 사라지고, 이전 메모는 `engine/raw/` 에 남는다).
+2. **메모 다듬기**: `engine/memos/baengnokdam.md`
+   - 웹 검색으로 만든 것이라 틀릴 수 있다. 읽고 고친다.
+   - "현장 디테일 후보"에서 쓸 것만 `[x]` 로 체크한다. 체크한 것만 대본에 들어간다.
+   - 검색 없이 직접 쓰려면 `engine/memos/_template.md` 를 복사해서 채운다.
+3. **대본 만들기**: `npm run engine -- baengnokdam`
+   - 메모, `engine/prompts/script.txt`, `engine/examples/*.json` 으로 대본을 만들어 `content/places/baengnokdam.json` 에 저장하고 바로 검사한다.
+   - 문장을 고치고 싶으면 그 파일을 직접 고친 뒤 `npm run engine:check -- baengnokdam` 으로 다시 검사한다 (길이 약 60초, 구간 수, 문장 수).
+   - 다시 돌리면 덮어쓴다. 덮어쓰기 전 파일과 AI 응답은 `engine/raw/` 에 남는다. "합치거나 바꾼 기존 항목"이 나오면 빠진 것이 없는지 본다.
+4. **음성과 사진**: `npm run featured -- baengnokdam`
+   - 구간별 한국어 음성이 `public/audio/featured/baengnokdam/` 에, 앱이 읽는 파일이 `src/data/featured/baengnokdam.json` 에 생긴다.
+   - 사진은 파일을 저장하지 않고 주소와 출처만 적는다. 사진만 다시 고르고 싶을 때도 같은 명령을 다시 돌린다 (대본이 그대로면 음성은 다시 만들지 않는다).
+5. **다른 언어**: `npm run featured:langs -- baengnokdam`
+   - en, jp, cn, zh 자막과 음성을 더한다. 한국어 대본이 바뀐 구간만 다시 번역하고, 번역이 바뀐 음성만 다시 만든다.
+   - id 를 빼고 돌리면 모든 장소를 본다.
+6. **앱에 내보내기**: `src/data/featuredPlaces.js` 의 목록에 `'baengnokdam'` 을 추가한다.
+
+### 확인과 커밋
+
+- 확인: `npm run dev` 를 띄우고 `http://localhost:5173/featured/baengnokdam` 을 연다.
+- 커밋할 것: `engine/memos/baengnokdam.md`, `src/data/featured/baengnokdam.json`, `public/audio/featured/baengnokdam/`, `src/data/featuredPlaces.js`
+- `content/`, `data/`, `engine/raw/` 는 git 제외라 커밋에 들어가지 않는다. 앱에 필요한 값은 `src/data/featured/baengnokdam.json` 에 옮겨 적혀 있다.
+
+### 이미 있는 이야기를 고칠 때
+
+대본(`content/places/<id>.json`)을 고치고 4, 5단계를 다시 돌린다. 바뀐 구간의 음성과 번역만 다시 만든다.
 
 ## 그 밖의 스크립트
 

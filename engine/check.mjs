@@ -143,6 +143,9 @@ async function main(ids) {
   }
   if (noScript.length) console.log(`대본 없음 ${noScript.length}곳: ${noScript.join(', ')}`);
   if (failed) process.exitCode = 1;
+  // 한 곳만 검사해서 통과했으면 다음 할 일을 알려 준다
+  else if (ids.length === 1) console.log(`
+다음: npm run featured -- ${ids[0]}`);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) await main(process.argv.slice(2));

@@ -92,7 +92,15 @@ async function main(id) {
     ...(place.확인필요 ?? []).filter((item) => !next.확인필요.includes(item)).map((item) => `확인필요: ${item}`),
   ];
   if (gone.length) console.log(['합치거나 바꾼 기존 항목 (빠진 것이 없는지 확인)', ...gone.map((line) => `  - ${line}`)].join('\n'));
-  if (!report(next)) process.exitCode = 1;
+  if (report(next)) {
+    console.log(`
+다음: npm run featured -- ${id}
+      (문장을 고치려면 content/places/${id}.json 을 고친 뒤 npm run engine:check -- ${id})`);
+  } else {
+    process.exitCode = 1;
+    console.log(`
+다음: content/places/${id}.json 에서 위 항목을 고친 뒤 npm run engine:check -- ${id}`);
+  }
 }
 
 try {

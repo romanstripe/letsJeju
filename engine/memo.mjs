@@ -437,7 +437,9 @@ async function main(args) {
   console.log(`근처 ${near.length}곳. 후보 ${picked.length}개, 사이트 ${sites.size}곳 (모은 후보 ${pool.length}개: ${QUERIES.map((q, i) => `${q} ${searches[i].found.length}`).join(', ')})`);
   if (picked.length < MIN_CANDIDATES) console.log(`현장 디테일 후보가 ${MIN_CANDIDATES}개보다 적습니다.`);
   if (sites.size < MIN_SITES) console.log(`후보의 출처가 ${MIN_SITES}곳보다 적습니다.`);
-  console.log(`다음: 후보 중 맞는 것만 [x] 로 체크한 뒤 npm run engine -- ${place.id}`);
+  console.log(`
+다음: engine/memos/${place.id}.md 를 읽고 틀린 곳을 고치고, 후보 중 맞는 것만 [x] 로 체크한 뒤
+      npm run engine -- ${place.id}`);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

@@ -1,0 +1,195 @@
+{
+  "id": "baengnokdam",
+  "name": "백록담",
+  "placeId": "CNTS_000000000019970",
+  "lat": 33.362293,
+  "lng": 126.53332,
+  "parts": [
+    {
+      "text": "백록담은 한라산 정상 분화구에 물이 고인 국내에서 가장 높은 산정화구호예요. 돌로 된 정상 표지석 곁에는 동능 정상과 명승 지정을 알리는 나무 표지가 하나씩 서 있어요.",
+      "scene": "백록담 분화구와 돌로 된 정상 표지석, 나무 표지 두 개",
+      "audio": {
+        "kr": "/audio/featured/baengnokdam/kr1.mp3",
+        "en": "/audio/featured/baengnokdam/en1.mp3",
+        "jp": "/audio/featured/baengnokdam/jp1.mp3",
+        "cn": "/audio/featured/baengnokdam/cn1.mp3",
+        "zh": "/audio/featured/baengnokdam/zh1.mp3"
+      },
+      "audioHash": {
+        "kr": "7861e93e",
+        "en": "387015fb",
+        "jp": "28251cc4",
+        "cn": "fb6d3f1c",
+        "zh": "d04b427b"
+      },
+      "photo": {
+        "url": "https://api.cdn.visitjeju.net/photomng/imgpath/202111/01/505c302c-fca0-4ca2-bf71-b4875fa289d6.webp",
+        "source": "비짓제주",
+        "page": "https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_000000000019970",
+        "title": "백록담"
+      },
+      "texts": {
+        "en": "Baengnokdam is the highest summit crater lake in South Korea and sits in the crater at the top of Hallasan. Beside the stone summit marker are 2 wooden signs, one marking the east ridge summit and the other noting its designation as a scenic site.",
+        "jp": "白鹿譚は、漢拏山の山頂の火口に水がたまってできた、韓国で最も標高の高い火口湖です。山頂を示す石碑のそばには、東稜の頂上を示す木の標識と、名勝指定を知らせる木の標識が1つずつ立っています。",
+        "cn": "白鹿潭是汉拿山山顶火山口积水形成的湖，也是韩国海拔最高的山顶火山口湖。山顶的石碑旁立着两块木牌，一块标明这里是东脊顶峰，另一块说明这里被列为名胜。",
+        "zh": "白鹿潭是漢拏山山頂火山口積水形成的湖，也是韓國海拔最高的山頂火山口湖。山頂的石碑旁立著兩塊木牌，一塊標示東稜頂端，另一塊寫著這裡已被指定為名勝。"
+      },
+      "textsHash": {
+        "en": "e3ea280d",
+        "jp": "a5bb42a3",
+        "cn": "8dce9886",
+        "zh": "176d21f4"
+      }
+    },
+    {
+      "text": "백록담은 흰 사슴의 못이라는 뜻으로, 흰 사슴을 탄 신선이 내려와 물을 마셨다는 전설이 있어요. 정상에서 서귀포 바다 쪽을 보면 숲섬과 문섬, 범섬이 보여요.",
+      "scene": "한라산 정상에서 본 서귀포 바다와 숲섬, 문섬, 범섬",
+      "audio": {
+        "kr": "/audio/featured/baengnokdam/kr2.mp3",
+        "en": "/audio/featured/baengnokdam/en2.mp3",
+        "jp": "/audio/featured/baengnokdam/jp2.mp3",
+        "cn": "/audio/featured/baengnokdam/cn2.mp3",
+        "zh": "/audio/featured/baengnokdam/zh2.mp3"
+      },
+      "audioHash": {
+        "kr": "4cd04c05",
+        "en": "1d84e594",
+        "jp": "498da8e9",
+        "cn": "dbb5132a",
+        "zh": "7027ad28"
+      },
+      "photo": {
+        "url": "http://cfile232.uf.daum.net/image/154E8E4A4F9D5B0F0E2185",
+        "source": "Daum카페",
+        "page": "https://cafe.daum.net/hansrmoney/m1Kl/64",
+        "reason": "한라산 정상에서 서귀포 해안과 바다 위에 희미하게 보이는 숲섬·문섬·범섬을 내려다본 가로 풍경 사진입니다."
+      },
+      "texts": {
+        "en": "Baengnokdam means White Deer Pond, and legend has it that an immortal rode down on a white deer and drank from the pond. Look out to sea toward Seogwipo from the summit and you can see Supseom, Munseom, and Beomseom.",
+        "jp": "白鹿譚は白い鹿の池という意味で、白い鹿に乗った仙人が舞い降りて水を飲んだという伝説があります。山頂から西帰浦の海の方を眺めると、スプソム、ムンソム、ポムソムが見えます。",
+        "cn": "白鹿潭的意思是白鹿的水潭，相传有位仙人骑着白鹿下凡，在这里喝过水。站在山顶朝西归浦外海望去，可以看到森岛、蚊岛和虎岛。",
+        "zh": "白鹿潭的意思是白鹿的水潭，相傳曾有仙人騎著白鹿下來喝水。從山頂往西歸浦的海面望去，可以看到森島、蚊島和虎島。"
+      },
+      "textsHash": {
+        "en": "1f4adaf8",
+        "jp": "ae338006",
+        "cn": "ce128675",
+        "zh": "8d34281c"
+      }
+    },
+    {
+      "text": "정상 탐방로에서 분화구를 내려다보면 물이 고인 바닥과 둘레 능선이 한 화면에 들어와요. 비가 내린 뒤가 물이 찬 모습을 사진에 담기 좋은 때예요.",
+      "scene": "비가 내린 뒤 정상 탐방로에서 내려다본 분화구 바닥과 능선",
+      "audio": {
+        "kr": "/audio/featured/baengnokdam/kr3.mp3",
+        "en": "/audio/featured/baengnokdam/en3.mp3",
+        "jp": "/audio/featured/baengnokdam/jp3.mp3",
+        "cn": "/audio/featured/baengnokdam/cn3.mp3",
+        "zh": "/audio/featured/baengnokdam/zh3.mp3"
+      },
+      "audioHash": {
+        "kr": "78877d48",
+        "en": "b8c59e9b",
+        "jp": "fd62e0e6",
+        "cn": "b5194997",
+        "zh": "d310b5eb"
+      },
+      "photo": {
+        "url": "https://t1.daumcdn.net/news/202305/10/donga/20230510154221053wvrw.jpg",
+        "source": "동아일보",
+        "page": "https://v.daum.net/v/20230510154215753",
+        "reason": "분화구 가장자리에서 내려다본 구도로, 백록담 바닥에 고인 물과 둘레 능선이 가로 화면에 함께 담겨 있어요."
+      },
+      "texts": {
+        "en": "Look down into the crater from the summit trail and you can fit the pooled water and the surrounding ridge into a single frame. After a rain is a good time to photograph the crater filled with water.",
+        "jp": "山頂の遊歩道から火口を見下ろすと、水がたまった底と周りの稜線がひと目で見渡せます。水をたたえた姿を写真に収めるなら、雨が降ったあとがおすすめです。",
+        "cn": "从山顶步道往火山口里看，积水的坑底和四周的山脊能一起收入镜头。下过雨后，正适合拍下潭里蓄满水的样子。",
+        "zh": "從山頂步道往火山口俯瞰，積了水的潭底和四周的稜線都能盡收眼底。下過雨後，正是拍下潭裡蓄滿水的好時機。"
+      },
+      "textsHash": {
+        "en": "47cbdb57",
+        "jp": "e6691923",
+        "cn": "09cf22be",
+        "zh": "3e7f4b08"
+      }
+    },
+    {
+      "text": "관음사 코스에서 같이 들를 곳은 삼각봉대피소예요. 정상에서 관음사 쪽 나무 데크를 내려가면 왕관릉 헬기장에서 백록담 바위벽이 옆으로 보이고 주변엔 구상나무 고사목이 서 있어요.",
+      "scene": "왕관릉 헬기장에서 본 백록담 바위벽과 구상나무 고사목",
+      "audio": {
+        "kr": "/audio/featured/baengnokdam/kr4.mp3",
+        "en": "/audio/featured/baengnokdam/en4.mp3",
+        "jp": "/audio/featured/baengnokdam/jp4.mp3",
+        "cn": "/audio/featured/baengnokdam/cn4.mp3",
+        "zh": "/audio/featured/baengnokdam/zh4.mp3"
+      },
+      "audioHash": {
+        "kr": "cefeebac",
+        "en": "1725fc77",
+        "jp": "0cbb8d2b",
+        "cn": "2b38bda5",
+        "zh": "42c62e2b"
+      },
+      "photo": {
+        "url": "https://postfiles.pstatic.net/MjAyMDEyMTFfMjky/MDAxNjA3NjY4MzIxNzYy.t6shnQa8heipDbVovKamG8cr5fn-UfsDYc4PAgL3VbYg.NzeztfQzp2h7zLBZ3fGbh2kkKT77uVhu9wve4LCfAEcg.JPEG.zippy088/SE-59281efe-b8a9-4af5-ba10-3d70c6cde1df.jpg?type=w966",
+        "source": "네이버블로그",
+        "page": "http://blog.naver.com/wisdomjinsung/222170584882",
+        "reason": "왕관릉 헬기장 쪽의 탁 트인 풀밭 너머로 백록담 바위벽과 그 아래 구상나무 지대가 한눈에 들어오는 가로 사진입니다."
+      },
+      "texts": {
+        "en": "If you are taking the Gwaneumsa Temple route, stop by the shelter at Samgakbong Peak. Follow the wooden boardwalk down from the summit toward Gwaneumsa Temple to the Wanggwanneung helipad, where you can see the rock wall of Baengnokdam from the side and dead Korean firs still standing nearby.",
+        "jp": "観音寺コースであわせて立ち寄りたいのは、三角峰避難小屋です。山頂から観音寺方面へ木のデッキを下ると、王冠陵のヘリポートから白鹿譚の岩壁が横に見え、その周りにはチョウセンシラベの立ち枯れた木が立っています。",
+        "cn": "走观音寺路线，还可以顺道去三角峰避难所。从山顶沿木栈道往观音寺方向下行，到了王冠陵直升机停机坪，就能从侧面看到白鹿潭的岩壁，四周还立着枯死的韩国冷杉。",
+        "zh": "走觀音寺路線時，可以順道到三角峰避難所。從山頂沿著木棧道往觀音寺方向下行，到了王冠稜直升機停機坪，就能從側面看到白鹿潭的岩壁，附近還立著一些枯死的韓國冷杉。"
+      },
+      "textsHash": {
+        "en": "ff994186",
+        "jp": "d5d0b2a5",
+        "cn": "1b1d7d56",
+        "zh": "fdbdbad3"
+      }
+    },
+    {
+      "text": "이제 곧 백록담이에요.",
+      "scene": "백록담 전경",
+      "audio": {
+        "kr": "/audio/featured/baengnokdam/kr5.mp3",
+        "en": "/audio/featured/baengnokdam/en5.mp3",
+        "jp": "/audio/featured/baengnokdam/jp5.mp3",
+        "cn": "/audio/featured/baengnokdam/cn5.mp3",
+        "zh": "/audio/featured/baengnokdam/zh5.mp3"
+      },
+      "audioHash": {
+        "kr": "d3b6c439",
+        "en": "293a8baf",
+        "jp": "abfbc292",
+        "cn": "18faad54",
+        "zh": "bf7fc2af"
+      },
+      "photo": {
+        "url": "https://t1.daumcdn.net/news/202503/14/hani/20250314142008689ofvk.jpg",
+        "source": "한겨레",
+        "page": "https://v.daum.net/v/20250314142006717",
+        "reason": "눈 덮인 백록담 분화구와 둘레 능선이 가로로 넓게 담겨 있어 백록담 전경을 한눈에 보여 줍니다."
+      },
+      "texts": {
+        "en": "We are almost at Baengnokdam.",
+        "jp": "まもなく白鹿譚です。",
+        "cn": "我们马上就到白鹿潭了。",
+        "zh": "就快到白鹿潭了。"
+      },
+      "textsHash": {
+        "en": "6440c081",
+        "jp": "8052f74c",
+        "cn": "11eca7d0",
+        "zh": "aa71ebfb"
+      }
+    }
+  ],
+  "fallback": {
+    "url": "https://api.cdn.visitjeju.net/photomng/imgpath/202111/01/505c302c-fca0-4ca2-bf71-b4875fa289d6.webp",
+    "source": "비짓제주",
+    "page": "https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_000000000019970",
+    "title": "백록담"
+  }
+}

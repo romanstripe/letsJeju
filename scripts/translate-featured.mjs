@@ -12,6 +12,7 @@ import { existsSync } from 'node:fs';
 import { mkdir, readdir, writeFile } from 'node:fs/promises';
 import { ask, list, object, openaiConfig, Stop, text } from '../engine/openai.mjs';
 import { ROOT, readJson } from '../engine/place.mjs';
+import { featuredPlaces } from '../src/data/featuredPlaces.js';
 import { SPEAKING_RATE, synthesize, VOICES } from './tts.mjs';
 
 const AUDIO = new URL('public/audio/featured/', ROOT);
@@ -100,6 +101,16 @@ async function main(only) {
   for (const id of ids) {
     if (!existsSync(new URL(`${id}.json`, DATA))) throw new Stop(`src/data/featured/${id}.json 이 없습니다.`);
     await build(id, config, ttsKey);
+  }
+  // 아직 앱에 내보내지 않은 곳이 있으면 마지막 할 일을 알려 준다
+  const hidden = ids.filter((id) => !featuredPlaces.includes(id));
+  if (hidden.length) {
+    console.log(`
+다음: src/data/featuredPlaces.js 의 목록에 ${hidden.map((id) => `'${id}'`).join(', ')} 를 추가한 뒤`);
+    console.log(`      npm run dev 를 띄우고 /featured/${hidden[0]} 에서 확인하고 커밋`);
+  } else if (only) {
+    console.log(`
+다음: npm run dev 를 띄우고 /featured/${only} 에서 확인하고 커밋 (featuredPlaces.js 목록에는 이미 있음)`);
   }
 }
 
