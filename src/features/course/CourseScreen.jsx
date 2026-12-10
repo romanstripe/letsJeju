@@ -157,7 +157,8 @@ export default function CourseScreen({ lang, t, theme }) {
 
       <div className="course-side">
         <button type="button" className="course-back" onClick={() => open(null)}>
-          ‹ {c.filters[filter]}
+          <Icon name="prev" />
+          {c.filters[filter]}
         </button>
         {words('h2', course.name, 'course-title')}
         <p className="course-kind">{kind(course, c)}</p>

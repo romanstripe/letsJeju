@@ -1,5 +1,7 @@
 // /api/translate : Google Cloud Translation(v2)을 대신 부른다. (Vercel 함수, 개발 서버도 이 파일을 쓴다)
 // 키는 여기(서버)에서만 쓴다. 환경 변수 GOOGLE_TRANSLATE_KEY, 없으면 GOOGLE_TTS_KEY.
+import { guard } from './_guard.js';
+
 const LANGS = new Set(['ko', 'en', 'ja', 'zh-CN', 'zh-TW']);
 const MAX_TEXT = 500;
 const MAX_BODY = 4000;
@@ -21,6 +23,7 @@ async function readBody(req) {
 }
 
 export default async function handler(req, res) {
+  if (!guard(req, res)) return; // 우리 화면에서 온 요청만, IP 마다 1분에 30번까지 (api/_guard.js)
   const key = process.env.GOOGLE_TRANSLATE_KEY || process.env.GOOGLE_TTS_KEY;
   // JSON 만 받는다 (다른 사이트의 단순 폼 요청을 막는다)
   if (req.method !== 'POST' || !String(req.headers['content-type']).startsWith('application/json')) {

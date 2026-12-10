@@ -2,6 +2,8 @@
 // 장소 이름(공항, 호텔 등)이나 주소로 찾는다. 제주 안의 결과만.
 // 키는 여기(서버)에서만 쓴다. 환경 변수 KAKAO_REST_KEY.
 // 응답 [{ name, address, lat, lng }]  (최대 5곳)
+import { guard } from './_guard.js';
+
 const MAX_QUERY = 100;
 const COUNT = 5;
 const JEJU_RECT = '126.0,33.0,127.1,34.1';
@@ -25,6 +27,7 @@ async function kakao(key, kind, params) {
 }
 
 export default async function handler(req, res) {
+  if (!guard(req, res)) return; // 우리 화면에서 온 요청만, IP 마다 1분에 30번까지 (api/_guard.js)
   const query = new URL(req.url, 'http://localhost').searchParams.get('q')?.trim();
   if (!query || query.length > MAX_QUERY) return send(res, 400, { error: 'bad query' });
   const key = process.env.KAKAO_REST_KEY;

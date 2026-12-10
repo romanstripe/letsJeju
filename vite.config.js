@@ -52,17 +52,6 @@ export default defineConfig(({ mode }) => {
           cleanupOutdatedCaches: true,
           runtimeCaching: [
             {
-              // 이야기 음성. 한 번 들은 것만 저장한다 (미리 받지 않는다)
-              urlPattern: ({ url, sameOrigin }) =>
-                sameOrigin && url.pathname.startsWith("/audio/"),
-              handler: "CacheFirst",
-              options: {
-                cacheName: "narration-audio",
-                rangeRequests: true,
-                cacheableResponse: { statuses: [200] },
-              },
-            },
-            {
               // 글꼴은 커서 한 번 쓴 것만 저장
               urlPattern: ({ request, sameOrigin }) =>
                 sameOrigin && request.destination === "font",

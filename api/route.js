@@ -3,6 +3,8 @@
 // 키는 여기(서버)에서만 쓴다. 환경 변수 KAKAO_REST_KEY.
 // 요청 { points: [{ lat, lng }, ...] }  (2~30곳)
 // 응답 { legs: [{ minutes, meters, path: [[lat, lng], ...] }, ...] }  legs 는 points 보다 하나 적다
+import { guard } from './_guard.js';
+
 const MAX_POINTS = 30;
 const PER_CALL = 7; // 카카오: 출발 1 + 경유지 최대 5 + 도착 1
 const MAX_BODY = 4000;
@@ -63,6 +65,7 @@ async function directions(key, chunk) {
 }
 
 export default async function handler(req, res) {
+  if (!guard(req, res)) return; // 우리 화면에서 온 요청만, IP 마다 1분에 30번까지 (api/_guard.js)
   const key = process.env.KAKAO_REST_KEY;
   if (req.method !== 'POST' || !String(req.headers['content-type']).startsWith('application/json')) {
     return send(res, 405, { error: 'POST application/json only' });

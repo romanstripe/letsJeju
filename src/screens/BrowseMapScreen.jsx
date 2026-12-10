@@ -230,7 +230,8 @@ export default function BrowseMapScreen({ button, title, backLabel, onBack, onLe
     <div className="browse">
       <div className="tabs">
         <button type="button" className="tab browse-back" onClick={onBack}>
-          ‹ {backLabel}
+          <Icon name="prev" />
+          {backLabel}
         </button>
         <h2 className="browse-title">{title}</h2>
       </div>
@@ -343,7 +344,7 @@ export default function BrowseMapScreen({ button, title, backLabel, onBack, onLe
               disabled={current === 0}
               onClick={() => goPage(current - 1)}
             >
-              ‹
+              <Icon name="prev" />
             </button>
             <button
               type="button"
@@ -352,7 +353,7 @@ export default function BrowseMapScreen({ button, title, backLabel, onBack, onLe
               disabled={current >= pageCount - 1}
               onClick={() => goPage(current + 1)}
             >
-              ›
+              <Icon name="next" />
             </button>
           </div>
         </div>

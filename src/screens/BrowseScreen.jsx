@@ -34,7 +34,8 @@ function Row({ id, lang, t, here, onMore, onOpen }) {
       <header className="row-head">
         <h2>{rowTitle(id, t)}</h2>
         <button type="button" className="row-more" onClick={() => onMore(id)}>
-          {t.browse.seeAll} ›
+          {t.browse.seeAll}
+          <Icon name="next" />
         </button>
       </header>
       {notice && (

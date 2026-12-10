@@ -97,7 +97,8 @@ export default function ArrivalScreen({ lang, destination, onChoose, onNearby, o
           <h2>{a.nearby}</h2>
           {destination.lat && destination.lng && (
             <button type="button" className="row-more" onClick={() => onNearby(destination)}>
-              {main.nav.browse} ›
+              {main.nav.browse}
+              <Icon name="next" />
             </button>
           )}
         </header>

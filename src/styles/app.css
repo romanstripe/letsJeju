@@ -744,11 +744,20 @@ img.is-whole,
 .page-button {
   width: 2.75rem;
   height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border-radius: 50%;
   background: var(--card);
   box-shadow: var(--shadow);
   font-size: 1.375rem;
   line-height: 1;
+}
+
+.page-button svg {
+  width: 1.375rem;
+  height: 1.375rem;
+  stroke-width: 2.6;
 }
 
 .page-button.is-primary {
@@ -1254,11 +1263,23 @@ button:disabled {
   font-size: 1.125rem;
 }
 
+/* "전체 보기", "근처 보기 ›": 테두리 없는 글자 링크. 작고 흐리면 누르는 곳인 줄 몰라서 강조색으로 */
 .row-more {
   min-width: 2.75rem;
   min-height: 2.75rem;
-  font-size: 1rem;
-  color: var(--faint);
+  font-size: 1.125rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.125rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* 화살표는 글자(›) 대신 선 아이콘: 글자 크기를 따라가고, 굵은 글씨에 맞춰 선도 굵게 */
+.row-more svg {
+  width: 1.2em;
+  height: 1.2em;
+  stroke-width: 2.6;
 }
 
 .row-scroll {
@@ -1337,8 +1358,20 @@ button:disabled {
   min-height: 0;
 }
 
-.browse-back {
+/* 뒤로(근처 보기 지도, 추천 코스): 화살표는 "전체 보기"의 화살표와 같은 선 아이콘, 같은 크기 (글자가 24라 글자 크기를 따라가면 너무 크다) */
+.browse-back,
+.course-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.125rem;
   color: var(--faint);
+}
+
+.browse-back svg,
+.course-back svg {
+  width: 1.35rem;
+  height: 1.35rem;
+  stroke-width: 2.2;
 }
 
 .browse-title {

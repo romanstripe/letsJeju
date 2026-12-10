@@ -507,12 +507,6 @@
   margin-bottom: 0.5rem;
 }
 
-/* "근처 보기 ›": 버튼 모양이 아닌 밑줄 링크 */
-.arrival-near .row-more {
-  text-decoration: underline;
-  text-underline-offset: 0.25rem;
-}
-
 .arrival-near h2 {
   font-size: 1.75rem;
 }

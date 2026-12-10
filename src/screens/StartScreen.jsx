@@ -126,7 +126,8 @@ export default function StartScreen({ lang, onChoose, onBrowse }) {
         <h2>{s.hot}</h2>
         <p>{s.hotHint}</p>
         <button type="button" className="row-more" onClick={onBrowse}>
-          {s.browse} ›
+          {s.browse}
+          <Icon name="next" />
         </button>
       </header>
       <ol className="hot-list">

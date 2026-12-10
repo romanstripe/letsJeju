@@ -16,12 +16,13 @@
   명령, 키 이름과 만드는 곳은 README.md. 스크립트의 키는 scripts/env.mjs 하나로 읽고, OpenAI 요청과 모델은 engine/openai.mjs 하나.
   장소, 식당·카페, 행사는 미리 만든 public/api-data/<언어>/*.json (원본을 새로 받으면 npm run data).
   ko 는 전체 값, 다른 언어는 번역된 글자만. 파일이 없으면 화면이 ko 를 읽는다.
-  오프라인: 서비스 워커(vite-plugin-pwa, vite.config.js)가 화면 파일, api-data 를 저장. 이야기 음성은 미리 받지 않고 한 번 들은 것만 저장. 빌드본에서만 동작.
+  오프라인: 서비스 워커(vite-plugin-pwa, vite.config.js)가 화면 파일, api-data 를 저장. 이야기 음성은 저장하지 않는다. 빌드본에서만 동작.
   장소 이름: 비짓제주 → TourAPI 다국어(활용 신청 후 scripts/fetch-tourapi-langs.mjs) 공식 이름, 없으면 음역(src/names/transliterate.js).
   외국어 화면은 그 언어 이름을 크게, 한국어 이름을 아래에 작게.
   트렌드(주 1회, 손으로): npm run trends → public/trend-candidates.csv → 커밋. 시트 후보 탭이 IMPORTDATA 로 읽고, 고른 줄만 게시 탭에.
   커밋과 푸시는 사용자가 직접 한다.
   번역, 요즘 뜨는 곳, 길찾기, 장소·주소 검색은 Vercel 함수 api/translate.js, api/trends.js, api/route.js, api/search.js (개발 서버도 server/devApi.js 로 같은 파일을 쓴다).
+  키를 쓰는 함수(translate, route, search)는 맨 앞에서 api/_guard.js 를 거친다: 우리 주소(lets-jeju.vercel.app, 그 배포의 Vercel 주소, localhost)에서 온 요청만, IP 마다 1분에 30번까지.
   피처드가 있는 장소 목록은 src/data/featuredPlaces.js 하나에서 관리.
   Vercel 환경 변수: VITE_KAKAO_JS_KEY, KAKAO_REST_KEY, GOOGLE_TRANSLATE_KEY(없으면 GOOGLE_TTS_KEY), TRENDS_SHEET_ID(구글 시트 "게시" 탭).
 - 실제 데이터가 없는 자리는 [ ]로 비워 두고, 지어낸 가게 이름이나 숫자 넣지 마.
@@ -71,5 +72,5 @@ text #0F2A3A, sub #46606F, faint #5B7483, accent #0A6EAD, teal #0E7C86, on-accen
   다국어 서비스(Eng/Jpn/Chs/Cht)는 아직 미신청 → 지금은 한국어만.
   좌표가 전부 있으니 좌표 보충용으로도 씀.
 - 행사와 제철은 따로 화면이 없고 근처 보기의 "요즘 제주"에 함께 나온다 (src/browseItems.js): "행사"(TourAPI 날짜 기준, 지금 진행 중이거나 예정) + "제철"(월별로 직접 적은 목록, src/data/seasonal.js).
-  행사가 0건이면 빈 화면 대신 "지금은 예정된 행사가 없어요" + 제철 칸을 먼저 보여줘.
+  행사가 0건이어도 따로 알리지 않고 요즘 뜨는 곳과 제철만 보여준다. 행사를 불러오지 못했을 때만 안내 문구.
 - 카카오: 지도는 JavaScript SDK, 길찾기·주소검색은 REST 키로 서버에서만.
