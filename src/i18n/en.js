@@ -71,7 +71,7 @@ export default {
     addedFirst: 'Added as the first stop',
     addedAfter: 'Added after {name}',
     started: 'Course added',
-    count: '{n} stops in course',
+    count: '{n} stops in my course',
     goCourse: 'Go to my course',
     viewCourse: 'View my course',
   },

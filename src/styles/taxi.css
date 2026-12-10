@@ -140,7 +140,7 @@
   color: var(--faint);
 }
 
-/* 오른쪽 끝의 "둘러보기 ›" (둘러보기의 "전체 보기 ›"와 같은 모양) */
+/* 오른쪽 끝의 "전체 보기 ›" (근처 보기의 "전체 보기 ›"와 같은 모양). 누르면 근처 보기로 */
 .hot-head .row-more {
   margin-left: auto;
 }
@@ -480,6 +480,24 @@
   line-height: 1.7;
   color: var(--sub);
   word-break: keep-all;
+}
+
+/* 소개 아래의 "사진 이렇게 찍어요" (이야기가 있는 곳만) */
+.arrival-tip {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.arrival-tip h2 {
+  font-size: 1.0625rem;
+  color: var(--text);
+}
+
+.arrival-tip p {
+  margin-top: 0.5rem;
+  font-size: 1.0625rem;
+  line-height: 1.6;
 }
 
 .arrival-story {

@@ -71,7 +71,7 @@ export default {
     addedFirst: '已加為第一站',
     addedAfter: '已加到{name}之後',
     started: '路線已加入',
-    count: '路線 {n}處',
+    count: '我的路線 {n}處',
     goCourse: '前往我的路線',
     viewCourse: '查看我的路線',
   },

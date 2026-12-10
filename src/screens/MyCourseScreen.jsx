@@ -98,12 +98,12 @@ export default function MyCourseScreen({ t, theme, onOpen, onSearch }) {
 
       <section className="card next-card">
         <header className="my-course-head">
-          <div>
+          <div className="my-course-title">
             <h2 className="my-course-name">{m.today}</h2>
             {hasCourse && (
               <p className="next-status">
                 {courseName && <span lang={courseName[lang] ? lang : 'ko'}>{courseName[lang] ?? courseName.ko} · </span>}
-                {m.count.replace('{n}', stops.length)}
+                {t.course.places.replace('{n}', stops.length)}
               </p>
             )}
           </div>

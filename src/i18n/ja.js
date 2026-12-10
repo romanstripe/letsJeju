@@ -71,7 +71,7 @@ export default {
     addedFirst: '最初に追加しました',
     addedAfter: '{name}の次に追加しました',
     started: 'コースを追加しました',
-    count: 'コース {n}か所',
+    count: 'マイコース {n}か所',
     goCourse: 'マイコースへ',
     viewCourse: 'マイコースを見る',
   },

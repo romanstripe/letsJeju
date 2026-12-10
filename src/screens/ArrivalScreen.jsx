@@ -6,7 +6,7 @@ import Thumb from '../components/Thumb.jsx';
 import { findSpot, fromPlace, koTitle, meters, useSpots } from '../destination.js';
 import { sameName } from '../placeName.js';
 import { driveMinutes } from '../driveTime.js';
-import { featuredPhoto, findFeatured } from '../features/featured/featuredData.js';
+import { featuredPhoto, featuredText, findFeatured } from '../features/featured/featuredData.js';
 import { messages } from '../i18n/index.js';
 import taxiMessages from '../i18n/taxi.js';
 import { MyCourse } from '../myCourse.js';
@@ -15,7 +15,7 @@ import { useNames } from '../names/NamesProvider.jsx';
 const NEAR_M = 3000;
 const WALK_M = 800;
 const NEAR_COUNT = 3;
-const TIP_PART = 2; // 대본의 세 번째 구간(사진 포인트)의 사진을 쓴다
+const TIP_PART = 2; // 대본의 세 번째 구간이 사진 포인트: 그 사진과 글을 쓴다
 
 // 가까운 관광지 둘과 식당·카페 하나. 모자라면 남은 곳으로 채운다
 // 목적지 자신(own)은 이름 표기가 달라도 뺀다 (시트의 "아베베 베이커리 제주" = 목록의 "아베베베이커리")
@@ -40,6 +40,7 @@ export default function ArrivalScreen({ lang, destination, onChoose, onNearby, o
   const own = findFeatured(destination);
   const story = own?.page;
   const tipPhoto = story && featuredPhoto(story, TIP_PART);
+  const tip = story?.parts[TIP_PART] && featuredText(story.parts[TIP_PART], lang);
   const photo = tipPhoto?.url ?? destination.photo ?? spot?.photo;
   const near = nearbySpots(spots, destination, spot);
   const course = useContext(MyCourse);
@@ -73,8 +74,9 @@ export default function ArrivalScreen({ lang, destination, onChoose, onNearby, o
               {a.story}
             </button>
           )}
-          <button type="button" className="taxi-button" onClick={add} disabled={added}>
-            {added ? main.myCourse.inCourse : main.myCourse.addDest}
+          {/* 담은 뒤에는 같은 자리에서 나의 코스로 간다 */}
+          <button type="button" className="taxi-button" onClick={added ? onMyCourse : add}>
+            {added ? main.myCourse.viewCourse : main.myCourse.addDest}
           </button>
         </div>
       </header>
@@ -88,9 +90,16 @@ export default function ArrivalScreen({ lang, destination, onChoose, onNearby, o
         )}
       </div>
 
-      <p className="arrival-box" lang={spot?.introduction ? (spot.introLang ?? lang) : lang}>
-        {spot?.introduction || a.noAbout}
-      </p>
+      <div className="arrival-box">
+        <p lang={spot?.introduction ? (spot.introLang ?? lang) : lang}>{spot?.introduction || a.noAbout}</p>
+        {/* 이야기가 있는 곳만: 대본의 사진 포인트 */}
+        {tip && (
+          <section className="arrival-tip">
+            <h2>{a.tip}</h2>
+            <p lang={tip.lang}>{tip.text}</p>
+          </section>
+        )}
+      </div>
 
       <section className="arrival-near">
         <header>
