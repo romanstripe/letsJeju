@@ -38,7 +38,7 @@ const items = JSON.parse(raw).map((i) => ({
   category: i.contentscd?.value,
   tags: new Set(
     String(i.alltag ?? "")
-      .split(",")
+      .split(/[,，]/)
       .map((t) => t.trim())
       .filter(Boolean),
   ),

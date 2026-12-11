@@ -82,7 +82,7 @@ function report(items, totalCount) {
   // 한 항목 안에서 중복된 태그는 한 번만 센다
   const tags = countBy(
     items.flatMap((i) => [
-      ...new Set(String(i.alltag ?? '').split(',').map((t) => t.trim()).filter(Boolean)),
+      ...new Set(String(i.alltag ?? '').split(/[,，]/).map((t) => t.trim()).filter(Boolean)),
     ]),
   );
   console.log(`\n=== alltag 태그 빈도 상위 60 (태그 종류 ${tags.length}개) ===`);

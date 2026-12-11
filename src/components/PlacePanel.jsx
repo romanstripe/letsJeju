@@ -6,35 +6,12 @@ import { MyCourse } from '../myCourse.js';
 import { useNames } from '../names/NamesProvider.jsx';
 import { useLeaveAfterAdd } from './useLeaveAfterAdd.js';
 import { marketDays, marketDaysText } from '../data/marketDays.js';
-import { todayInKorea } from '../data/events.js';
-import { sunClock, sunMinutes, sunSpot } from '../data/sunTimes.js';
-import { themeGroups, amenityGroups, detailOnlyTags } from '../data/tagGroups.js';
-
-// alltag 는 tagGroups 를 거쳐서만 보여준다
-function visibleTags(place, t) {
-  const has = (group) => group.tags.some((tag) => place.tags.includes(tag));
-  return [
-    ...themeGroups.filter(has).map((g) => t.tags[g.id]),
-    ...amenityGroups.filter(has).map((g) => t.tags[g.id]),
-    ...detailOnlyTags.filter((tag) => place.tags.includes(tag)).map((tag) => t.detailTags[tag]),
-  ];
-}
+import { sunLine, visibleTags } from '../placeInfo.js';
 
 function Photo({ place, fallback }) {
   const [broken, setBroken] = useState(false);
   if (!place.photo || broken) return <div className="panel-photo">{fallback}</div>;
   return <img className="panel-photo" src={place.photo} alt={place.title} onError={() => setBroken(true)} />;
-}
-
-// 해돋이, 해넘이 명소면 오늘 그곳의 시각 한 줄
-function sunLine(place, t) {
-  const { rise, set } = sunSpot(place.tags);
-  if (!place.lat || !place.lng || !(rise || set)) return null;
-  const today = todayInKorea();
-  const times = sunMinutes(today, place.lat, place.lng);
-  const line = rise && set ? t.browse.sunBoth : rise ? t.browse.sunrise : t.browse.sunset;
-  const clock = (minutes) => sunClock(today, minutes, document.documentElement.lang);
-  return line.replace('{rise}', clock(times.rise)).replace('{set}', clock(times.set));
 }
 
 // onLearn 을 주면 "더 알아보기" 버튼이 나온다: 그 장소의 "이런 곳이에요"를 연다

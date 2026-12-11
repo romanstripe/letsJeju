@@ -11,7 +11,7 @@
 // 행사는 TourAPI 한국어만 있어서 ko/events.json 하나다.
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { cafeNames, gourmetList } from '../src/data/gourmet.js';
-import { amenityGroups, detailOnlyTags, themeGroups } from '../src/data/tagGroups.js';
+import { isUsedTag } from '../src/data/tagGroups.js';
 import { apiFood, fromTour, inJeju, toEvent, toPlace } from '../server/placeData.js';
 import { matchTourNames, officialName } from '../server/placeNames.js';
 import { nameKey } from '../src/names/nameKey.js';
@@ -22,7 +22,6 @@ const ROOT = new URL('../', import.meta.url);
 const LOCALES = { en: 'en', ja: 'jp', 'zh-CN': 'cn', 'zh-TW': 'zh' };
 // 숙박(c3)은 안 쓰고, 행사(c5)와 테마 기사(c6)는 카드에 나오지 않는다
 const CATEGORIES = new Set(['c1', 'c2', 'c4']);
-const USED_TAGS = new Set([...themeGroups.flatMap((g) => g.tags), ...amenityGroups.flatMap((g) => g.tags), ...detailOnlyTags]);
 
 const readJson = async (path) => JSON.parse(await readFile(new URL(path, ROOT), 'utf8'));
 const asList = (data) => (Array.isArray(data) ? data : data.items);
@@ -34,7 +33,7 @@ const card = ({ id, category, title, region, introduction, tags, lat, lng, photo
   title,
   region: region ?? [],
   introduction: introduction ?? '',
-  tags: (tags ?? []).filter((tag) => USED_TAGS.has(tag)),
+  tags: [...new Set(tags ?? [])].filter(isUsedTag),
   lat: lat ?? null,
   lng: lng ?? null,
   photo: photo ?? null,

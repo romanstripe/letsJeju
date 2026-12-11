@@ -233,6 +233,12 @@ export default {
     convenienceStore: '便利商店',
     cardPayment: '可刷卡',
     barrierFree: '無障礙',
+    localFoodCert: '鄉土美食認證',
+    petFriendly: '可攜帶寵物',
+    oceanView: '海景',
+    under1h: '預計不到1小時',
+    about1to2h: '預計需1~2小時',
+    about2to3h: '預計需2~3小時',
   },
   detailTags: {
     '영어': '英語',

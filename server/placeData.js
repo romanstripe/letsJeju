@@ -9,7 +9,8 @@ export function toPlace(item) {
     title: item.title,
     region: [item.region1cd?.label, item.region2cd?.label].filter(Boolean),
     introduction: item.introduction ?? '',
-    tags: String(item.alltag ?? '').split(',').map((t) => t.trim()).filter(Boolean),
+    // 전각 쉼표(，)로 이어 붙인 태그도 있다
+    tags: String(item.alltag ?? '').split(/[,，]/).map((t) => t.trim()).filter(Boolean),
     lat: Number(item.latitude) || null,
     lng: Number(item.longitude) || null,
     // 원본(가로 1280). 썸네일(가로 480)은 큰 사진 자리에서 흐리다.

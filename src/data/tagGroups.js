@@ -1,5 +1,7 @@
 // 비짓제주 alltag 를 묶는 기준표. alltag 는 반드시 이 파일을 거쳐서 쓴다.
-// tags 값은 API 원문 태그(완전 일치). 화면에 보일 이름은 id 를 키로 src/i18n/ 에 둔다.
+// tags 값은 API 원문 태그(완전 일치). pattern 이 있는 묶음은 그 표기를 포함한 태그도 같은 뜻으로 본다.
+// 화면에 보일 이름은 id 를 키로 src/i18n/ 에 둔다.
+// 묶음에 드는지는 inGroup, 데이터에 남길 태그인지는 isUsedTag 로 본다.
 
 // 테마
 export const themeGroups = [
@@ -36,6 +38,36 @@ export const amenityGroups = [
   },
 ];
 
+// 인증: 공식 인증 표시만. 가게가 붙인 '향토음식', '제주향토음식' 같은 해시태그와 착한가격은 넣지 않는다.
+// 필터나 탭 없이 카드와 상세에 작은 태그로만 보여준다.
+export const certGroups = [
+  { id: 'localFoodCert', tags: ['향토음식인증', '향토음식점'] }, // 향토음식 인증
+];
+
+// 소요시간: "1~2시간 소요 예상"처럼 보여준다
+export const durationGroups = [
+  { id: 'under1h', tags: ['1시간 미만'] },
+  { id: 'about1to2h', tags: ['1~2시간'] },
+  { id: 'about2to3h', tags: ['2~3시간'] },
+];
+
+// 특징. 필터나 탭 없이 상세에 작은 태그로만 보여준다.
+export const featureGroups = [
+  // 반려동물 동반: 반려동물동반_관광지, 반려동물동반_식당카페처럼 종류가 붙은 표기까지.
+  // 애견미용실, 애견호텔, 애견유치원, 반려동물병원, 반려동물보호소는 동반할 수 있는 곳이 아니라서 넣지 않는다.
+  { id: 'petFriendly', tags: ['반려동물동반입장', '반려동물동반', '애견동반'], pattern: /^반려동물동반_/ },
+  // 바다 전망: 오션뷰, 오션뷰카페, 제주오션뷰카페, 바다전망, 바다뷰처럼 가게마다 다르게 적는다
+  { id: 'oceanView', tags: [], pattern: /오션\s?뷰|바다\s?전망|바다\s?뷰/ },
+];
+
 // 상세 화면에서만 보여주는 태그
 export const detailOnlyTags = ['영어', '중국어'];
+
+const allGroups = [...themeGroups, ...amenityGroups, ...certGroups, ...durationGroups, ...featureGroups];
+
+// 장소의 태그 가운데 이 묶음에 드는 것이 있는지
+export const inGroup = (group, tags = []) => tags.some((tag) => group.tags.includes(tag) || Boolean(group.pattern?.test(tag)));
+
+// 앱이 쓰는 태그인지 (데이터를 만들 때 이것만 남긴다)
+export const isUsedTag = (tag) => detailOnlyTags.includes(tag) || allGroups.some((group) => inGroup(group, [tag]));
 

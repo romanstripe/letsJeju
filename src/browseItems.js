@@ -11,17 +11,18 @@ import { sunSpot } from './data/sunTimes.js';
 import { driveText } from './driveTime.js';
 import { useNames } from './names/NamesProvider.jsx';
 import { nameKey } from './names/nameKey.js';
-import { themeGroups } from './data/tagGroups.js';
+import { certGroups, themeGroups } from './data/tagGroups.js';
 
 export const NOW_COUNT = 16; // "요즘 제주" 카드 수
 const TREND_COUNT = 12;
 // 행사(c5)는 날짜가 없어 끝난 것이 섞이므로 뺀다. 테마여행(c6)은 장소가 아니라 기사라서 뺀다.
 const CATEGORIES = new Set(['c1', 'c2', 'c4']);
-// 카드 해시태그는 누구와 가는지를 먼저, 최대 3개
+// 카드 해시태그는 인증, 누구와 가는지를 먼저, 최대 3개
 const HASHTAG_FIRST = ['withPartner', 'withParents', 'withKids', 'withFriends', 'solo'];
-const HASHTAG_GROUPS = [...themeGroups].sort(
-  (a, b) => Number(HASHTAG_FIRST.includes(b.id)) - Number(HASHTAG_FIRST.includes(a.id)),
-);
+const HASHTAG_GROUPS = [
+  ...certGroups,
+  ...[...themeGroups].sort((a, b) => Number(HASHTAG_FIRST.includes(b.id)) - Number(HASHTAG_FIRST.includes(a.id))),
+];
 // 직접 받은 식당·카페 목록을 쓰는 버튼
 const FOOD = { foodRestaurant: 'restaurant', foodCafe: 'cafe' };
 const TRENDS = ['openRun', 'limited', 'rising'];

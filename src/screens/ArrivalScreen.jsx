@@ -3,6 +3,7 @@
 import { useContext } from 'react';
 import Icon from '../components/Icon.jsx';
 import Thumb from '../components/Thumb.jsx';
+import { sunMarks } from '../browseItems.js';
 import { findSpot, fromPlace, koTitle, meters, useSpots } from '../destination.js';
 import { sameName } from '../placeName.js';
 import { driveMinutes } from '../driveTime.js';
@@ -11,6 +12,7 @@ import { messages } from '../i18n/index.js';
 import taxiMessages from '../i18n/taxi.js';
 import { MyCourse } from '../myCourse.js';
 import { useNames } from '../names/NamesProvider.jsx';
+import { sunLine, visibleTags } from '../placeInfo.js';
 
 const NEAR_M = 3000;
 const WALK_M = 800;
@@ -43,6 +45,9 @@ export default function ArrivalScreen({ lang, destination, onChoose, onNearby, o
   const tip = story?.parts[TIP_PART] && featuredText(story.parts[TIP_PART], lang);
   const photo = tipPhoto?.url ?? destination.photo ?? spot?.photo;
   const near = nearbySpots(spots, destination, spot);
+  // 상세 패널(PlacePanel)과 같은 해돋이, 해넘이 시각과 태그
+  const sun = sunLine(spot, main);
+  const tags = visibleTags(spot, main);
   const course = useContext(MyCourse);
   const stopId = destination.placeId ?? `dest:${destination.name}`;
   const added = course.has(destination.name) || course.stops.some((stop) => stop.id === stopId);
@@ -92,6 +97,23 @@ export default function ArrivalScreen({ lang, destination, onChoose, onNearby, o
 
       <div className="arrival-box">
         <p lang={spot?.introduction ? (spot.introLang ?? lang) : lang}>{spot?.introduction || a.noAbout}</p>
+        {sun && (
+          <p className="panel-sun">
+            {sunMarks(spot.tags)?.map((name) => (
+              <Icon key={name} name={name} size={20} />
+            ))}
+            {sun}
+          </p>
+        )}
+        {tags.length > 0 && (
+          <ul className="panel-tags">
+            {tags.map((label) => (
+              <li key={label} className="chip">
+                {label}
+              </li>
+            ))}
+          </ul>
+        )}
         {/* 이야기가 있는 곳만: 대본의 사진 포인트 */}
         {tip && (
           <section className="arrival-tip">

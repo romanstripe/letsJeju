@@ -235,6 +235,12 @@ export default {
     convenienceStore: 'コンビニ',
     cardPayment: 'カード可',
     barrierFree: 'バリアフリー',
+    localFoodCert: '郷土料理認証',
+    petFriendly: 'ペット同伴可',
+    oceanView: 'オーシャンビュー',
+    under1h: '所要時間 1時間未満',
+    about1to2h: '所要時間 約1〜2時間',
+    about2to3h: '所要時間 約2〜3時間',
   },
   detailTags: {
     '영어': '英語',

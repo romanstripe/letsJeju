@@ -233,6 +233,12 @@ export default {
     convenienceStore: 'Convenience store',
     cardPayment: 'Cards accepted',
     barrierFree: 'Barrier-free',
+    localFoodCert: 'Certified local food',
+    petFriendly: 'Pet-friendly',
+    oceanView: 'Ocean view',
+    under1h: 'Takes under 1 hour',
+    about1to2h: 'Takes about 1–2 hours',
+    about2to3h: 'Takes about 2–3 hours',
   },
   detailTags: {
     '영어': 'English',

@@ -242,6 +242,12 @@ export default {
     convenienceStore: "편의점",
     cardPayment: "카드결제",
     barrierFree: "무장애",
+    localFoodCert: "향토음식 인증",
+    petFriendly: "반려동물 동반",
+    oceanView: "바다 전망",
+    under1h: "1시간 미만 소요 예상",
+    about1to2h: "1~2시간 소요 예상",
+    about2to3h: "2~3시간 소요 예상",
   },
   detailTags: {
     영어: "영어",
