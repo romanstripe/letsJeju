@@ -129,15 +129,15 @@
 .featured-title button {
   display: grid;
   place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 3.5rem;
+  height: 3.5rem;
   min-width: 44px;
   min-height: 44px;
   color: inherit;
 }
 
 .featured-title h1 {
-  font-size: 1.5rem;
+  font-size: 2rem;
 }
 
 .featured-credit {
@@ -197,8 +197,26 @@
   pointer-events: none;
 }
 
-.featured-title button {
+.featured-title button,
+.featured-skip {
   pointer-events: auto;
+}
+
+/* 건너뛰기: 오른쪽 아래. 밝은 사진 위에서도 보이게 어두운 바탕 */
+.featured-skip {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 3rem;
+  padding: 0 1rem 0 1.25rem;
+  border: 1px solid color-mix(in srgb, var(--on-scrim) 55%, transparent);
+  border-radius: 2rem;
+  background: color-mix(in srgb, var(--scrim) 65%, transparent);
+  color: inherit;
+  font: inherit;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
 /* 멈췄을 때만 가운데에. 처음 틀 때 잠깐 번쩍이지 않게 조금 늦게 나타난다 */

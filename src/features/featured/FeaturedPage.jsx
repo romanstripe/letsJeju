@@ -72,6 +72,11 @@ function Viewer({ id, page, t, onClose, onFinish }) {
     wasEnded.current = ended;
   }, [ended]);
 
+  function skip() {
+    setFinished(true);
+    setClosing(true);
+  }
+
   function leave() {
     if (!finished) return onClose();
     story.stop(); // 다 들었으니 아래 막대도 남기지 않는다
@@ -132,7 +137,7 @@ function Viewer({ id, page, t, onClose, onFinish }) {
             {t.photo}: {shown.source}
           </p>
           <button type="button" aria-label={t.close} onClick={() => setClosing(true)}>
-            <Icon name="close" size={26} />
+            <Icon name="close" size={36} />
           </button>
         </div>
       </header>
@@ -145,6 +150,11 @@ function Viewer({ id, page, t, onClose, onFinish }) {
           </p>
           {mine && story.failed && <p className="featured-label">{t.error}</p>}
         </div>
+        {/* 건너뛰기: 다 들은 것처럼 이야기를 끄고 그 장소의 "이런 곳이에요"로 */}
+        <button type="button" className="featured-skip" onClick={skip}>
+          {t.skip}
+          <Icon name="next" size={20} />
+        </button>
       </div>
     </div>
   );
